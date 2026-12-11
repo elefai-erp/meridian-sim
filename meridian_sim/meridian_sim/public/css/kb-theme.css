@@ -167,7 +167,7 @@ html body .ms-form .ms-btn.blue:hover { background: var(--red-deep); }
 .kb-hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; max-width: 1080px; margin: 0 auto; text-align: left; }
 html body .kb-hero-copy p { margin: 0 0 24px; max-width: 520px; }
 html body .kb-hero h1, html body .kb-hero-copy h1 { font-size: 46px; line-height: 1.08; margin-bottom: 10px; }
-.kb-hl { background: linear-gradient(transparent 62%, rgba(217,54,54,.28) 62%); padding: 0 4px; }
+.kb-hl { color: var(--red); }
 .kb-cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 html body .kb-cta-row .ms-btn.ghost { margin-left: 0; }
 @media (max-width: 860px) {
