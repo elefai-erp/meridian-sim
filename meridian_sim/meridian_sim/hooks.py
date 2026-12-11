@@ -54,3 +54,7 @@ override_doctype_class = {"User": "meridian_sim.overrides.BrandedUser"}
 
 # Mock sites (InboxPro, PingDesk, DriveBox, TaxPortal) are served from
 # meridian_sim/www/ — see docs/ARCHITECTURE.md §3.
+
+# Sky blue + medium red theme and motion for every public page
+web_include_css = "/assets/meridian_sim/css/kb-theme.css"
+web_include_js = "/assets/meridian_sim/js/kb-motion.js"

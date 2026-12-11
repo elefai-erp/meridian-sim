@@ -137,21 +137,43 @@
 
 
 <div class="ms-hero" style="--hero-photo:url('/assets/meridian_sim/images/photos/hero-finance.jpg')">
-  <img src="/assets/meridian_sim/images/kb-logo.png" alt="Knowledge Bridge Academy" class="ms-hero-logo">
-  <div class="kicker">Knowledge Bridge Academy presents</div>
-  <h1>Meridian Sim</h1>
-  <div class="engine">The Parallel Reality Training Engine</div>
-  <div class="tag">Open Source &middot; CA Community Driven &middot; Certification Platform</div>
-  <p>Not a course &mdash; a parallel reality job. A 3-month immersive simulation where you
-    become the accountant of a fictional company, working real hours, using mock
-    versions of real accounting software, and living with the consequences of every
-    decision you make.</p>
-  <p style="font-style:italic;color:#e8c56b;font-size:15px">"The student does not know what is being tested. They just come to work every day."</p>
-  <a href="/students" class="ms-btn primary">Become a Student</a>
-  <a href="/contribute" class="ms-btn ghost">Become a Contributor</a>
+  <div class="kb-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img src="/assets/meridian_sim/images/kb-logo.png" alt="Knowledge Bridge Academy" class="ms-hero-logo kb-rise" style="--i:0">
+  <div class="kb-badge kb-rise" style="--i:1"><span class="dot"></span>Applications are open &middot; Join the first cohort</div>
+  <h1 class="kb-rise" style="--i:2">Don&rsquo;t study accounting.<br>Do the job.</h1>
+  <div class="engine kb-rise" style="--i:3">Meridian Sim &mdash; the Parallel Reality Training Engine</div>
+  <p class="kb-rise" style="--i:4">A 12-week simulation where you become the accountant of a fictional company: real hours,
+    real documents, a demanding boss, and consequences that arrive weeks after your decisions.
+    Your work is marked against a Chartered Accountant&rsquo;s guide, and you finish with a performance appraisal.</p>
+  <div class="kb-rise" style="--i:5">
+    <a href="/students/apply" class="ms-btn primary pulse">Apply now &mdash; it takes 2 minutes</a>
+    <a href="/students" class="ms-btn ghost">See how it works</a>
+  </div>
+  <div class="kb-stats kb-rise" style="--i:6">
+    <div class="kb-stat"><b data-count="{{ enrolled }}">{{ enrolled }}</b><span>students already in</span></div>
+    <div class="kb-stat"><b data-count="12">12</b><span>weeks of work</span></div>
+    <div class="kb-stat"><b data-count="{{ scenario_count }}">{{ scenario_count }}</b><span>real-world tasks</span></div>
+    <div class="kb-stat"><b data-count="6">6</b><span>skills assessed</span></div>
+  </div>
 </div>
 
+<div class="kb-ticker" aria-hidden="true"><div>
+  GST returns <em>&#9679;</em> Bank reconciliation <em>&#9679;</em> TDS &amp; withholding <em>&#9679;</em> Vendor payments <em>&#9679;</em>
+  Depreciation <em>&#9679;</em> Deferred tax <em>&#9679;</em> Audit queries <em>&#9679;</em> Payroll <em>&#9679;</em> Related parties <em>&#9679;</em>
+  Month-end close <em>&#9679;</em> Notices &amp; assessments <em>&#9679;</em> Year-end adjustments <em>&#9679;</em>
+</div></div>
+
 <div class="ms-wrap">
+  <div class="ms-sec">
+    <h2>From application to your first task</h2>
+    <p class="lede">Three steps. You can be at your desk the same day you are approved.</p>
+    <div class="kb-steps">
+      <div class="kb-step"><h3>Apply</h3><p>Fill in a short form: who you are and why you want in. It takes about two minutes.</p></div>
+      <div class="kb-step"><h3>Get approved</h3><p>We review your application and email you a link to set your password and open your desk.</p></div>
+      <div class="kb-step"><h3>Start working</h3><p>Week 1 is released at once. Your own set of books is created, and your boss sends the first emails.</p></div>
+    </div>
+  </div>
+
   <div class="ms-sec">
     <h2>What makes this different</h2>
     <p class="lede">Six ways Meridian Sim breaks from every other accounting training platform.</p>
@@ -239,6 +261,14 @@
         <a href="/assets/meridian_sim/docs/knowledge-bridge-academy-explainer.pdf" target="_blank"
            rel="noopener" class="ms-btn blue">Open the Explainer PDF</a>
       </div>
+    </div>
+  </div>
+  <div class="ms-sec">
+    <div class="kb-cta">
+      <div class="kb-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Your first week is waiting.</h2>
+      <p>Join the {{ enrolled }} students already working at Meridian Trading. Every one of them started with the same two-minute form.</p>
+      <a href="/students/apply" class="ms-btn primary pulse">Apply now</a>
     </div>
   </div>
 </div>
