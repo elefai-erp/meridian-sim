@@ -8,6 +8,7 @@ import json
 import frappe
 from frappe.utils import now_datetime, time_diff_in_seconds
 
+from meridian_sim import reminders
 from meridian_sim.ai import adapter
 from meridian_sim.engine import library, rules
 
@@ -173,3 +174,8 @@ def final(instance: str):
         "final_appraisal": json.dumps(report), "final_score": report["overall"], "status": "Completed",
     })
     frappe.db.commit()
+    try:
+        reminders.appraisal_ready(instance, report)
+        frappe.db.commit()
+    except Exception:  # noqa: BLE001 - the appraisal is saved even if the email fails
+        frappe.log_error(title=f"appraisal email failed for {instance}")

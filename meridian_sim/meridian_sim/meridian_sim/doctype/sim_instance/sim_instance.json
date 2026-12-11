@@ -17,7 +17,9 @@
   "tan",
   "notes",
   "final_score",
-  "final_appraisal"
+  "final_appraisal",
+  "last_week_emailed",
+  "last_reminder_at"
  ],
  "fields": [
   {
@@ -97,11 +99,23 @@
    "fieldtype": "Long Text",
    "label": "Final Appraisal (JSON)",
    "read_only": 1
+  },
+  {
+   "fieldname": "last_week_emailed",
+   "fieldtype": "Int",
+   "label": "Last Week Emailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reminder_at",
+   "fieldtype": "Datetime",
+   "label": "Last Reminder At",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-11 00:00:00",
+ "modified": "2026-12-12 00:00:00",
  "modified_by": "Administrator",
  "module": "Meridian Sim",
  "name": "Sim Instance",

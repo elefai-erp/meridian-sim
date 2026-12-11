@@ -10,6 +10,12 @@ GRACE_DAYS = 7  # after week 12, before the final appraisal is generated
 TASK_DAYS = 7  # a task is "on time" within this many days of release
 PASS_SCORE = 60  # below this, the scenario's consequence surfaces
 
+IDLE_DAYS = 3  # no activity for this long starts the reminders
+IDLE_REPEAT_HOURS = 48  # then one every two days until they do something
+MIN_GAP_HOURS = 24  # never more than one deadline or inactivity reminder a day
+DUE_SOON_HOURS = 48
+SEND_HOURS = range(9, 20)  # site time
+
 # Master document weights.
 WEIGHTS = {
     "accuracy": 25,
@@ -21,6 +27,24 @@ WEIGHTS = {
 }
 # Responsiveness is measured from timestamps, never judged by the AI.
 AI_DIMENSIONS = tuple(d for d in WEIGHTS if d != "responsiveness")
+
+
+def reminder_due(week, last_week_emailed, days_idle, hours_since_reminder, due_soon, open_tasks):
+    """Which email, if any, a student should get now: "week", "due", "idle" or None.
+
+    Week 1 is covered by the enrolment email. `hours_since_reminder` is None if
+    none was ever sent.
+    """
+    if week > max(last_week_emailed, 1):
+        return "week"
+    if hours_since_reminder is not None and hours_since_reminder < MIN_GAP_HOURS:
+        return None
+    if due_soon:
+        return "due"
+    if open_tasks and days_idle >= IDLE_DAYS and (
+            hours_since_reminder is None or hours_since_reminder >= IDLE_REPEAT_HOURS):
+        return "idle"
+    return None
 
 
 def week_for(days_since_start: int) -> int:

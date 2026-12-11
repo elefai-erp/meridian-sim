@@ -26,6 +26,8 @@
   .tk li { margin: 4px 0; line-height: 1.5; }
   .tk textarea { width: 100%; border: 1px solid #cbd2dc; border-radius: 8px; padding: 10px; font: inherit; }
   .tk-btn { background: #1a2b4a; color: #fff; border: 0; border-radius: 8px; padding: 9px 20px; font-weight: 600; }
+  .tk-due { display: block; font-size: 12px; color: #5b6675; margin-top: 2px; }
+  .tk-due.late { color: #9b1c12; font-weight: 600; }
   .tk-link { background: none; border: 0; color: #1a56c4; padding: 0; }
 </style>
 
@@ -65,6 +67,13 @@ frappe.ready(function () {
     return el("span", "tk-pill", text);
   }
 
+  function dueText(t) {
+    if (t.status !== "Open" || !t.due_at) return "";
+    var due = new Date(t.due_at.replace(" ", "T").split(".")[0]);
+    var date = due.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    return due < new Date() ? "Overdue since " + date : "Due " + date;
+  }
+
   function showList() {
     clearTimeout(timer);
     call("task_list", {}, function (d) {
@@ -76,7 +85,9 @@ frappe.ready(function () {
       d.tasks.forEach(function (t) {
         if (t.week !== week) { week = t.week; add(root, el("div", "tk-week", "Week " + week)); }
         var row = el("button", "tk-row");
-        add(row, el("span", null, t.title), label(t));
+        var name = el("span", null, t.title);
+        if (dueText(t)) add(name, el("span", dueText(t).indexOf("Overdue") === 0 ? "tk-due late" : "tk-due", dueText(t)));
+        add(row, name, label(t));
         row.onclick = function () { showTask(t.name); };
         add(root, row);
       });
@@ -101,7 +112,8 @@ frappe.ready(function () {
       root.textContent = "";
       var back = el("button", "tk-link", "← All tasks");
       back.onclick = showList;
-      add(root, back, el("h1", null, t.title), el("div", "tk-sub", "Week " + t.week));
+      add(root, back, el("h1", null, t.title),
+        el("div", "tk-sub", "Week " + t.week + (dueText(t) ? " · " + dueText(t) : "")));
 
       var brief = el("div", "tk-box");
       add(brief, el("h3", null, "What happened"), el("div", "tk-pre", t.brief),

@@ -3,7 +3,7 @@
  "autoname": "hash",
  "naming_rule": "Random",
  "creation": "2026-12-11 00:00:00",
- "modified": "2026-12-11 00:00:00",
+ "modified": "2026-12-12 00:00:00",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -25,7 +25,8 @@
   "ai_usage",
   "feedback",
   "attempts",
-  "consequence_done"
+  "consequence_done",
+  "due_reminded"
  ],
  "fields": [
   {
@@ -115,6 +116,12 @@
    "fieldname": "consequence_done",
    "fieldtype": "Check",
    "label": "Consequence Handled"
+  },
+  {
+   "fieldname": "due_reminded",
+   "fieldtype": "Check",
+   "label": "Deadline Reminder Sent",
+   "read_only": 1
   }
  ],
  "links": [],

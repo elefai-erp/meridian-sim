@@ -1,0 +1,118 @@
+"""Real emails to students: new week, deadline close, gone quiet, appraisal ready.
+
+Run hourly from the story clock. The Administrator preview desk and disabled
+users are never emailed.
+"""
+
+import frappe
+from frappe.utils import (
+    add_to_date,
+    escape_html,
+    format_date,
+    get_datetime,
+    get_url,
+    now_datetime,
+    time_diff_in_seconds,
+)
+
+from meridian_sim.engine import rules
+
+
+def _recipient(student):
+    if student == "Administrator":
+        return None
+    return frappe.db.get_value("User", {"name": student, "enabled": 1}, ["name", "first_name"], as_dict=True)
+
+
+def _send(user, subject, paragraphs, tasks=(), instance=None):
+    link = get_url("/mytasks")
+    rows = "".join(
+        f"<li>{escape_html(t.title)} (due {format_date(t.due_at, 'd MMM')})</li>" for t in tasks
+    )
+    body = f"<p>Hi {escape_html(user.first_name or 'there')},</p>"
+    body += "".join(f"<p>{p}</p>" for p in paragraphs)
+    if rows:
+        body += f"<ul>{rows}</ul>"
+    body += f'<p><a href="{link}">Open your tasks</a></p><p>- Knowledge Bridge Academy</p>'
+    frappe.sendmail(recipients=[user.name], subject=subject, message=body,
+                    reference_doctype="Sim Instance", reference_name=instance)
+
+
+def _days_idle(inst) -> float:
+    """Days since the student last did anything (or since they started)."""
+    last = frappe.db.sql(
+        "select max(at) from `tabSim Action Log` where instance=%s and user=%s",
+        (inst.name, inst.student),
+    )[0][0]
+    since = max(get_datetime(last or inst.start_date), get_datetime(inst.start_date))
+    return time_diff_in_seconds(now_datetime(), since) / 86400
+
+
+def remind(instance: str) -> str | None:
+    """Send this student the one email that is due now, if any. Returns its kind."""
+    inst = frappe.db.get_value(
+        "Sim Instance", instance,
+        ["name", "student", "status", "start_date", "sim_week", "last_week_emailed", "last_reminder_at"],
+        as_dict=True,
+    )
+    user = _recipient(inst.student)
+    if not user or inst.status != "Active" or not inst.start_date:
+        return None
+    now = now_datetime()
+    open_tasks = frappe.get_all(
+        "Sim Task", filters={"instance": instance, "status": "Open"},
+        fields=["name", "title", "week", "due_at", "due_reminded"], order_by="due_at asc",
+        limit_page_length=200,
+    )
+    soon_limit = add_to_date(now, hours=rules.DUE_SOON_HOURS)
+    due_soon = [t for t in open_tasks if not t.due_reminded and t.due_at and now < t.due_at <= soon_limit]
+    idle = _days_idle(inst)
+    hours = None
+    if inst.last_reminder_at:
+        hours = time_diff_in_seconds(now, inst.last_reminder_at) / 3600
+    week = inst.sim_week or 1
+    kind = rules.reminder_due(week, inst.last_week_emailed or 0, idle, hours, len(due_soon), len(open_tasks))
+
+    if kind == "week":
+        new = [t for t in open_tasks if t.week == week]
+        _send(user, f"Week {week}: your new tasks have arrived",
+              [f"Week {week} of 12 has started at Meridian Trading. You have {len(new)} new tasks:"],
+              new, instance)
+        frappe.db.set_value("Sim Instance", instance, "last_week_emailed", week, update_modified=False)
+    elif kind == "due":
+        _send(user, f"Due soon: {len(due_soon)} task(s) close in 2 days",
+              ["These are due within 2 days. Work submitted late loses marks."], due_soon, instance)
+        for t in due_soon:
+            frappe.db.set_value("Sim Task", t.name, "due_reminded", 1, update_modified=False)
+    elif kind == "idle":
+        overdue = sum(1 for t in open_tasks if t.due_at and t.due_at < now)
+        late = f", {overdue} of them overdue" if overdue else ""
+        _send(user, f"We haven't seen you for {int(idle)} days",
+              [f"You have {len(open_tasks)} tasks waiting{late}.",
+               "Missed work counts as zero in your final appraisal, and problems left alone come back later.",
+               "Start with just one today. These are the oldest:"],
+              open_tasks[:3], instance)
+    if kind:
+        frappe.db.set_value("Sim Instance", instance, "last_reminder_at", now, update_modified=False)
+    return kind
+
+
+def run():
+    if now_datetime().hour not in rules.SEND_HOURS:
+        return
+    for name in frappe.get_all("Sim Instance", filters={"status": "Active"}, pluck="name"):
+        try:
+            remind(name)
+            frappe.db.commit()
+        except Exception:  # noqa: BLE001 - one bad address must not stop the rest
+            frappe.db.rollback()
+            frappe.log_error(title=f"student reminder failed for {name}")
+
+
+def appraisal_ready(instance: str, report: dict):
+    user = _recipient(frappe.db.get_value("Sim Instance", instance, "student"))
+    if user:
+        _send(user, "Your final appraisal is ready",
+              [f"You have finished the 12 weeks. Your result: <b>{report['overall']}/100, {escape_html(report['band'])}</b>.",
+               "The full report is on your Tasks page."],
+              instance=instance)

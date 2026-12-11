@@ -49,6 +49,30 @@ class Rules(unittest.TestCase):
         self.assertEqual(r["band"], "Below Expectations")
 
 
+class Reminders(unittest.TestCase):
+    def due(self, week=1, emailed=0, idle=0, since=None, soon=0, open_tasks=4):
+        return rules.reminder_due(week, emailed, idle, since, soon, open_tasks)
+
+    def test_new_week_once(self):
+        self.assertIsNone(self.due())  # week 1 is the enrolment email
+        self.assertEqual(self.due(week=2), "week")
+        self.assertIsNone(self.due(week=2, emailed=2))
+
+    def test_deadline(self):
+        self.assertEqual(self.due(soon=2), "due")
+        self.assertIsNone(self.due(soon=2, since=5))
+
+    def test_idle_repeats_every_two_days(self):
+        self.assertIsNone(self.due(idle=2.9))
+        self.assertEqual(self.due(idle=3), "idle")
+        self.assertIsNone(self.due(idle=4, since=30))
+        self.assertEqual(self.due(idle=5, since=48), "idle")
+        self.assertEqual(self.due(idle=60, since=49), "idle")
+
+    def test_nothing_open_means_no_nagging(self):
+        self.assertIsNone(self.due(idle=10, open_tasks=0))
+
+
 class Library(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(len(library.all_scenarios()), 55)

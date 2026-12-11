@@ -92,7 +92,7 @@ def advance(instance: str):
 
 def tick():
     """Hourly scheduler entry point (hooks.scheduler_events)."""
-    from meridian_sim import appraisal
+    from meridian_sim import appraisal, reminders
 
     if not frappe.db.table_exists("Sim Task"):
         return
@@ -110,3 +110,4 @@ def tick():
             frappe.db.rollback()
             frappe.log_error(title=f"story clock failed for {inst.name}")
     appraisal.retry_pending()
+    reminders.run()
