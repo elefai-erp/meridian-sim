@@ -42,6 +42,8 @@ def _ensure_user(app):
             "last_name": parts[1] if len(parts) > 1 else "",
             "mobile_no": app.phone or None,
             "send_welcome_email": 0, "user_type": "System User",
+            # Set at insert, or Frappe warns "Newly created user has no roles enabled".
+            "roles": [{"role": r} for r in (ROLE, *DESK_ROLES)],
         }).insert(ignore_permissions=True)
     have = {r.role for r in user.roles}
     missing = [r for r in (ROLE, *DESK_ROLES) if r not in have]
