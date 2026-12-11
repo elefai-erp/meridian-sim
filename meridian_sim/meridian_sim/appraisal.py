@@ -8,7 +8,7 @@ import json
 import frappe
 from frappe.utils import now_datetime, time_diff_in_seconds
 
-from meridian_sim import reminders
+from meridian_sim import owner_mail, reminders
 from meridian_sim.ai import adapter
 from meridian_sim.engine import library, rules
 
@@ -171,8 +171,11 @@ def final(instance: str):
     for key in ("narrative", "strengths", "development_areas", "recommended_next_steps"):
         report[key] = reply.get(key)
     frappe.db.set_value("Sim Instance", instance, {
-        "final_appraisal": json.dumps(report), "final_score": report["overall"], "status": "Completed",
+        "final_appraisal": json.dumps(report), "final_score": report["overall"],
+        "status": "Certified" if report["overall"] >= rules.PASS_SCORE else "Completed",
     })
+    frappe.db.commit()
+    owner_mail.completed(instance, report, tasks, results)
     frappe.db.commit()
     try:
         reminders.appraisal_ready(instance, report)

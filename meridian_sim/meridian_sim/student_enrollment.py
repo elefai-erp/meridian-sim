@@ -14,7 +14,7 @@ import random
 import frappe
 from frappe.utils import escape_html, get_url, nowdate
 
-from meridian_sim import books, branding
+from meridian_sim import books, branding, owner_mail
 from meridian_sim.engine import story_clock
 from meridian_sim.notify import notify_reviewers
 
@@ -120,6 +120,7 @@ def enroll(app_name: str):
     if not instance:
         instance = start_simulation(user.name)
     app.db_set("linked_instance", instance, notify=False)
+    owner_mail.student_enrolled(app, instance)
 
     link = user._reset_password(send_email=False)
     try:

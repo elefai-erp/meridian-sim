@@ -34,6 +34,18 @@ def task_list(tasks, date_fn) -> str:
             f"{rows}</table>")
 
 
+def facts(rows) -> str:
+    """(label, value) rows; values are escaped here."""
+    body = "".join(
+        f'<tr><td style="padding:9px 12px;border-top:1px solid {BORDER};font-size:13px;color:{MUTED};width:34%;'
+        f'vertical-align:top;">{escape_html(k)}</td><td style="padding:9px 12px;border-top:1px solid {BORDER};'
+        f'font-size:14.5px;color:{INK};">{escape_html(str(v)) if v else "-"}</td></tr>'
+        for k, v in rows
+    )
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+            f'style="margin:0 0 20px;border:1px solid {BORDER};border-collapse:separate;border-radius:8px;">{body}</table>')
+
+
 def score_card(score, band: str) -> str:
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">'
             f'<tr><td align="center" style="background:{NAVY_DEEP};border-radius:10px;padding:22px;">'

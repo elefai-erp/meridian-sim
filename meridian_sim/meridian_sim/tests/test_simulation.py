@@ -73,6 +73,28 @@ class Reminders(unittest.TestCase):
         self.assertIsNone(self.due(idle=10, open_tasks=0))
 
 
+class Certificate(unittest.TestCase):
+    def data(self, overall):
+        report = {"scores": {d: overall for d in rules.WEIGHTS}, "overall": overall, "band": rules.band(overall),
+                  "released": 55, "completed": 50, "passed": 40, "narrative": "Good work.\nKeep going.",
+                  "strengths": ["a"], "development_areas": ["b"], "recommended_next_steps": ["c"]}
+        return {"student": "Asha <b>Rao</b>", "instance": "SIM-1", "certificate_no": "KBA-SIM-1-2026",
+                "date": "1 March 2027", "report": report, "tasks": [{"week": 1, "title": "T & Co", "score": None}]}
+
+    def test_pass_gets_certificate_and_text_is_escaped(self):
+        from meridian_sim import certificate
+        html = certificate.build(self.data(74))
+        self.assertIn("Certificate of Completion", html)
+        self.assertIn("Asha &lt;b&gt;Rao&lt;/b&gt;", html)
+        self.assertNotIn("<b>Rao</b>", html)
+
+    def test_fail_gets_report_only(self):
+        from meridian_sim import certificate
+        html = certificate.build(self.data(50))
+        self.assertNotIn("Certificate of Completion", html)
+        self.assertIn("Certificate not issued", html)
+
+
 class Library(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(len(library.all_scenarios()), 55)

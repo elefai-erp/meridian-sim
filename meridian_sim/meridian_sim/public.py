@@ -11,7 +11,7 @@ bypassed, and reads expose only what is meant to be public.
 import frappe
 from frappe.utils import now
 
-from meridian_sim import contributor_login, scoring
+from meridian_sim import contributor_login, owner_mail, scoring
 from meridian_sim.contributors import find_or_create
 from meridian_sim.notify import notify_reviewers
 
@@ -37,6 +37,7 @@ def submit_student_application(full_name, email, phone=None, city=None,
     }).insert(ignore_permissions=True)
     notify_reviewers("Student Application", doc.name,
                       f"New student application: {doc.full_name} ({doc.level_interested})")
+    owner_mail.application_received(doc)
     frappe.db.commit()
     return {"name": doc.name}
 
