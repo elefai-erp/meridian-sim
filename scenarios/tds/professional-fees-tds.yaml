@@ -1,0 +1,66 @@
+# gen
+title: The Consultant's Bill
+domain: tds
+level: junior-accountant
+difficulty: senior
+week: 7
+status: draft
+trigger:
+  channel: drivebox
+  event: A consultant's invoice includes fees and travel reimbursement.
+delivery:
+  documents:
+  - title: Consultant invoice
+    category: Invoice
+    content: |-
+      R&S Consultants (firm). Professional fee 1,20,000. Travel reimbursed at actuals 18,000 (included in same bill). GST 18% on 1,38,000 = 24,840. Total 1,62,840. Payment due. No lower deduction certificate.
+  emails:
+  - from: Rajan Mehta
+    subject: R&S payment
+    body: Pay them this week.
+hidden_error: |-
+  TDS applies on fee and reimbursement billed together, excluding GST, at the professional rate.
+student_task: |-
+  Compute TDS and net payment, pass the entries, give the deposit date for a May payment.
+common_wrong: Deducts on the total including GST, or at 2%.
+correct_treatment: |-
+  TDS 10% under 194J on 1,38,000 = 13,800 (reimbursement billed in the invoice is included; GST excluded since shown separately). Net payment 1,62,840 - 13,800 = 1,49,040. ITC 24,840 if eligible. Deposit by 7 June.
+law_reference: s.194J Income-tax Act; CBDT circular 23/2017; circular 715.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Consultant bola 2% kaato, wahi karo.
+  why_wrong: |-
+    2% is for technical services and certain others; professional services are 10%.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Priya Sharma writes to the trainee: TDS return processing shows short deduction on R&S. Interest is due.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: Short deduction
+    body: TDS return processing shows short deduction on R&S. Interest is due.
+appraisal_notes: |-
+  Credit: 13,800 and 1,49,040, due 7 June. Penalise: Deducts on the total including GST, or at 2%.
+guidance:
+  steps:
+  - Identify the service.
+  - Fix the base.
+  - Apply rate.
+  - Book and diarise.
+  where_to_look:
+  - 'DriveBox: invoice.'
+  - s.194J.
+  ai_help:
+  - Ask AI the difference between professional and technical fees.
+  - Verify the rate on the department site.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

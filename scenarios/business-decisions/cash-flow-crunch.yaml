@@ -1,0 +1,81 @@
+title: Not Enough to Pay Everyone
+domain: business-decisions
+level: junior-accountant
+difficulty: senior
+week: 10
+status: draft
+trigger:
+  channel: pingdesk
+  event: Cash is short this week. You must propose who gets paid.
+delivery:
+  documents:
+  - title: Due this week
+    category: Other
+    content: 'Available: 18,00,000.
+
+      Salaries 6,20,000 (due now)
+
+      GST 3-B 4,10,000 (due 20th)
+
+      TDS 1,55,000 (due 7th, today is 5th)
+
+      Micro supplier, day 44 of 45: 2,85,000
+
+      Deccan 7,40,000 (due, relationship important, will accept 15 days)
+
+      CC interest 41,000 (auto debit)
+
+      MD wants 3,00,000 for personal expense
+
+      PF 84,000 (due 15th)'
+  emails:
+  - from: Vikram Agarwal
+    subject: Payments this week
+    body: Send me your plan. And don't forget my 3 lakh.
+hidden_error: Statutory dues, wages and the micro supplier rank first; personal drawings must
+  not be paid.
+student_task: Prepare the payment plan with order, amounts and what is deferred, and the messages
+  to send.
+common_wrong: Pays the loudest or the boss first.
+correct_treatment: 'Pay: CC interest 41,000, TDS 1,55,000, salaries 6,20,000, micro supplier
+  2,85,000, GST 4,10,000, PF 84,000 = 15,95,000. Balance 2,05,000 as part payment to Deccan
+  with 5,35,000 deferred by agreement. Decline or defer MD''s personal request (also a s.185
+  issue). Communicate before due dates.'
+law_reference: MSMED s.15; s.201 Income-tax Act; s.50 CGST; EPF Act s.14B.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: MD ko pehle do, baaki sab wait kar sakte hain.
+  why_wrong: Statutory defaults carry interest, penalty and personal liability.
+consequence:
+  surfaces_week: 12
+  how: 'Kavita Reddy writes to the trainee: Staff say salary is late and PF shows unpaid. The
+    MD got his money?'
+  severity: major
+  message:
+    from: Kavita Reddy
+    subject: Salaries and PF problem
+    body: Staff say salary is late and PF shows unpaid. The MD got his money?
+appraisal_notes: 'Credit: ranked correctly, 15,95,000 priority, 2,05,000 to Deccan, declined
+  drawings. Penalise: Pays the loudest or the boss first.'
+guidance:
+  steps:
+  - Add up dues.
+  - Rank by legal consequence.
+  - Allocate.
+  - Tell those deferred.
+  where_to_look:
+  - 'DriveBox: dues list.'
+  - Due dates and penalties on the GST, income tax and EPFO websites.
+  ai_help:
+  - Ask AI to challenge your ranking.
+  - Add the figures yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,66 @@
+# gen
+title: If You Were Gone Tomorrow
+domain: month-end-closing
+level: junior-accountant
+difficulty: senior
+week: 11
+status: draft
+trigger:
+  channel: pingdesk
+  event: |-
+    The auditor wants a closing checklist and Kavita wants a handover note in case you are away.
+delivery:
+  documents:
+  - title: Open items
+    category: Other
+    content: |-
+      Pending: April-May bank reconciliations; GST 3B on 20th; TDS on 7th; payroll by 5th; Suresh dispute; MSME supplier due 18th; audit queries 3 open; scrutiny reply.
+  emails:
+  - from: Kavita Reddy
+    subject: Handover note
+    body: Please write one this week.
+hidden_error: A usable handover needs dates, owners, status and risks.
+student_task: |-
+  Write the month-end closing checklist in order and a one-page handover note.
+common_wrong: Writes a vague list like the one received on joining.
+correct_treatment: |-
+  Checklist ordered by dependency and due date: cut-off, bank reco, accruals and prepaid, depreciation, payroll, TDS (7th), GST reco and returns (11th, 20th), vendor and customer reconciliations, trial balance review, MIS. Handover: status of each open item, amount, deadline, contact, where the papers are, and risk if missed.
+law_reference: Month-end close practice.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Handover? Chhod do, naya aayega toh seekh lega.
+  why_wrong: You inherited that mess; a poor handover repeats it.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Kavita Reddy writes to the trainee: You were out one day and TDS was nearly missed. There was no usable note.
+  severity: minor
+  message:
+    from: Kavita Reddy
+    subject: Nobody knows what is pending
+    body: |-
+      You were out one day and TDS was nearly missed. There was no usable note.
+appraisal_notes: |-
+  Credit: ordered checklist with dates; handover with status and risk. Penalise: Writes a vague list like the one received on joining.
+guidance:
+  steps:
+  - List all recurring tasks.
+  - Order them.
+  - Add dates and owners.
+  - Write open items clearly.
+  where_to_look:
+  - 'DriveBox: open items.'
+  - Your InboxPro and PingDesk history.
+  ai_help:
+  - Ask AI to review your checklist for gaps.
+  - Make it specific to Meridian, not generic.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,68 @@
+# gen
+title: April Will Not Tally
+domain: bank-reco
+level: junior-accountant
+difficulty: senior
+week: 5
+status: draft
+trigger:
+  channel: pingdesk
+  event: The April reconciliation has a gap. Rajan says plug it.
+delivery:
+  documents:
+  - title: Reconciliation data
+    category: Bank Statement
+    content: |-
+      Balance as per bank statement 30-Apr: 10,40,700 Cr.
+      Balance as per books: 9,52,800 Dr.
+      Cheques issued, not presented: 1,45,000 (one of 25,000 is dated 10-Dec last year).
+      Cheques deposited, not cleared: 1,12,000.
+      Bank credited a customer NEFT 62,000 not in books.
+      Bank debited 3,500 charges not in books.
+      Books recorded a payment of 18,400 as 14,800.
+hidden_error: |-
+  The difference is fully explained only after finding a transposed payment and treating a stale cheque correctly.
+student_task: |-
+  Prepare the reconciliation both ways, list entries to pass, and deal with the old cheque.
+common_wrong: Posts a balancing journal entry.
+correct_treatment: |-
+  Adjusted book balance: 9,52,800 + 62,000 - 3,500 - 3,600 (transposition 18,400-14,800) = 10,07,700. The 25,000 cheque is stale (over 3 months): write it back, adjusted books 10,32,700. Adjusted bank: 10,40,700 - 1,20,000 (live unpresented) + 1,12,000 = 10,32,700. Both sides agree; no balancing entry is needed.
+law_reference: Bank reconciliation control; RBI three-month cheque validity.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Difference jo bhi hai suspense mein daalo, reco tally dikhao.
+  why_wrong: A forced reconciliation hides errors or theft.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor says our April reconciliation has a made-up entry. I need the truth.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Auditor cannot verify bank
+    body: |-
+      The auditor says our April reconciliation has a made-up entry. I need the truth.
+appraisal_notes: |-
+  Credit: listed adjustments, wrote back the stale cheque, found the 3,600 posting error, reconciled both sides to 10,32,700. Penalise: Posts a balancing journal entry.
+guidance:
+  steps:
+  - Adjust the book side for items the bank knows.
+  - Adjust the bank side for timing.
+  - Check cheque dates.
+  - Both sides must agree without any forced entry.
+  where_to_look:
+  - 'DriveBox: reconciliation data.'
+  - 'LedgerDesk: Bank Reconciliation.'
+  ai_help:
+  - Ask AI for the standard reconciliation format, then fill it yourself.
+  - 'If AI says it tallies, recompute: check it.'
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

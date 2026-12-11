@@ -1,37 +1,43 @@
 """The consequence engine: mistakes compound silently and surface weeks later.
 
-Scenario YAML declares the check ("April bank reco unbalanced", "ITC claimed
-on ineligible invoice", "RCM liability absent from 3B workings") and when/how
-it surfaces. Consequences are data, not code — CA-authored scenarios plug in
-without platform changes. Each check maps to one named predicate below.
+A scenario's consequence arrives in its `surfaces_week` unless the student has
+already handled the task with a passing score.
 """
 
-# Registry of deterministic predicates a scenario's `consequence` may use.
-# Each predicate inspects the student's live ERPNext data and returns
-# True when the failure condition holds. Implemented with the doctypes.
-PREDICATES: dict[str, str] = {
-    "bank_reco_unbalanced": "meridian_sim.engine.checks.bank_reco_unbalanced",
-    "vendor_ledger_mismatch": "meridian_sim.engine.checks.vendor_ledger_mismatch",
-    "suspense_nonzero": "meridian_sim.engine.checks.suspense_nonzero",
-    "rcm_liability_missing": "meridian_sim.engine.checks.rcm_liability_missing",
-    "tds_deduction_incorrect": "meridian_sim.engine.checks.tds_deduction_incorrect",
-    "itc_excess_claimed": "meridian_sim.engine.checks.itc_excess_claimed",
-}
+import frappe
+
+from meridian_sim.engine import library, rules
+
+
+def surface_due(instance: str, week: int):
+    tasks = frappe.get_all(
+        "Sim Task",
+        filters={"instance": instance, "consequence_done": 0},
+        fields=["name", "scenario", "status", "score", "week"],
+    )
+    for task in tasks:
+        scenario = library.get(task.scenario)
+        cons = (scenario or {}).get("consequence")
+        if not cons or week < cons["surfaces_week"] or week <= task.week:
+            continue
+        # Submitted but not yet marked: wait for the score before deciding.
+        if task.status in ("Submitted", "Marking Failed"):
+            continue
+        if not (task.status == "Assessed" and (task.score or 0) >= rules.PASS_SCORE):
+            _surface(instance, cons["message"])
+        frappe.db.set_value("Sim Task", task.name, "consequence_done", 1)
+
+
+def _surface(instance, message):
+    from meridian_sim.engine.story_clock import send_email
+
+    send_email(instance, message["from"], message["subject"], message["body"])
 
 
 def evaluate_due_checks():
-    """Daily scheduler entry point (hooks.scheduler_events).
-
-    For every Active Sim Instance, find Consequence Check rows whose
-    surface window has opened, run their predicate against live site data,
-    and — where the failure condition holds — schedule the surfacing Story
-    Event (the vendor email, the auditor query, the employee complaint).
-
-    Safe no-op until the Consequence Check doctype ships — the scheduler must
-    not accumulate failures on sites installed ahead of the simulation.
-    """
-    import frappe
-
-    if not frappe.db.table_exists("Consequence Check"):
+    """Daily scheduler entry point (hooks.scheduler_events)."""
+    if not frappe.db.table_exists("Sim Task"):
         return
-    # Implemented alongside the Consequence Check doctype.
+    for inst in frappe.get_all("Sim Instance", filters={"status": "Active"},
+                               fields=["name", "sim_week"]):
+        surface_due(inst.name, inst.sim_week or 1)

@@ -1,0 +1,71 @@
+# gen
+title: Close the Year
+domain: year-end-closing
+level: junior-accountant
+difficulty: senior
+week: 12
+status: draft
+trigger:
+  channel: inboxpro
+  event: The auditor sends the final list of adjustments.
+delivery:
+  documents:
+  - title: Adjustment list
+    category: Other
+    content: |-
+      Draft profit 52,00,000.
+      1) Closing stock overstated 1,81,000.
+      2) Depreciation not booked 91,000.
+      3) Audit fee not provided 1,80,000.
+      4) Prepaid insurance 90,000 charged to expense.
+      5) Sales cut-off: profit overstated 1,96,000.
+      6) Interest on FD accrued, not booked 18,000.
+      7) Dividend proposed after year end 5,00,000.
+  emails:
+  - from: Priya Sharma
+    subject: Final adjustments
+    body: Last step before signing.
+hidden_error: Not every item changes profit; a proposed dividend is not provided.
+student_task: Pass each adjustment and arrive at final profit.
+common_wrong: Deducts the dividend from profit.
+correct_treatment: |-
+  52,00,000 - 1,81,000 - 91,000 - 1,80,000 + 90,000 - 1,96,000 + 18,000 = 46,60,000. Proposed dividend is not recognised as a liability, only disclosed (AS 4 revised).
+law_reference: AS 2, AS 4, AS 9, AS 10.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Dividend bhi kharcha hai, ghata do, tax bachega.
+  why_wrong: |-
+    Dividend is an appropriation, not an expense, and is not booked until declared.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Priya Sharma writes to the trainee: The auditor's figure differs from yours.
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: Final profit wrong
+    body: The auditor's figure differs from yours.
+appraisal_notes: |-
+  Credit: 46,60,000 with all entries, dividend disclosed only. Penalise: Deducts the dividend from profit.
+guidance:
+  steps:
+  - Take items one by one.
+  - Decide if profit changes.
+  - Write entries.
+  - Compute.
+  where_to_look:
+  - 'DriveBox: list.'
+  - AS 4.
+  ai_help:
+  - Ask AI how proposed dividend is treated now and verify.
+  - Total yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

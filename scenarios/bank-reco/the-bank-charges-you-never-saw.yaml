@@ -1,0 +1,77 @@
+# gen
+title: Charges Hiding in the Statement
+domain: bank-reco
+level: junior-accountant
+difficulty: senior
+week: 1
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    The March bank statement shows debits that nobody has entered. The reconciliation is due Friday.
+delivery:
+  documents:
+  - title: HDFC statement extract - charges
+    category: Bank Statement
+    content: |-
+      05-Mar CC INTEREST FEB 41,236 Dr
+      11-Mar NEFT CHARGES 236 Dr
+      16-Mar CHQ RETURN CHARGES 590 Dr
+      16-Mar CHQ RETURNED METRO HARDWARE 1,75,000 Dr
+      29-Mar LOAN PROCESSING FEE 23,600 Dr (incl GST 3,600)
+      31-Mar INTEREST CREDIT ON FD 8,100 Cr (TDS 900 deducted, gross 9,000)
+  - title: Book bank balance note
+    category: Handover
+    content: |-
+      Balance as per books 31-Mar: 14,70,562 Dr.
+      Cheque from Metro Hardware Rs 1,75,000 recorded as received on 12-Mar. None of the March bank charges are in the books.
+hidden_error: |-
+  A customer cheque bounced and is still shown as collected; interest income must be grossed up with TDS receivable; GST on the processing fee is claimable only with the bank's tax invoice.
+student_task: |-
+  Pass the entries needed for every item, reinstate anything that must be reinstated, and compute the corrected book balance.
+common_wrong: |-
+  Posts everything net to bank charges, ignores the bounced cheque, and books FD interest at 8,100.
+correct_treatment: |-
+  Debit interest on CC 41,236; bank charges 236 and 590; reverse the Metro receipt (Dr Metro Hardware 1,75,000, Cr Bank); processing fee Dr expense 20,000 and input GST 3,600 (only with tax invoice and reflection in 2B); interest Dr Bank 8,100, Dr TDS Receivable 900, Cr Interest Income 9,000. Net bank effect: -41,236 -236 -590 -1,75,000 -23,600 +8,100 = -2,32,562. Corrected balance 12,38,000. Metro should be chased and a s.138 notice considered within 30 days of the bank memo.
+law_reference: |-
+  AS 9 gross income; s.16 CGST conditions for ITC; s.138 Negotiable Instruments Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Sab bank charges mein ek hi entry maar do, total match ho jayega.
+  why_wrong: |-
+    A bounced cheque is a receivable, not a charge. Netting loses a 1.75 lakh debt and the TDS credit.
+consequence:
+  surfaces_week: 4
+  how: |-
+    Arjun Nair writes to the trainee: Accounts shows Metro paid 1.75 lakh. Their cheque bounced weeks ago and I have been giving them fresh credit. Why did nobody tell me?
+  severity: major
+  message:
+    from: Arjun Nair
+    subject: Metro Hardware - why no follow-up?
+    body: |-
+      Accounts shows Metro paid 1.75 lakh. Their cheque bounced weeks ago and I have been giving them fresh credit. Why did nobody tell me?
+appraisal_notes: |-
+  Credit: reinstated the debtor, grossed up interest with TDS, computed 12,38,000. Penalise: Posts everything net to bank charges, ignores the bounced cheque, and books FD interest at 8,100.
+guidance:
+  steps:
+  - 'List each statement line and classify it: expense, reversal, income.'
+  - Check which side each affects.
+  - Recompute the book balance.
+  - Tell sales about the bounced cheque.
+  where_to_look:
+  - 'DriveBox: statement extract and balance note.'
+  - 'LedgerDesk: accounts 1411, 1502, 5504, 5505.'
+  ai_help:
+  - |-
+    Ask AI how a dishonoured cheque is journalised, then name the correct party ledger yourself.
+  - Verify your final balance by hand.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

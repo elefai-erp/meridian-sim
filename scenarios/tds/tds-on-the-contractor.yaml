@@ -1,0 +1,69 @@
+# gen
+title: Paying the Electrician Contractor
+domain: tds
+level: junior-accountant
+difficulty: senior
+week: 2
+status: draft
+trigger:
+  channel: drivebox
+  event: A contractor's bills are due. Nobody has deducted tax before.
+delivery:
+  documents:
+  - title: Contractor bills
+    category: Invoice
+    content: |-
+      Venkat Electrical Contractors (individual, PAN available).
+      Bill 1, 04-Apr: labour 28,000
+      Bill 2, 12-Apr: labour 45,000
+      Bill 3, 21-Apr: labour 38,000
+      All amounts before GST. Contractor not GST registered.
+hidden_error: |-
+  No single bill before the third crosses the aggregate limit, but single-bill and aggregate thresholds together require TDS; the rate for an individual is 1%.
+student_task: |-
+  Work out when TDS applies, how much, on what, by when it must be paid, and pass the entries.
+common_wrong: Deducts nothing because each bill is small, or deducts 2% or 10%.
+correct_treatment: |-
+  s.194C: threshold 30,000 single or 1,00,000 aggregate in the year. Bill 1 (28,000): none at that time. Bill 2 (45,000) exceeds 30,000: deduct 1% = 450. Bill 3 (38,000) exceeds 30,000: 380; aggregate is 1,11,000 so the earlier untaxed 28,000 also becomes liable: 280. Total TDS 1,110 (1% of 1,11,000). Deposit by 7 May using challan 281; credit TDS Payable 194C; pay the contractor net.
+law_reference: s.194C Income-tax Act (rate 1% for individual/HUF); Rule 30 due dates.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Chhote bill hain, TDS ka chakkar mat karo.
+  why_wrong: |-
+    Once aggregate crosses the limit, TDS is due on the whole amount; the expense is 30% disallowable under s.40(a)(ia) if missed.
+consequence:
+  surfaces_week: 7
+  how: |-
+    Priya Sharma writes to the trainee: I am preparing the quarterly TDS return. Venkat was paid over a lakh and no TDS shows. There will be interest and disallowance. Can you explain?
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: TDS return mismatch
+    body: |-
+      I am preparing the quarterly TDS return. Venkat was paid over a lakh and no TDS shows. There will be interest and disallowance. Can you explain?
+appraisal_notes: |-
+  Credit: deducted 1% on the full 1,11,000 including the first bill; correct due date. Penalise: Deducts nothing because each bill is small, or deducts 2% or 10%.
+guidance:
+  steps:
+  - Identify the section from the nature of payment.
+  - Check both thresholds, cumulatively.
+  - Apply the rate for the payee type.
+  - Deposit and record the challan.
+  where_to_look:
+  - 'DriveBox: bills.'
+  - Income Tax portal tile for challan 281.
+  - s.194C on incometaxindia.gov.in.
+  ai_help:
+  - |-
+    Ask AI for current 194C thresholds and rates, then verify on the department site: they change in Budgets.
+  - Compute the amounts yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

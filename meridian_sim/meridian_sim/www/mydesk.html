@@ -36,6 +36,12 @@
   <div class="md-sub" id="md-sub">Loading your workday&hellip;</div>
 
   <div class="md-grid">
+    <a class="md-card" href="/mytasks">
+      <div class="md-icon">&#9989;</div>
+      <div class="md-name">Tasks</div>
+      <div class="md-tag">This week&rsquo;s work, guidance notes, your marks</div>
+      <span class="md-count" id="c-tasks"></span>
+    </a>
     <a class="md-card" href="/app">
       <div class="md-icon">&#128202;</div>
       <div class="md-name">LedgerDesk</div>
@@ -99,6 +105,7 @@ frappe.ready(function () {
       };
       set("c-email", d.unread_email);
       set("c-chat", d.unread_chat);
+      set("c-tasks", d.open_tasks);
     },
     error: function () {
       document.getElementById("md-sub").textContent =

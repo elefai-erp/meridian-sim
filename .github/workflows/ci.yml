@@ -16,6 +16,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
       - run: python3 tools/validate_scenarios.py
+      - run: python3 tools/build_library.py --check
 
   app:
     name: meridian_sim app checks

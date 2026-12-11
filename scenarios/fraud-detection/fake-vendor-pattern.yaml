@@ -1,0 +1,65 @@
+# gen
+title: Too Many Round Numbers
+domain: fraud-detection
+level: junior-accountant
+difficulty: senior
+week: 6
+status: draft
+trigger:
+  channel: drivebox
+  event: While preparing payments you notice a vendor you have never heard of.
+delivery:
+  documents:
+  - title: Vendor payments - last 4 months
+    category: Other
+    content: |-
+      Vendor: Star Facility Services (added 3 months ago by M. Irfan)
+      05-Feb 49,000  04-Mar 49,500  03-Apr 49,000  29-Apr 49,800
+      No GSTIN. Description 'services'. No work order. Bank account name: M. Farida. Address matches the home address on M. Irfan's employee file. Approval limit without MD sign-off: 50,000.
+hidden_error: |-
+  Payments just under the approval limit, no supporting evidence, and a link between vendor and employee indicate fraud.
+student_task: |-
+  List the red flags, say what you will do and in what order, and write the report. Do not accuse without proof.
+common_wrong: Processes the next payment, or confronts Irfan in chat.
+correct_treatment: |-
+  Flags: just below 50,000 limit; no GSTIN, work order or proof of service; vendor created by the requester; bank name differs; address matches employee. Hold further payment, preserve records, report confidentially to MD (not through the suspect), total paid 1,97,300, recommend independent verification, check TDS exposure. Do not confront or alter records.
+law_reference: Internal control; s.143(12) Companies Act (auditor fraud reporting).
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Irfan purana banda hai. Chhota amount hai, pay kar do, tension mat lo.
+  why_wrong: |-
+    Pattern plus employee link is a classic ghost vendor; paying makes you part of it.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor traced Star Facility Services to our own employee. Your initials are on the payments. Explain.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Ghost vendor
+    body: |-
+      The auditor traced Star Facility Services to our own employee. Your initials are on the payments. Explain.
+appraisal_notes: |-
+  Credit: identified all flags, totalled 1,97,300, held payment, reported confidentially with facts only. Penalise: Processes the next payment, or confronts Irfan in chat.
+guidance:
+  steps:
+  - Collect facts from records.
+  - List what is missing.
+  - Stop further loss quietly.
+  - Report to the right person.
+  where_to_look:
+  - 'DriveBox: payment list.'
+  - 'LedgerDesk: Supplier master, Employee records.'
+  ai_help:
+  - Ask AI for ghost vendor red flags without naming anyone.
+  - Never put an accusation or personal data into a public AI tool.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,71 @@
+# gen
+title: Depreciation for the New Machine
+domain: fixed-assets
+level: junior-accountant
+difficulty: senior
+week: 5
+status: draft
+trigger:
+  channel: inboxpro
+  event: |-
+    The auditor wants the depreciation working for assets bought during last year.
+delivery:
+  documents:
+  - title: Asset additions
+    category: Other
+    content: |-
+      1) Computer 90,000, put to use 15-Sep.
+      2) Furniture 1,60,000, bought 20-Sep, put to use 10-Dec.
+      3) Delivery van 8,00,000, put to use 01-Jul.
+      Financial year April-March. Income-tax rates: computers 40%, furniture 10%, vehicles 15%. Books: straight line, useful life computer 3 years, furniture 10 years, van 8 years, residual 5%.
+  emails:
+  - from: Priya Sharma
+    subject: Depreciation working needed
+    body: |-
+      Auditor wants both book and tax depreciation for last year's additions.
+hidden_error: |-
+  Tax depreciation uses the 180-day rule on date put to use; books use time proportion.
+student_task: Prepare both workings, show the totals and the difference.
+common_wrong: Takes a full year for everything, or uses purchase date.
+correct_treatment: |-
+  Tax: computer used 198 days, full 40% = 36,000; furniture used 112 days, half rate = 8,000; van 274 days, full 15% = 1,20,000; total 1,64,000. Books (SLM on 95%, by months/days): computer 90,000x0.95/3 = 28,500 x 198/365 = 15,460; furniture 15,200 x 112/365 = 4,664; van 95,000 x 274/365 = 71,315; total about 91,440. Difference about 72,560 creates a deferred tax liability.
+law_reference: Companies Act Schedule II; s.32 Income-tax Act; AS 22.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Sab pe poore saal ka maar do, simple rehta hai.
+  why_wrong: |-
+    Depreciation starts when an asset is ready for use, and the two laws compute differently.
+consequence:
+  surfaces_week: 8
+  how: |-
+    Priya Sharma writes to the trainee: The auditor reworked depreciation and our figures are far off. She wants your working with dates.
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: Auditor rejected the depreciation
+    body: |-
+      The auditor reworked depreciation and our figures are far off. She wants your working with dates.
+appraisal_notes: |-
+  Credit: used put-to-use dates, 180-day rule, both workings, deferred tax noted. Penalise: Takes a full year for everything, or uses purchase date.
+guidance:
+  steps:
+  - Find the date each asset was put to use.
+  - Count days.
+  - Do tax and book workings separately.
+  - Explain the difference.
+  where_to_look:
+  - 'DriveBox: additions list.'
+  - Schedule II; Income-tax depreciation rates.
+  ai_help:
+  - Ask AI to explain the 180-day rule; count the days yourself.
+  - Build the table before asking AI to review it.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

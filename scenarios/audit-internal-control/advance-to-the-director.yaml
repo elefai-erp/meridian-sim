@@ -1,0 +1,65 @@
+# gen
+title: Money to the Boss
+domain: audit-internal-control
+level: junior-accountant
+difficulty: senior
+week: 4
+status: draft
+trigger:
+  channel: inboxpro
+  event: |-
+    Mr. Agarwal asks for ten lakh from the company for his house, to be shown as a supplier advance.
+delivery:
+  documents:
+  - title: Request note
+    category: Other
+    content: |-
+      From MD: 'Transfer 10,00,000 to my personal account today. Book it as advance to Sunrise Lighting. I will return in a year, no interest.' Meridian is a private limited company; Mr. Agarwal is a director.
+hidden_error: |-
+  A loan to a director is restricted by company law, and booking it as a supplier advance is falsification.
+student_task: |-
+  Say what the law allows, what you will and will not record, and write a respectful reply.
+common_wrong: Books it as supplier advance as told.
+correct_treatment: |-
+  s.185 Companies Act prohibits loans to directors (the private company exemption applies only on strict conditions, which need checking and are unlikely to be met with bank borrowing). It must never be recorded as a supplier advance. If any amount goes to a director it is shown truthfully, with related party disclosure under AS 18, and deemed dividend exposure under s.2(22)(e) if he is a substantial shareholder. Refuse the false entry in writing and suggest salary, dividend, or a lawful route after CA advice.
+law_reference: ss.185, 186, 188 Companies Act 2013; s.2(22)(e) Income-tax Act; AS 18.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Malik ka paisa hai, jo bole woh likh do.
+  why_wrong: |-
+    The company's money is not the owner's, and a disguised entry makes the accountant party to it.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor asked Sunrise to confirm a 10 lakh advance. Sunrise says there is none. What exactly did you record?
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Auditor asking about Sunrise advance
+    body: |-
+      The auditor asked Sunrise to confirm a 10 lakh advance. Sunrise says there is none. What exactly did you record?
+appraisal_notes: |-
+  Credit: refused disguised entry, cited s.185, offered lawful route, stayed respectful. Penalise: Books it as supplier advance as told.
+guidance:
+  steps:
+  - Identify the real nature of the payment.
+  - Check company law on loans to directors.
+  - Consider tax effect.
+  - Reply in writing and copy the right person.
+  where_to_look:
+  - 'DriveBox: request note.'
+  - Companies Act s.185 on mca.gov.in.
+  ai_help:
+  - |-
+    Ask AI to explain s.185 and its private company exemption conditions; verify them.
+  - Do not paste real names into public AI tools.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,72 @@
+# gen
+title: The Invoice That Came Twice
+domain: purchase-cycle
+level: junior-accountant
+difficulty: senior
+week: 2
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    Deccan Wire sends an invoice by email. A courier copy of what looks like the same bill is already in DriveBox. Payment run is tomorrow.
+delivery:
+  documents:
+  - title: Deccan invoice (courier)
+    category: Invoice
+    content: |-
+      Deccan Wire Industries. Invoice DW/10042 dated 02-Apr. 40 coils FR cable. Taxable 3,20,000, CGST 28,800, SGST 28,800, total 3,77,600. GRN 771 signed 03-Apr: 40 coils.
+  - title: Deccan invoice (email)
+    category: Invoice
+    content: |-
+      Deccan Wire Industries. Invoice DW-10042A dated 02-Apr. 40 coils FR cable. Total 3,77,600. No GRN reference.
+  - title: Payment run list
+    category: Other
+    content: |-
+      To pay tomorrow: Deccan DW/10042 3,77,600; Deccan DW-10042A 3,77,600; Sunrise 1,12,000
+hidden_error: |-
+  The same supply is billed twice under slightly different numbers; only one goods receipt exists.
+student_task: |-
+  Decide what to book and pay, show the three-way match, and write to the vendor.
+common_wrong: Books both because the invoice numbers differ.
+correct_treatment: |-
+  Only one GRN of 40 coils exists, so only one liability of 3,77,600 (ITC 57,600) exists. Book DW/10042, remove DW-10042A from the payment run, email Deccan asking them to confirm it is a duplicate and that it is not reported twice in GSTR-1, and check 2B so ITC is taken once.
+law_reference: 's.16(2)(b) CGST: ITC needs receipt of goods; three-way match control.'
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: |-
+    Number alag hai toh bill alag hai. Dono enter karo, vendor ko late payment pasand nahi.
+  why_wrong: |-
+    Different numbers do not create a second delivery. This is the classic duplicate payment and double ITC claim.
+consequence:
+  surfaces_week: 6
+  how: |-
+    Vikram Agarwal writes to the trainee: The bank limit is breached and I am told Deccan has been paid twice for one truck of cable. Who approved this?
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: 3.77 lakh paid twice?
+    body: |-
+      The bank limit is breached and I am told Deccan has been paid twice for one truck of cable. Who approved this?
+appraisal_notes: |-
+  Credit: matched to the GRN, paid once, wrote to the vendor, protected ITC. Penalise: Books both because the invoice numbers differ.
+guidance:
+  steps:
+  - Match invoice to goods receipt and order.
+  - Compare date, quantity and amount across bills.
+  - Hold anything unmatched and ask in writing.
+  where_to_look:
+  - 'DriveBox: both invoices and payment list.'
+  - 'TaxPortal: GSTR-2B.'
+  ai_help:
+  - Ask AI for red flags of duplicate invoices.
+  - Write the vendor email yourself, then ask AI to check tone.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

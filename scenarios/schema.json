@@ -19,7 +19,9 @@
     "rajan",
     "appraisal_notes",
     "authored_by",
-    "reviewed_by"
+    "reviewed_by",
+    "delivery",
+    "guidance"
   ],
   "properties": {
     "title": {
@@ -185,7 +187,8 @@
       "required": [
         "surfaces_week",
         "how",
-        "severity"
+        "severity",
+        "message"
       ],
       "properties": {
         "surfaces_week": {
@@ -203,6 +206,29 @@
             "moderate",
             "major"
           ]
+        },
+        "message": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "subject",
+            "body"
+          ],
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 2
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 2
+            },
+            "body": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
         }
       }
     },
@@ -236,6 +262,135 @@
         "null"
       ],
       "format": "date"
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "emails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "subject",
+              "body"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 2
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 2
+              },
+              "body": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        },
+        "chats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "message"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 2
+              },
+              "message": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "category",
+              "content"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 2
+              },
+              "from": {
+                "type": "string",
+                "minLength": 2
+              },
+              "description": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string",
+                "minLength": 2
+              },
+              "category": {
+                "enum": [
+                  "Invoice",
+                  "Bank Statement",
+                  "Notice",
+                  "Payroll",
+                  "GSTR-2B",
+                  "Handover",
+                  "Other"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps",
+        "where_to_look",
+        "ai_help"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "where_to_look": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "ai_help": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      }
     }
   },
   "allOf": [

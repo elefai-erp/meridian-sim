@@ -1,0 +1,63 @@
+# gen
+title: Joiner, PF and ESI
+domain: payroll
+level: junior-accountant
+difficulty: senior
+week: 3
+status: draft
+trigger:
+  channel: pingdesk
+  event: Kavita adds a new warehouse assistant and asks for the April net pay.
+delivery:
+  documents:
+  - title: Joining form
+    category: Payroll
+    content: |-
+      Name: K. Mahesh. Joined 01-Apr. Monthly: Basic 13,000, HRA 4,000, Conveyance 2,000. Gross 19,000. No previous PF. Professional tax (Telangana) 150. Full attendance.
+hidden_error: |-
+  ESI applies because gross wages are within 21,000; PF is on basic; employer shares are an extra cost and must not be deducted from the employee.
+student_task: |-
+  Compute deductions, net pay, employer contributions, total cost, pass the salary journal, and give due dates.
+common_wrong: Deducts both shares from the employee, or skips ESI.
+correct_treatment: |-
+  Employee PF 12% of 13,000 = 1,560. Employee ESI 0.75% of 19,000 = 142.50, rounded up 143. PT 150. Net = 19,000 - 1,560 - 143 - 150 = 17,147. Employer PF 12% of 13,000 = 1,560 (split EPS and EPF) plus admin/EDLI charges; employer ESI 3.25% of 19,000 = 617.50, rounded 618. Employer cost is extra. PF and ESI due by 15th of next month. Journal: Dr Salary 19,000, Dr employer contributions 2,178; Cr PF payable 3,120, ESI payable 761, PT payable 150, Salaries payable 17,147.
+law_reference: EPF Act 1952; ESI Act 1948 s.39; Telangana Professional Tax Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Naya ladka hai, probation mein PF ESI mat lagao.
+  why_wrong: Coverage starts from day one of employment; probation is no exemption.
+consequence:
+  surfaces_week: 7
+  how: |-
+    Kavita Reddy writes to the trainee: Mahesh's child is ill and ESI says he is not registered. He is very upset. Did we deduct and deposit?
+  severity: moderate
+  message:
+    from: Kavita Reddy
+    subject: Mahesh was refused at ESI hospital
+    body: |-
+      Mahesh's child is ill and ESI says he is not registered. He is very upset. Did we deduct and deposit?
+appraisal_notes: |-
+  Credit: net pay 17,147; employer shares separate; ESI applied from day one. Penalise: Deducts both shares from the employee, or skips ESI.
+guidance:
+  steps:
+  - Check wage ceilings for each scheme.
+  - Compute each deduction on its correct base.
+  - Keep employee and employer shares apart.
+  - Balance the journal.
+  where_to_look:
+  - 'DriveBox: joining form.'
+  - epfindia.gov.in and esic.gov.in for rates.
+  ai_help:
+  - |-
+    Ask AI for current rates and ceilings, then confirm on the official sites.
+  - Make the journal yourself and check debits equal credits.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

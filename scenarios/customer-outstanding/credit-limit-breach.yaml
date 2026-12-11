@@ -1,0 +1,72 @@
+# gen
+title: Selling to Someone Who Is Not Paying
+domain: customer-outstanding
+level: junior-accountant
+difficulty: senior
+week: 4
+status: draft
+trigger:
+  channel: inboxpro
+  event: Arjun wants a large dispatch released to a customer with old dues.
+delivery:
+  documents:
+  - title: Pavan ageing
+    category: Other
+    content: |-
+      Pavan Electrical Works. Credit limit 25,00,000. Terms 45 days.
+      0-45 days: 6,20,000
+      46-90: 9,80,000
+      91-180: 10,40,000
+      Over 180: 4,80,000
+      Total: 31,20,000
+      New order awaiting dispatch: 5,50,000. Two cheques bounced in the last quarter.
+  emails:
+  - from: Arjun Nair
+    subject: Release Pavan order
+    body: 5.5 lakh order, month target. Accounts please don't block.
+hidden_error: |-
+  The customer is already over limit, mostly overdue, with bounced cheques; over-180 balance needs a provision.
+student_task: |-
+  Recommend release or hold with figures, propose conditions, compute the overdue amount and a provision view, and write to Arjun and the customer.
+common_wrong: Releases the order because the customer is old.
+correct_treatment: |-
+  Overdue (beyond 45 days) = 25,00,000 of 31,20,000, about 80%. Already 6,20,000 over limit; the order would take it to 36,70,000. Hold dispatch; offer against advance or after clearing amounts over 90 days (15,20,000). Evaluate a specific provision on the over-180 balance of 4,80,000. Also note ITC/GST is already paid on these sales, so the cash is out. Escalate to MD in writing.
+law_reference: AS 29 / prudence on doubtful debts; internal credit control.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Purana customer hai, bhej do. Paisa aa jayega Diwali tak.
+  why_wrong: Extending credit to a bouncing, overdue customer increases the loss.
+consequence:
+  surfaces_week: 8
+  how: |-
+    Vikram Agarwal writes to the trainee: Pavan's shop is closed. We are out 36 lakh. Who released the last consignment?
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Pavan has shut shop
+    body: |-
+      Pavan's shop is closed. We are out 36 lakh. Who released the last consignment?
+appraisal_notes: |-
+  Credit: held dispatch with figures, gave conditions, raised provision. Penalise: Releases the order because the customer is old.
+guidance:
+  steps:
+  - Add up the ageing.
+  - Compare with limit and terms.
+  - Weigh payment history.
+  - Propose a way to keep the sale safely.
+  where_to_look:
+  - 'DriveBox: ageing.'
+  - 'LedgerDesk: Accounts Receivable report.'
+  ai_help:
+  - Ask AI how to word a firm but polite credit hold letter.
+  - Check every figure it repeats.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

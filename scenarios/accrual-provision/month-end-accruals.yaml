@@ -1,0 +1,67 @@
+# gen
+title: Closing April Without the Bills
+domain: accrual-provision
+level: junior-accountant
+difficulty: senior
+week: 4
+status: draft
+trigger:
+  channel: pingdesk
+  event: Rajan wants April closed today. Several expenses have no bill yet.
+delivery:
+  documents:
+  - title: Unbilled items
+    category: Other
+    content: |-
+      1) April electricity: bill arrives mid-May; March bill was 38,400, tariff up 5% from April.
+      2) Warehouse rent April 75,000, paid on 5th of following month.
+      3) Annual insurance 1,20,000 paid 01-Apr for Apr-Mar, charged fully to expense.
+      4) Auditor's fee for the year agreed 1,80,000, billed after year end.
+      5) Salaries April 6,20,000 payable 5-May.
+hidden_error: |-
+  Expenses belong to the month incurred; the insurance is mostly prepaid; TDS applies to rent and audit fee at the time of credit.
+student_task: |-
+  Pass every April adjustment with amounts and show the effect on April profit. State the TDS you must consider.
+common_wrong: Books only what has been paid.
+correct_treatment: |-
+  Accrue electricity 40,320 (38,400 x 1.05); rent 75,000 expense with TDS 194I at 10% = 7,500, payable 67,500; insurance expense 10,000, move 1,10,000 to prepaid; audit fee accrual 15,000 for April with TDS 194J on credit if thresholds met; salaries 6,20,000 accrued. Net April charge = 40,320 + 75,000 + 10,000 + 15,000 + 6,20,000 = 7,60,320, of which insurance replaces 1,20,000 already charged.
+law_reference: AS 29; accrual concept; ss.194I, 194J, 192 Income-tax Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Bill aayega tab entry karenge. April ka profit accha dikhna chahiye.
+  why_wrong: |-
+    Cash-basis closing misstates every month and breaks the MIS the owner relies on.
+consequence:
+  surfaces_week: 7
+  how: |-
+    Vikram Agarwal writes to the trainee: April showed a big profit and May a loss with the same sales. The bank is asking. What are you doing with the books?
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Why did May profit collapse?
+    body: |-
+      April showed a big profit and May a loss with the same sales. The bank is asking. What are you doing with the books?
+appraisal_notes: |-
+  Credit: all five adjusted, prepaid split, TDS flagged. Penalise: Books only what has been paid.
+guidance:
+  steps:
+  - List what was consumed in April.
+  - Estimate where no bill exists, and state the basis.
+  - Split payments covering future months.
+  - Check TDS on each credit.
+  where_to_look:
+  - 'DriveBox: list of unbilled items.'
+  - 'LedgerDesk: 1602, 2601, 2602.'
+  ai_help:
+  - Ask AI for a month-end accrual checklist and compare with yours.
+  - Compute the amounts yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

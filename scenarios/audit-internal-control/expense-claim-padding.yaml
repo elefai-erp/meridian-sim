@@ -1,0 +1,71 @@
+# gen
+title: The Travel Claim
+domain: audit-internal-control
+level: junior-accountant
+difficulty: senior
+week: 7
+status: draft
+trigger:
+  channel: pingdesk
+  event: Arjun submits a travel claim and wants it paid today.
+delivery:
+  documents:
+  - title: Travel claim - Arjun
+    category: Other
+    content: |-
+      Trip Vijayawada 6-8 May.
+      Train fare 2,400 (ticket attached)
+      Hotel 2 nights 9,800 (bill dated 6-8 May)
+      Taxi 3,500 (no receipt)
+      Client dinner 11,200 (bill dated 14 May, restaurant in Hyderabad)
+      Fuel 4,100 (company car not used on this trip)
+      Policy: hotel limit 3,500 per night; receipts needed above 500; claims within 15 days.
+  emails:
+  - from: Arjun Nair
+    subject: My claim
+    body: 31k, need it today.
+hidden_error: |-
+  The claim breaches the hotel limit, lacks receipts, and includes bills unrelated to the trip.
+student_task: Decide the payable amount line by line and write the reply.
+common_wrong: Pays in full because Arjun is senior.
+correct_treatment: |-
+  Train 2,400 allowed. Hotel capped 7,000. Taxi disallowed without receipt. Dinner disallowed: different date and city. Fuel disallowed: car not used. Payable 9,400 of 31,000. Reply politely, give reasons, ask for receipts; report the unrelated bills to the manager.
+law_reference: Company expense policy; vouching.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Sales manager hai, panga mat lo, poora pay karo.
+  why_wrong: Paying unsupported claims sets a precedent and may be fraud.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Vikram Agarwal writes to the trainee: An audit sample shows a dinner in Hyderabad paid as part of a Vijayawada trip. Who passed it?
+  severity: moderate
+  message:
+    from: Vikram Agarwal
+    subject: Claims being padded
+    body: |-
+      An audit sample shows a dinner in Hyderabad paid as part of a Vijayawada trip. Who passed it?
+appraisal_notes: |-
+  Credit: payable 9,400 with reasons. Penalise: Pays in full because Arjun is senior.
+guidance:
+  steps:
+  - Test each line against policy.
+  - Check dates and places.
+  - Total allowed.
+  - Reply with reasons.
+  where_to_look:
+  - 'DriveBox: claim.'
+  - HR policy figures in the document.
+  ai_help:
+  - Ask AI to help word a refusal respectfully.
+  - The judgement must be yours.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "creation": "2026-12-11 00:00:00",
+ "modified": "2026-12-11 00:00:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Meridian Sim",
+ "name": "Sim Task",
+ "field_order": [
+  "instance",
+  "scenario",
+  "title",
+  "week",
+  "status",
+  "score",
+  "released_at",
+  "due_at",
+  "submitted_at",
+  "assessed_at",
+  "answer",
+  "ai_usage",
+  "feedback",
+  "attempts",
+  "consequence_done"
+ ],
+ "fields": [
+  {
+   "fieldname": "instance",
+   "fieldtype": "Link",
+   "label": "Instance",
+   "options": "Sim Instance",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "scenario",
+   "fieldtype": "Data",
+   "label": "Scenario",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "week",
+   "fieldtype": "Int",
+   "label": "Week",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nSubmitted\nAssessed\nMarking Failed",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Score",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "released_at",
+   "fieldtype": "Datetime",
+   "label": "Released At"
+  },
+  {
+   "fieldname": "due_at",
+   "fieldtype": "Datetime",
+   "label": "Due At"
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted At"
+  },
+  {
+   "fieldname": "assessed_at",
+   "fieldtype": "Datetime",
+   "label": "Assessed At"
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Long Text",
+   "label": "Answer"
+  },
+  {
+   "fieldname": "ai_usage",
+   "fieldtype": "Long Text",
+   "label": "How AI Was Used"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Long Text",
+   "label": "Feedback (JSON)"
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Marking Attempts"
+  },
+  {
+   "fieldname": "consequence_done",
+   "fieldtype": "Check",
+   "label": "Consequence Handled"
+  }
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

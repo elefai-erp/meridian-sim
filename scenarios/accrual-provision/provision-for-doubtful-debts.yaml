@@ -1,0 +1,72 @@
+# gen
+title: How Much Will We Never Collect
+domain: accrual-provision
+level: junior-accountant
+difficulty: senior
+week: 8
+status: draft
+trigger:
+  channel: inboxpro
+  event: The auditor asks for the bad debt provision with a basis.
+delivery:
+  documents:
+  - title: Debtor notes
+    category: Other
+    content: |-
+      Total debtors 2,10,45,000.
+      Pavan: 31,20,000; shop closed, no security.
+      Metro: 22,70,000; paying slowly, confirmed balance.
+      Old parties over 3 years: 6,40,000, no confirmations, no contact.
+      All others 1,50,15,000: historical loss 1%.
+      Metro historical loss estimate 5%.
+  emails:
+  - from: Priya Sharma
+    subject: Auditor needs provision working
+    body: With basis, please.
+hidden_error: |-
+  A provision needs a specific part and a general part with reasons; tax allows only actual write-offs.
+student_task: |-
+  Compute the provision, justify each part, pass the entry and state the tax treatment.
+common_wrong: Applies a flat percentage or none to keep profit high.
+correct_treatment: |-
+  Specific: Pavan 31,20,000 (100%), old 6,40,000 (100%). Metro 5% = 1,13,500. Others 1% = 1,50,150. Total 40,23,650. Dr Bad debt provision expense, Cr Provision for doubtful debts (shown as deduction from debtors). Provision is not tax deductible; deduction only on actual write-off under s.36(1)(vii). Creates a deferred tax asset subject to AS 22 prudence.
+law_reference: AS 29; AS 4; s.36(1)(vii) Income-tax Act; AS 22.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Provision mat banao, bank profit dekhta hai. Agle saal dekhenge.
+  why_wrong: |-
+    Known losses must be recognised; hiding them misleads the bank and auditor.
+consequence:
+  surfaces_week: 11
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor will qualify our accounts because bad debts are not provided. The bank will see that.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Auditor wants to qualify
+    body: |-
+      The auditor will qualify our accounts because bad debts are not provided. The bank will see that.
+appraisal_notes: |-
+  Credit: specific plus general, total 40,23,650, tax treatment explained. Penalise: Applies a flat percentage or none to keep profit high.
+guidance:
+  steps:
+  - Separate known bad cases.
+  - Estimate the rest from history.
+  - Total and post.
+  - Explain the tax difference.
+  where_to_look:
+  - 'DriveBox: debtor notes.'
+  - AS 29; s.36(1)(vii).
+  ai_help:
+  - Ask AI the difference between specific and general provision.
+  - Defend your percentages yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

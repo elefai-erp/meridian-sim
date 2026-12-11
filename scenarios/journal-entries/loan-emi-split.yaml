@@ -1,0 +1,65 @@
+# gen
+title: The EMI Is Not All Expense
+domain: journal-entries
+level: junior-accountant
+difficulty: senior
+week: 8
+status: draft
+trigger:
+  channel: drivebox
+  event: The vehicle loan EMIs have been booked entirely as interest.
+delivery:
+  documents:
+  - title: Loan schedule
+    category: Other
+    content: |-
+      Loan 6,00,000 at 12% a year, EMI 19,929, 36 months. Instalment 1 on 05-Apr, 2 on 05-May, 3 on 05-Jun. Books show all three in Interest expense (59,787).
+  emails:
+  - from: Rajan Mehta
+    subject: EMI
+    body: Already entered. Check once.
+hidden_error: Only the interest portion is an expense; the rest reduces the loan.
+student_task: |-
+  Split the three instalments, pass the correcting entry, state the loan balance.
+common_wrong: Leaves it as interest.
+correct_treatment: |-
+  Month 1: interest 6,000, principal 13,929, balance 5,86,071. Month 2: interest 5,861, principal 14,068, balance 5,72,003. Month 3: interest 5,720, principal 14,209, balance 5,57,794. Total interest 17,581, principal 42,206. Correction: Dr Vehicle Loan 42,206, Cr Interest expense 42,206.
+law_reference: Capital versus revenue; AS 16.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: EMI hai toh expense hai. Itna calculation kyun?
+  why_wrong: Expensing principal understates profit and overstates the loan.
+consequence:
+  surfaces_week: 11
+  how: |-
+    Priya Sharma writes to the trainee: The lender's confirmation shows less outstanding than our books. By about three EMIs' principal.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: Loan balance does not match bank
+    body: |-
+      The lender's confirmation shows less outstanding than our books. By about three EMIs' principal.
+appraisal_notes: |-
+  Credit: interest 17,581, principal 42,206, balance 5,57,794. Penalise: Leaves it as interest.
+guidance:
+  steps:
+  - Compute interest on opening balance.
+  - Principal is the rest.
+  - Roll forward.
+  - Reclassify.
+  where_to_look:
+  - 'DriveBox: schedule.'
+  - 'LedgerDesk: loan and interest accounts.'
+  ai_help:
+  - Ask AI for the reducing balance method, build the table yourself.
+  - 'Check month 1: 1% of 6 lakh.'
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

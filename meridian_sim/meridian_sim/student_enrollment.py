@@ -1,27 +1,36 @@
 """Student enrollment, triggered when a Student Application is set to Enrolled.
 
 Creates (idempotently) a desk (System User) login with the "Meridian Student" role plus
-LedgerDesk roles,
-an Active Week-1 Sim Instance (demo story content) linked back to the application, and emails the student
-a set-password link plus the sign-in URL. No plaintext password is ever sent.
-
-The instance is seeded with the shared demo story (demo.setup_demo) as a
-stopgap: per-student world generation isn't built yet, so all students see
-the same Week-1 content and, via LedgerDesk, the shared Meridian Trading books.
+LedgerDesk roles, an Active Sim Instance with the student's own company books and Week 1
+work, and emails the student a set-password link plus the sign-in URL. No plaintext
+password is ever sent.
 
 If email can't be queued, a ToDo goes to the System Managers so the link can
 be relayed by hand (same fallback model as notify.py).
 """
 
-import frappe
-from frappe.utils import get_url
+import random
 
+import frappe
+from frappe.utils import get_url, nowdate
+
+from meridian_sim import books
+from meridian_sim.engine import story_clock
 from meridian_sim.notify import notify_reviewers
 
 ROLE = "Meridian Student"
-# Desk roles so LedgerDesk (/app) opens. Not Accounts Manager: students must not
-# cancel/reverse other people's entries. Books are shared until per-student sites exist.
+# Desk roles so LedgerDesk (/app) opens. A User Permission (books.py) limits each
+# student to their own company.
 DESK_ROLES = ("Accounts User", "Sales User", "Purchase User")
+
+
+WELCOME = (
+    "Hi,\n\nWelcome aboard. You are our new accountant, and the books in LedgerDesk are yours alone.\n\n"
+    "Your work arrives every week in InboxPro, PingDesk and DriveBox. Each piece of work is also listed "
+    "under Tasks on your desk, with notes on how to approach it, where to look and how to use AI. "
+    "Do the work in the books, then write up what you did and why and submit it.\n\n"
+    "One tip: not every instruction you get here is correct. Check before you act.\n\nPriya"
+)
 
 
 def _ensure_role():
@@ -55,6 +64,20 @@ def _ensure_user(app):
     return user
 
 
+def start_simulation(user: str) -> str:
+    """A new instance with its own books and the Week 1 work delivered."""
+    inst = frappe.get_doc({
+        "doctype": "Sim Instance", "student": user, "status": "Active",
+        "level": "junior-accountant", "seed": random.randint(1, 2**31),
+        "start_date": nowdate(), "sim_week": 1,
+        "gstin": "36AAECM4712F1Z8", "tan": "HYDM04712E",
+    }).insert(ignore_permissions=True)
+    books.create(inst.name)
+    story_clock.send_email(inst.name, "Priya Sharma", "Welcome to Meridian Trading", WELCOME)
+    story_clock.advance(inst.name)
+    return inst.name
+
+
 def enroll(app_name: str):
     """Idempotent. Safe to call twice: the linked_instance guard stops repeats."""
     app = frappe.get_doc("Student Application", app_name)
@@ -71,12 +94,7 @@ def enroll(app_name: str):
 
     instance = frappe.db.get_value("Sim Instance", {"student": user.name, "status": ["!=", "Completed"]})
     if not instance:
-        # Active Week-1 instance with the story content (inbox, chats, drive
-        # documents). Stopgap until per-student world generation exists.
-        from meridian_sim.demo import setup_demo
-
-        setup_demo(user.name)
-        instance = frappe.db.get_value("Sim Instance", {"student": user.name, "status": "Active"})
+        instance = start_simulation(user.name)
     app.db_set("linked_instance", instance, notify=False)
 
     link = user._reset_password(send_email=False)

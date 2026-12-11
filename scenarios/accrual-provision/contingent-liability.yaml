@@ -1,0 +1,66 @@
+# gen
+title: The Court Case
+domain: accrual-provision
+level: junior-accountant
+difficulty: senior
+week: 12
+status: draft
+trigger:
+  channel: inboxpro
+  event: A former supplier has sued. The auditor asks how you will show it.
+delivery:
+  documents:
+  - title: Legal status
+    category: Notice
+    content: |-
+      1) Supplier suit 22,00,000; lawyer says we will probably win (chance of loss low but possible).
+      2) Labour claim 3,00,000; lawyer says we will likely lose, expected settlement 2,00,000.
+      3) Our claim against a transporter 5,00,000; likely to win.
+  emails:
+  - from: Priya Sharma
+    subject: Legal cases
+    body: Auditor wants treatment.
+hidden_error: |-
+  Probable losses are provided, possible ones disclosed, probable gains not recognised.
+student_task: Give the accounting for each with the note wording.
+common_wrong: Provides for all or none, or books the gain.
+correct_treatment: |-
+  1) Disclose contingent liability 22,00,000, no provision. 2) Provide 2,00,000. 3) Contingent asset: not recognised and not disclosed in financial statements.
+law_reference: AS 29.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Jeetne wale claim ko income mein le lo, balance ho jayega.
+  why_wrong: Contingent gains are never booked.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor rejected our treatment of the court cases.
+  severity: moderate
+  message:
+    from: Vikram Agarwal
+    subject: Note to accounts
+    body: The auditor rejected our treatment of the court cases.
+appraisal_notes: |-
+  Credit: correct three treatments and wording. Penalise: Provides for all or none, or books the gain.
+guidance:
+  steps:
+  - Judge likelihood.
+  - Apply the rule.
+  - Quantify.
+  - Draft the note.
+  where_to_look:
+  - 'DriveBox: status.'
+  - AS 29.
+  ai_help:
+  - Ask AI for the AS 29 decision tree.
+  - Write the note yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

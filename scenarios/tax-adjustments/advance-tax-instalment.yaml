@@ -1,0 +1,64 @@
+# gen
+title: The June Instalment
+domain: tax-adjustments
+level: junior-accountant
+difficulty: senior
+week: 11
+status: draft
+trigger:
+  channel: drivebox
+  event: Advance tax is due 15 June and cash is tight.
+delivery:
+  documents:
+  - title: Estimate
+    category: Other
+    content: |-
+      Estimated taxable profit for the year 56,00,000. Tax rate 25.168%. Expected TDS credit 1,20,000. First instalment due 15 June.
+  emails:
+  - from: Rajan Mehta
+    subject: Advance tax
+    body: Can we skip?
+hidden_error: Instalment is 15% of tax net of TDS.
+student_task: |-
+  Compute the first and later cumulative instalments and the cost of not paying.
+common_wrong: Pays nothing until March.
+correct_treatment: |-
+  Tax 14,09,408 less TDS 1,20,000 = 12,89,408. By 15 Jun 15% = 1,93,411; by 15 Sep 45% = 5,80,234; by 15 Dec 75% = 9,67,056; by 15 Mar 100% = 12,89,408. Shortfall attracts 1% a month under 234C (and 234B at year end).
+law_reference: ss.208, 211, 234B, 234C Income-tax Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: March mein ek saath de denge.
+  why_wrong: Interest applies on each missed instalment.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Priya Sharma writes to the trainee: The June instalment was missed and interest has started.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: 234C interest
+    body: The June instalment was missed and interest has started.
+appraisal_notes: |-
+  Credit: 1,93,411 by 15 June, schedule and interest. Penalise: Pays nothing until March.
+guidance:
+  steps:
+  - Estimate tax.
+  - Deduct credits.
+  - Apply percentages.
+  - Diarise.
+  where_to_look:
+  - Income Tax tile.
+  - s.211.
+  ai_help:
+  - Ask AI for instalment dates and verify.
+  - Compute yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

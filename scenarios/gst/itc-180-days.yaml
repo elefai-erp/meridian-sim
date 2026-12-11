@@ -1,0 +1,69 @@
+# gen
+title: Unpaid for Six Months
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 9
+status: draft
+trigger:
+  channel: drivebox
+  event: Some supplier bills are very old and the credit was taken.
+delivery:
+  documents:
+  - title: Old creditors
+    category: Other
+    content: |-
+      Invoice / Date / Total incl 18% GST / Paid
+      OM/1180 / 02-Nov / 2,36,000 / nil
+      SV/90 / 15-Oct / 1,18,000 / 59,000
+      KF/22 / 10-Feb / 59,000 / nil
+      Today: 02-Jun. ITC was claimed on all in the invoice month.
+  emails:
+  - from: Priya Sharma
+    subject: Old unpaid bills
+    body: Check ITC implications before 3B.
+hidden_error: |-
+  Credit must be reversed proportionately where payment is not made within 180 days.
+student_task: |-
+  Identify which invoices are caught, compute the reversal and interest basis, and say how to recover the credit.
+common_wrong: Reverses nothing, or reverses everything.
+correct_treatment: |-
+  OM/1180: 212 days, unpaid, reverse 36,000. SV/90: 230 days, half unpaid, reverse 9,000. KF/22: 112 days, not yet. Total reversal 45,000 in the next 3B with 18% interest from date of availment/utilisation. ITC can be re-availed on payment, without time limit.
+law_reference: s.16(2) second proviso CGST; Rule 37; s.50.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Department ko kya pata kis ko paisa diya.
+  why_wrong: It is visible in audit and the interest keeps running.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Priya Sharma writes to the trainee: GST audit found unpaid invoices over 180 days with credit retained.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: Rule 37 observation
+    body: GST audit found unpaid invoices over 180 days with credit retained.
+appraisal_notes: |-
+  Credit: 45,000 reversal, re-availment noted. Penalise: Reverses nothing, or reverses everything.
+guidance:
+  steps:
+  - Age each invoice.
+  - Apply the 180-day test.
+  - Reverse proportionately.
+  - Note how to reclaim.
+  where_to_look:
+  - 'DriveBox: list.'
+  - CGST Rule 37.
+  ai_help:
+  - Ask AI for Rule 37 and check whether the reversal is proportionate.
+  - Count days yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

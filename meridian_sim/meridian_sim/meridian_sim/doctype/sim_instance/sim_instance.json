@@ -15,7 +15,9 @@
   "company",
   "gstin",
   "tan",
-  "notes"
+  "notes",
+  "final_score",
+  "final_appraisal"
  ],
  "fields": [
   {
@@ -83,11 +85,23 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "final_score",
+   "fieldtype": "Int",
+   "label": "Final Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_appraisal",
+   "fieldtype": "Long Text",
+   "label": "Final Appraisal (JSON)",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-07-16 09:00:00.000000",
+ "modified": "2026-12-11 00:00:00",
  "modified_by": "Administrator",
  "module": "Meridian Sim",
  "name": "Sim Instance",

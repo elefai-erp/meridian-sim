@@ -10,6 +10,8 @@ import random
 import frappe
 from frappe.utils import now
 
+from meridian_sim import appraisal
+from meridian_sim.engine import library
 from meridian_sim.engine.action_log import record
 
 MONTH_NAMES = {
@@ -25,6 +27,8 @@ def _instance() -> str:
     if user == "Guest":
         frappe.throw("Login required", frappe.PermissionError)
     name = frappe.db.get_value("Sim Instance", {"student": user, "status": "Active"})
+    if not name:  # a finished student keeps access to their desk and appraisal
+        name = frappe.db.get_value("Sim Instance", {"student": user, "status": ["in", ["Completed", "Certified"]]})
     if not name and "System Manager" in frappe.get_roles(user):
         name = frappe.db.get_value("Sim Instance", {"status": "Active"})
     if not name:
@@ -47,6 +51,7 @@ def desk_summary():
         unread_chat=frappe.db.count("Sim Chat Message", {"instance": inst, "direction": "In", "is_read": 0}),
         documents=frappe.db.count("Sim Document", {"instance": inst}),
         filed_returns=frappe.db.count("Sim GST Return", {"instance": inst, "status": "Filed"}),
+        open_tasks=frappe.db.count("Sim Task", {"instance": inst, "status": "Open"}),
     )
     return doc
 
@@ -184,7 +189,7 @@ def gst_dashboard():
     return {"company": info.company, "gstin": info.gstin, "returns": returns, "gstr2b": two_b}
 
 
-def _books_summary(period):
+def _books_summary(period, company):
     """Compute return figures from the student's actual ERPNext books.
 
     Zeroes until the company is set up — the portal still works, teaching the
@@ -197,14 +202,14 @@ def _books_summary(period):
         si = frappe.db.sql(
             """select count(*), ifnull(sum(base_net_total),0), ifnull(sum(base_total_taxes_and_charges),0)
                from `tabSales Invoice`
-               where docstatus=1 and year(posting_date)=%s and month(posting_date)=%s""",
-            (year, month),
+               where docstatus=1 and year(posting_date)=%s and month(posting_date)=%s and company=%s""",
+            (year, month, company),
         )[0]
         pi = frappe.db.sql(
             """select count(*), ifnull(sum(base_net_total),0), ifnull(sum(base_total_taxes_and_charges),0)
                from `tabPurchase Invoice`
-               where docstatus=1 and year(posting_date)=%s and month(posting_date)=%s""",
-            (year, month),
+               where docstatus=1 and year(posting_date)=%s and month(posting_date)=%s and company=%s""",
+            (year, month, company),
         )[0]
         out.update(invoices=int(si[0]), outward_taxable=float(si[1]), outward_tax=float(si[2]),
                    purchase_invoices=int(pi[0]), itc_taxable=float(pi[1]), itc_tax=float(pi[2]))
@@ -215,8 +220,8 @@ def _books_summary(period):
 
 @frappe.whitelist()
 def gst_prepare(return_type, period):
-    _instance()
-    summary = _books_summary(period)
+    inst = _instance()
+    summary = _books_summary(period, frappe.db.get_value("Sim Instance", inst, "company"))
     record("taxportal:prepare", payload={"return_type": return_type, "period": period})
     return {"return_type": return_type, "period": period,
             "period_label": _period_label(period), "summary": summary}
@@ -228,7 +233,7 @@ def gst_file(return_type, period):
     if frappe.db.exists("Sim GST Return",
                         {"instance": inst, "return_type": return_type, "period": period, "status": "Filed"}):
         frappe.throw(f"{return_type} for {_period_label(period)} is already filed.")
-    summary = _books_summary(period)
+    summary = _books_summary(period, frappe.db.get_value("Sim Instance", inst, "company"))
     arn = "AA3604" + "".join(random.choices("0123456789", k=10))
     doc = frappe.get_doc({
         "doctype": "Sim GST Return", "instance": inst, "return_type": return_type,
@@ -272,3 +277,73 @@ def challan_pay(challan_type, section, assessment_year, period, amount):
     record("incometax:challan_paid", reference=doc.name,
            payload={"section": section, "amount": amount, "cin": cin, "period": period})
     return {"cin": cin, "paid_at": str(doc.paid_at), "name": doc.name}
+
+
+# ------------------------------------------------------------------ Tasks ---
+
+MAX_ANSWER = 8000
+MIN_ANSWER = 80
+
+
+def _own_task(name):
+    inst = _instance()
+    doc = frappe.get_doc("Sim Task", name)
+    if doc.instance != inst:
+        frappe.throw("Not permitted", frappe.PermissionError)
+    return doc
+
+
+@frappe.whitelist()
+def task_list():
+    inst = _instance()
+    info = frappe.db.get_value(
+        "Sim Instance", inst, ["sim_week", "company", "status", "final_appraisal"], as_dict=True
+    )
+    tasks = frappe.get_all(
+        "Sim Task", filters={"instance": inst},
+        fields=["name", "title", "week", "status", "score", "due_at"],
+        order_by="week desc, title asc", limit_page_length=200,
+    )
+    return {
+        "week": info.sim_week, "company": info.company, "status": info.status, "tasks": tasks,
+        "appraisal": json.loads(info.final_appraisal) if info.final_appraisal else None,
+    }
+
+
+@frappe.whitelist()
+def task_get(name):
+    doc = _own_task(name)
+    scenario = library.get(doc.scenario)
+    out = {
+        "name": doc.name, "title": doc.title, "week": doc.week, "status": doc.status,
+        "due_at": str(doc.due_at or ""), "score": doc.score,
+        "brief": scenario["trigger"]["event"], "task": scenario["student_task"],
+        "documents": [d["title"] for d in scenario["delivery"].get("documents", [])],
+        "guidance": scenario["guidance"], "answer": doc.answer, "ai_usage": doc.ai_usage,
+    }
+    # The model answer is shown only once the work has been marked.
+    if doc.status == "Assessed":
+        out["feedback"] = json.loads(doc.feedback)
+        out["model_answer"] = scenario["correct_treatment"]
+        out["law"] = scenario["law_reference"]
+    record("tasks:open", reference=doc.name, payload={"title": doc.title})
+    return out
+
+
+@frappe.whitelist(methods=["POST"])
+def task_submit(name, answer, ai_usage=""):
+    doc = _own_task(name)
+    # Lock the row so a double click cannot submit (and bill) twice.
+    status = frappe.db.get_value("Sim Task", doc.name, "status", for_update=True)
+    if status != "Open":
+        frappe.throw("This task has already been submitted.")
+    answer = (answer or "").strip()
+    if len(answer) < MIN_ANSWER:
+        frappe.throw(f"Explain what you did and why, in at least {MIN_ANSWER} characters.")
+    if len(answer) > MAX_ANSWER or len(ai_usage or "") > MAX_ANSWER:
+        frappe.throw(f"Keep each box under {MAX_ANSWER} characters.")
+    doc.db_set({"status": "Submitted", "answer": answer, "ai_usage": (ai_usage or "").strip(),
+                "submitted_at": now()})
+    record("tasks:submitted", reference=doc.name, payload={"title": doc.title})
+    appraisal.queue_task(doc.name)
+    return {"status": "Submitted"}

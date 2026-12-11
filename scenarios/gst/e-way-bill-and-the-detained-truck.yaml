@@ -1,0 +1,65 @@
+title: The Truck at the Check Post
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 3
+status: draft
+trigger:
+  channel: pingdesk
+  event: 'Prakash calls: a consignment is leaving in an hour and the e-way bill has not been
+    made.'
+delivery:
+  documents:
+  - title: Dispatch note
+    category: Other
+    content: 'Invoice MT/221: taxable 62,000 + IGST 11,160 = 73,160. Hyderabad to Vijayawada,
+      about 275 km. Vehicle TS09 UB 4411. Prakash proposes: split into two invoices of 36,580
+      on the same truck to avoid e-way bill.'
+hidden_error: Consignment value above Rs 50,000 needs an e-way bill; splitting invoices to avoid
+  it is evasion; validity depends on distance.
+student_task: State whether an e-way bill is needed, what goes in it, how long it is valid,
+  the risk of moving without it, and reply to Prakash.
+common_wrong: Splits the invoice to stay under the limit.
+correct_treatment: 'Consignment value 73,160 (includes tax) exceeds 50,000 so e-way bill is
+  mandatory before movement: Part A invoice details, Part B vehicle number. Validity 1 day per
+  200 km or part, so 2 days for 275 km. Moving without it risks detention under s.129 with penalty
+  of 200% of tax (about 22,320) for release by owner. Do not split.'
+law_reference: Rule 138 CGST Rules; s.129 CGST Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Do chhote invoice bana ke bhej do, check post wale ko kya pata.
+  why_wrong: Splitting a single consignment is deliberate evasion and the goods can be detained.
+consequence:
+  surfaces_week: 5
+  how: 'Prakash Rao writes to the trainee: The officer stopped our truck. They want penalty
+    before releasing the goods and the customer is cancelling.'
+  severity: moderate
+  message:
+    from: Prakash Rao
+    subject: Truck detained
+    body: The officer stopped our truck. They want penalty before releasing the goods and the
+      customer is cancelling.
+appraisal_notes: 'Credit: mandatory e-way bill, 2-day validity, penalty exposure, refused split.
+  Penalise: Splits the invoice to stay under the limit.'
+guidance:
+  steps:
+  - Compute consignment value including tax.
+  - Compare with threshold.
+  - Work out validity from distance.
+  - Give a clear instruction.
+  where_to_look:
+  - 'DriveBox: dispatch note.'
+  - ewaybillgst.gov.in; CGST Rule 138.
+  ai_help:
+  - Ask AI for the validity rule and check it against Rule 138(10).
+  - Draft your reply to Prakash in two lines.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

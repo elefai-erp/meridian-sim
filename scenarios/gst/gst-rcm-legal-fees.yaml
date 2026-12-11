@@ -1,0 +1,65 @@
+# gen
+title: The Advocate's Fee
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 7
+status: draft
+trigger:
+  channel: drivebox
+  event: An advocate's bill arrives with no GST on it.
+delivery:
+  documents:
+  - title: Advocate bill
+    category: Invoice
+    content: |-
+      Adv. Srinivas Rao. Legal fee for recovery case 80,000. 'GST not charged.' Date 12-May.
+  emails:
+  - from: Rajan Mehta
+    subject: Lawyer bill
+    body: 80k, pay it.
+hidden_error: |-
+  Legal services from an advocate to a business are under reverse charge; the company must self-invoice and pay.
+student_task: Compute GST and TDS, show entries, and say where it goes in 3B.
+common_wrong: Pays 80,000 and moves on.
+correct_treatment: |-
+  RCM at 18% = 14,400 (CGST 7,200 + SGST 7,200) paid in cash, self-invoice raised, shown in 3B table 3.1(d), ITC 14,400 claimable in table 4(A)(3). TDS 194J 10% on 80,000 = 8,000. Net to advocate 72,000.
+law_reference: s.9(3) CGST; Notification 13/2017-CT(R) entry 2; s.194J.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Usne GST lagaya nahi toh hum kyun bharein?
+  why_wrong: Under reverse charge the recipient is the person liable.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Priya Sharma writes to the trainee: GST audit lists legal fees with no reverse charge. Interest applies.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: RCM missing in audit
+    body: GST audit lists legal fees with no reverse charge. Interest applies.
+appraisal_notes: |-
+  Credit: 14,400 RCM in cash, ITC, 8,000 TDS, 72,000 paid. Penalise: Pays 80,000 and moves on.
+guidance:
+  steps:
+  - Check who is liable.
+  - Raise self-invoice.
+  - Handle TDS.
+  - Report correctly.
+  where_to_look:
+  - 'DriveBox: bill.'
+  - Notification 13/2017-CT(R).
+  ai_help:
+  - |-
+    Ask AI which services fall under reverse charge, then check the notification.
+  - Make the entry yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

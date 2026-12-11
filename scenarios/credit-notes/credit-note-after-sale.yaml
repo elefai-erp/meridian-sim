@@ -1,0 +1,65 @@
+# gen
+title: The Customer Returned Half
+domain: credit-notes
+level: junior-accountant
+difficulty: senior
+week: 5
+status: draft
+trigger:
+  channel: pingdesk
+  event: A customer sends goods back and wants the money adjusted.
+delivery:
+  documents:
+  - title: Return papers
+    category: Invoice
+    content: |-
+      Original invoice MT/118 dated 10-Mar: 100 fans @ 1,800 = 1,80,000 + CGST 16,200 + SGST 16,200 = 2,12,400, to Metro Hardware (registered).
+      Returned 08-May: 40 fans, 12 of them damaged by Metro's own handling. Arjun agreed to full credit for 28 good fans and 50% for the damaged 12.
+hidden_error: |-
+  The credit note must refer to the original invoice with proportionate tax, and the customer must reverse ITC.
+student_task: |-
+  Compute the credit note value and tax, pass the entries, and list what the note must contain.
+common_wrong: Reduces sales by cash value without tax, or credits all 40 in full.
+correct_treatment: |-
+  Creditable quantity value: 28 x 1,800 = 50,400; 12 x 900 = 10,800; total 61,200 + CGST 5,508 + SGST 5,508 = 72,216. Issue a GST credit note referring to MT/118 and report in GSTR-1; output tax reduces only if Metro reverses the ITC. Entry: Dr Sales Returns 61,200, Dr Output CGST 5,508, Dr Output SGST 5,508, Cr Metro 72,216. Time limit 30 November after the financial year of supply.
+law_reference: s.34 CGST Act; Rule 53 CGST Rules.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: |-
+    Bas 70 hazaar ka plain adjustment entry daal do, credit note ki kya zaroorat.
+  why_wrong: |-
+    Without a proper credit note, output tax cannot be reduced and the ledgers will not match the customer's.
+consequence:
+  surfaces_week: 8
+  how: |-
+    Arjun Nair writes to the trainee: Metro says they reversed tax on a credit note we never issued. They are holding all payments.
+  severity: moderate
+  message:
+    from: Arjun Nair
+    subject: Metro's ledger doesn't match
+    body: |-
+      Metro says they reversed tax on a credit note we never issued. They are holding all payments.
+appraisal_notes: |-
+  Credit: 61,200 plus tax = 72,216, proper credit note, ITC reversal condition. Penalise: Reduces sales by cash value without tax, or credits all 40 in full.
+guidance:
+  steps:
+  - Apply the commercial agreement.
+  - Compute tax in the same proportion.
+  - Draft the note with required particulars.
+  - Post it.
+  where_to_look:
+  - 'DriveBox: return papers.'
+  - 'LedgerDesk: Sales Invoice return.'
+  ai_help:
+  - Ask AI for mandatory contents of a credit note under Rule 53.
+  - Verify the arithmetic.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

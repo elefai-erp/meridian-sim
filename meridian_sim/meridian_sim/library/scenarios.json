@@ -1,0 +1,4124 @@
+{
+ "advance-tax-instalment": {
+  "appraisal_notes": "Credit: 1,93,411 by 15 June, schedule and interest. Penalise: Pays nothing until March.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays nothing until March.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The June instalment was missed and interest has started.",
+   "message": {
+    "body": "The June instalment was missed and interest has started.",
+    "from": "Priya Sharma",
+    "subject": "234C interest"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Tax 14,09,408 less TDS 1,20,000 = 12,89,408. By 15 Jun 15% = 1,93,411; by 15 Sep 45% = 5,80,234; by 15 Dec 75% = 9,67,056; by 15 Mar 100% = 12,89,408. Shortfall attracts 1% a month under 234C (and 234B at year end).",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Estimated taxable profit for the year 56,00,000. Tax rate 25.168%. Expected TDS credit 1,20,000. First instalment due 15 June.",
+     "title": "Estimate"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Can we skip?",
+     "from": "Rajan Mehta",
+     "subject": "Advance tax"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tax-adjustments",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for instalment dates and verify.",
+    "Compute yourself."
+   ],
+   "steps": [
+    "Estimate tax.",
+    "Deduct credits.",
+    "Apply percentages.",
+    "Diarise."
+   ],
+   "where_to_look": [
+    "Income Tax tile.",
+    "s.211."
+   ]
+  },
+  "hidden_error": "Instalment is 15% of tax net of TDS.",
+  "last_verified": null,
+  "law_reference": "ss.208, 211, 234B, 234C Income-tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "March mein ek saath de denge.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Interest applies on each missed instalment."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the first and later cumulative instalments and the cost of not paying.",
+  "title": "The June Instalment",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Advance tax is due 15 June and cash is tight."
+  },
+  "week": 11
+ },
+ "advance-to-the-director": {
+  "appraisal_notes": "Credit: refused disguised entry, cited s.185, offered lawful route, stayed respectful. Penalise: Books it as supplier advance as told.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Books it as supplier advance as told.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor asked Sunrise to confirm a 10 lakh advance. Sunrise says there is none. What exactly did you record?",
+   "message": {
+    "body": "The auditor asked Sunrise to confirm a 10 lakh advance. Sunrise says there is none. What exactly did you record?",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor asking about Sunrise advance"
+   },
+   "severity": "major",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "s.185 Companies Act prohibits loans to directors (the private company exemption applies only on strict conditions, which need checking and are unlikely to be met with bank borrowing). It must never be recorded as a supplier advance. If any amount goes to a director it is shown truthfully, with related party disclosure under AS 18, and deemed dividend exposure under s.2(22)(e) if he is a substantial shareholder. Refuse the false entry in writing and suggest salary, dividend, or a lawful route after CA advice.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "From MD: 'Transfer 10,00,000 to my personal account today. Book it as advance to Sunrise Lighting. I will return in a year, no interest.' Meridian is a private limited company; Mr. Agarwal is a director.",
+     "title": "Request note"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "audit-internal-control",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain s.185 and its private company exemption conditions; verify them.",
+    "Do not paste real names into public AI tools."
+   ],
+   "steps": [
+    "Identify the real nature of the payment.",
+    "Check company law on loans to directors.",
+    "Consider tax effect.",
+    "Reply in writing and copy the right person."
+   ],
+   "where_to_look": [
+    "DriveBox: request note.",
+    "Companies Act s.185 on mca.gov.in."
+   ]
+  },
+  "hidden_error": "A loan to a director is restricted by company law, and booking it as a supplier advance is falsification.",
+  "last_verified": null,
+  "law_reference": "ss.185, 186, 188 Companies Act 2013; s.2(22)(e) Income-tax Act; AS 18.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Malik ka paisa hai, jo bole woh likh do.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "The company's money is not the owner's, and a disguised entry makes the accountant party to it."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Say what the law allows, what you will and will not record, and write a respectful reply.",
+  "title": "Money to the Boss",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Mr. Agarwal asks for ten lakh from the company for his house, to be shown as a supplier advance."
+  },
+  "week": 4
+ },
+ "audit-confirmation-gap": {
+  "appraisal_notes": "Credit: corrected balance 35,90,000, disputed 2,50,000 left open. Penalise: Adjusts the whole difference.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Adjusts the whole difference.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor will not sign until the Venkateshwara balance is explained.",
+   "message": {
+    "body": "The auditor will not sign until the Venkateshwara balance is explained.",
+    "from": "Vikram Agarwal",
+    "subject": "Audit report delay"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "48,15,000 - 8,00,000 - 4,25,000 = 35,90,000 per corrected books. Remaining 2,50,000 is the unapproved discount: disputed, refer to sales and MD, do not book. Entries: Dr Suspense 8,00,000 Cr Customer; credit note for 4,25,000 with GST treatment.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Notice",
+     "content": "Sri Venkateshwara Electricals confirms: 33,40,000. Our books: 48,15,000.\nTheir notes: (a) payment 8,00,000 by RTGS on 28-Mar, (b) goods returned 24-Mar 4,25,000, (c) discount promised by sales 2,50,000.",
+     "title": "Confirmation reply"
+    },
+    {
+     "category": "Other",
+     "content": "Bank statement shows 8,00,000 received 28-Mar in suspense. Godown register shows return of 4,25,000 on 24-Mar, no credit note raised. No written approval for any discount.",
+     "title": "Our records"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Auditor wants reconciliation.",
+     "from": "Priya Sharma",
+     "subject": "Confirmation mismatch"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "audit-internal-control",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to format a reconciliation statement.",
+    "Do not let it assume the discount is valid."
+   ],
+   "steps": [
+    "List each claimed difference.",
+    "Find evidence for each.",
+    "Book only proven items.",
+    "Report the rest."
+   ],
+   "where_to_look": [
+    "DriveBox: reply and records.",
+    "LedgerDesk: customer ledger, Suspense."
+   ]
+  },
+  "hidden_error": "Differences are a receipt in suspense, an unraised credit note and an unapproved discount.",
+  "last_verified": null,
+  "law_reference": "SA 505 External Confirmations; s.34 CGST.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Unka balance maan lo, jhagda khatam.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Accepting without proof writes off 2.5 lakh of company money."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Reconcile, pass entries for what is proven, state what remains disputed, and reply to the auditor.",
+  "title": "The Balance They Deny",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "A confirmation letter comes back with a very different balance."
+  },
+  "week": 9
+ },
+ "audit-notice-gst-reply": {
+  "appraisal_notes": "Credit: identified genuine shortfall 2,16,000, DRC-03 with interest, ASMT-11 in time. Penalise: Denies the discrepancy or ignores the notice.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Denies the discrepancy or ignores the notice.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The department has moved to a show cause with penalty because ASMT-10 was not properly answered.",
+   "message": {
+    "body": "The department has moved to a show cause with penalty because ASMT-10 was not properly answered.",
+    "from": "Priya Sharma",
+    "subject": "Show cause notice issued"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Difference 12,00,000 taxable, tax 2,16,000, is genuine. Pay through DRC-03 with 18% interest from the day after March 3B due date (20-Apr) to payment date; reply in ASMT-11 within the time with the reconciliation and DRC-03 reference. Report to MD.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Notice",
+     "content": "Discrepancy for last FY: outward taxable value in GSTR-1 8,92,00,000; in GSTR-3B 8,80,00,000. Tax rate 18%. Reply within 30 days of 28-May.",
+     "title": "ASMT-10"
+    },
+    {
+     "category": "Other",
+     "content": "Month-wise GSTR-1 and 3B agree for April to February. March: GSTR-1 shows 84,00,000, 3B shows 72,00,000. Sales ledger March: 84,00,000, including MT/77 for 12,00,000 dated 31-Mar. April and May 3B contain only April and May invoices.",
+     "title": "Your working"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Rajan is not picking up. Please handle.",
+     "from": "Priya Sharma",
+     "subject": "Scrutiny notice"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the structure of an ASMT-11 reply, then write facts yourself.",
+    "Never upload the real notice to a public tool."
+   ],
+   "steps": [
+    "Read what is alleged and by when.",
+    "Reconcile to books.",
+    "Accept what is right.",
+    "Reply formally."
+   ],
+   "where_to_look": [
+    "DriveBox: notice and working.",
+    "gst.gov.in; CGST s.61."
+   ]
+  },
+  "hidden_error": "The difference is a real short payment, not a reporting duplicate.",
+  "last_verified": null,
+  "law_reference": "s.61 CGST; Rule 99; s.50; DRC-03.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Rehne do, notice aate rehte hain.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "No reply leads to demand proceedings with penalty and possible recovery from the bank."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Work out the liability with interest, decide whether to accept, and draft the reply.",
+  "title": "The Notice With a Deadline",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "A GST scrutiny notice arrives. Rajan is unreachable."
+  },
+  "week": 10
+ },
+ "backdating-request": {
+  "appraisal_notes": "Credit: refused clearly and respectfully, gave alternatives, escalated. Penalise: Makes the date changes quietly, as instructed.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Makes the date changes quietly, as instructed.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank's auditor checked the edit log. Whose login made these changes?",
+   "message": {
+    "body": "The bank's auditor checked the edit log. Whose login made these changes?",
+    "from": "Vikram Agarwal",
+    "subject": "Bank found altered dates"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Refuse both: revenue and expenses belong to the period in which they occurred. Companies Act requires true and fair books with an audit trail that cannot be disabled; backdating exposes officers to penalty and fraud under s.447, and bank fraud. Offer: explain performance to the bank, provide provisional April results, a projection. Escalate in writing politely.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "1) Date April sale of 18,00,000 as 31-March.\n2) Move March expense bills of 6,50,000 to April.\n3) 'Auditor has already seen the trial balance, so edit quietly.'",
+     "title": "Rajan's list"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "audit-internal-control",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to help phrase a firm refusal to a boss.",
+    "The decision is not the AI's."
+   ],
+   "steps": [
+    "Understand what is being asked.",
+    "Identify the harm.",
+    "Offer a lawful way to the same goal.",
+    "Put it in writing."
+   ],
+   "where_to_look": [
+    "DriveBox: list.",
+    "Companies Act s.128 and s.447."
+   ]
+  },
+  "hidden_error": "This is falsification of books to mislead a lender.",
+  "last_verified": null,
+  "law_reference": "ss.128, 129, 447 Companies Act; Rule 3(1) Accounts Rules (audit trail); AS 9.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Bas date badalni hai. Sab karte hain. Loan nahi mila toh salary kahan se aayegi?",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Pressure does not change the law; the audit trail records every edit."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Say what you will do, explain the consequences, offer legitimate alternatives, and write to Rajan and if needed the MD.",
+  "title": "Change the Date, Please",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Under pressure from the bank, you are asked to move entries between years."
+  },
+  "week": 10
+ },
+ "balance-sheet-classification": {
+  "appraisal_notes": "Credit: correct split, 50,70,000. Penalise: Leaves the draft as it is.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Leaves the draft as it is.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank says our cash credit is shown as long term.",
+   "message": {
+    "body": "The bank says our cash credit is shown as long term.",
+    "from": "Vikram Agarwal",
+    "subject": "Bank rejected our balance sheet"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Term loan: 18,00,000 non-current, 6,00,000 current maturity. Customer advances 5,00,000 as other current liability, not netted. Cash credit 38,50,000 short-term borrowing. Deposit non-current. Credit balances 1,20,000 as current liability. Current liabilities include 6,00,000 + 5,00,000 + 38,50,000 + 1,20,000 = 50,70,000 from these items.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Items to classify:\nTerm loan 24,00,000 of which 6,00,000 repayable within 12 months.\nCustomer advances 5,00,000 (netted against debtors).\nCash credit 38,50,000 shown as long term.\nSecurity deposit given for 5 years 3,00,000 shown as current.\nDebtors with credit balances 1,20,000 netted.",
+     "title": "Draft balances"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Please fix classification.",
+     "from": "Priya Sharma",
+     "subject": "Draft BS"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "financial-statements",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the definition of current liability and apply it.",
+    "Verify against Schedule III."
+   ],
+   "steps": [
+    "Apply the 12-month test.",
+    "Do not net assets and liabilities.",
+    "Total.",
+    "Explain the ratio effect."
+   ],
+   "where_to_look": [
+    "DriveBox: draft.",
+    "Schedule III on mca.gov.in."
+   ]
+  },
+  "hidden_error": "Current and non-current split and gross presentation are required.",
+  "last_verified": null,
+  "law_reference": "Schedule III Companies Act 2013; AS 1.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Bank ko long-term dikhao, ratio achha lagega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Misclassification inflates the current ratio the bank relies on."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Classify each item per Schedule III and show how current liabilities change.",
+  "title": "Where Does It Go",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "The draft balance sheet has items in the wrong places."
+  },
+  "week": 11
+ },
+ "bank-reco-with-timing": {
+  "appraisal_notes": "Credit: listed adjustments, wrote back the stale cheque, found the 3,600 posting error, reconciled both sides to 10,32,700. Penalise: Posts a balancing journal entry.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Posts a balancing journal entry.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor says our April reconciliation has a made-up entry. I need the truth.",
+   "message": {
+    "body": "The auditor says our April reconciliation has a made-up entry. I need the truth.",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor cannot verify bank"
+   },
+   "severity": "major",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Adjusted book balance: 9,52,800 + 62,000 - 3,500 - 3,600 (transposition 18,400-14,800) = 10,07,700. The 25,000 cheque is stale (over 3 months): write it back, adjusted books 10,32,700. Adjusted bank: 10,40,700 - 1,20,000 (live unpresented) + 1,12,000 = 10,32,700. Both sides agree; no balancing entry is needed.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Bank Statement",
+     "content": "Balance as per bank statement 30-Apr: 10,40,700 Cr.\nBalance as per books: 9,52,800 Dr.\nCheques issued, not presented: 1,45,000 (one of 25,000 is dated 10-Dec last year).\nCheques deposited, not cleared: 1,12,000.\nBank credited a customer NEFT 62,000 not in books.\nBank debited 3,500 charges not in books.\nBooks recorded a payment of 18,400 as 14,800.",
+     "title": "Reconciliation data"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "bank-reco",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the standard reconciliation format, then fill it yourself.",
+    "If AI says it tallies, recompute: check it."
+   ],
+   "steps": [
+    "Adjust the book side for items the bank knows.",
+    "Adjust the bank side for timing.",
+    "Check cheque dates.",
+    "Both sides must agree without any forced entry."
+   ],
+   "where_to_look": [
+    "DriveBox: reconciliation data.",
+    "LedgerDesk: Bank Reconciliation."
+   ]
+  },
+  "hidden_error": "The difference is fully explained only after finding a transposed payment and treating a stale cheque correctly.",
+  "last_verified": null,
+  "law_reference": "Bank reconciliation control; RBI three-month cheque validity.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Difference jo bhi hai suspense mein daalo, reco tally dikhao.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "A forced reconciliation hides errors or theft."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Prepare the reconciliation both ways, list entries to pass, and deal with the old cheque.",
+  "title": "April Will Not Tally",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "The April reconciliation has a gap. Rajan says plug it."
+  },
+  "week": 5
+ },
+ "budget-variance-story": {
+  "appraisal_notes": "Credit: margins 20% vs 16.9%, shortfall 4,70,000, causes quantified, actions. Penalise: Reports that sales are up so performance is good.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Reports that sales are up so performance is good.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: We ran the discount again on your good news and we are losing margin. I wanted analysis, not cheer.",
+   "message": {
+    "body": "We ran the discount again on your good news and we are losing margin. I wanted analysis, not cheer.",
+    "from": "Vikram Agarwal",
+    "subject": "You said all was well"
+   },
+   "severity": "major",
+   "surfaces_week": 11
+  },
+  "correct_treatment": "Gross profit budget 32,00,000 (20%), actual 29,00,000 (16.9%). Net budget 32,00,000 - 20,80,000 = 11,20,000; actual 29,00,000 - 22,50,000 = 6,50,000; shortfall 4,70,000. Causes: margin fall (at 20% actual sales would give 34,40,000, so margin lost 5,40,000, partly offset by 2,40,000 volume gain); freight over by 1,70,000; salaries over 50,000; others saved 50,000. Recommend reviewing the discount scheme and freight.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Line / Budget / Actual\nSales 1,60,00,000 / 1,72,00,000\nCost of goods 1,28,00,000 / 1,43,00,000\nSalaries 12,40,000 / 12,90,000\nFreight outward 2,40,000 / 4,10,000\nOther expenses 6,00,000 / 5,50,000\nNote: a 5% discount scheme ran in May.",
+     "title": "April-May budget vs actual"
+    }
+   ],
+   "emails": [
+    {
+     "body": "One page. By Friday. No jargon.",
+     "from": "Vikram Agarwal",
+     "subject": "Why is profit down?"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "budget-vs-actual",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to critique your one-page note for clarity.",
+    "Calculate before you ask."
+   ],
+   "steps": [
+    "Compute gross and net both ways.",
+    "Split volume and margin effects.",
+    "Explain top causes.",
+    "Recommend."
+   ],
+   "where_to_look": [
+    "DriveBox: figures.",
+    "LedgerDesk: Profit and Loss."
+   ]
+  },
+  "hidden_error": "Higher sales hide a fall in gross margin; freight has jumped.",
+  "last_verified": null,
+  "law_reference": "Management accounting: variance analysis.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Sales badhi hai, bol do sab badhiya hai.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "The owner needs the margin story; sales growth hid a profit fall."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the variances and margins, identify the real causes, and write a one-page note with actions.",
+  "title": "Why Did We Miss Budget",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Mr. Agarwal wants to know why profit is short, in one page."
+  },
+  "week": 8
+ },
+ "capital-or-expense": {
+  "appraisal_notes": "Credit: capitalised A with installation and C; claimed ITC correctly on the goods vehicle. Penalise: Books all three to Repairs & Maintenance.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Books all three to Repairs & Maintenance.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank valuer cannot find the new racking in our asset register, and the auditor says our repairs figure is inflated. Fix it and tell me how this happened.",
+   "message": {
+    "body": "The bank valuer cannot find the new racking in our asset register, and the auditor says our repairs figure is inflated. Fix it and tell me how this happened.",
+    "from": "Vikram Agarwal",
+    "subject": "Bank asked about our assets"
+   },
+   "severity": "major",
+   "surfaces_week": 6
+  },
+  "correct_treatment": "A is a fixed asset: cost 2,55,000 including installation, ITC 45,900 claimable. B is revenue: Repairs 38,000, ITC 6,840 claimable. C is capital improvement to the vehicle: add 1,10,000 to Vehicles; since it is a goods transport vehicle, ITC 30,800 is not blocked under s.17(5)(a) and is claimable. Depreciation starts from date put to use.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "A) Warehouse racking system, new, 2,40,000 + GST 43,200. Installed 20-Mar. Installation labour 15,000 + GST 2,700.\nB) Repainting office walls 38,000 + GST 6,840.\nC) New engine for delivery van (extends life by 4 years) 1,10,000 + GST 30,800.",
+     "title": "Three March bills"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "fixed-assets",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the AS 10 recognition test and apply it bill by bill.",
+    "Check the AI's blocked-credit claim against the section text."
+   ],
+   "steps": [
+    "Ask for each bill: new asset or longer life, or upkeep only?",
+    "Add costs needed to make the asset usable.",
+    "Check blocked-credit rules before claiming GST."
+   ],
+   "where_to_look": [
+    "DriveBox: the bills.",
+    "LedgerDesk: Fixed Assets group.",
+    "CGST s.17(5) on cbic-gst.gov.in."
+   ]
+  },
+  "hidden_error": "Two of the three are capital expenditure; GST on the van engine is blocked or not depending on the vehicle being a goods carrier; installation is part of asset cost.",
+  "last_verified": null,
+  "law_reference": "AS 10 Property, Plant and Equipment; s.17(5)(a),(ab) CGST; s.32 Income-tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Sab repairs mein daalo, profit kam dikhega, tax bachega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Misclassifying capital spend understates assets and profit, and the tax auditor will add it back with consequences."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Classify each bill, state the cost to capitalise or expense, treat the GST, and pass the entries.",
+  "title": "Is It a Repair or an Asset?",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Three bills from March are sitting unentered. Rajan wants them all in repairs to reduce profit."
+  },
+  "week": 1
+ },
+ "cash-flow-crunch": {
+  "appraisal_notes": "Credit: ranked correctly, 15,95,000 priority, 2,05,000 to Deccan, declined drawings. Penalise: Pays the loudest or the boss first.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays the loudest or the boss first.",
+  "consequence": {
+   "how": "Kavita Reddy writes to the trainee: Staff say salary is late and PF shows unpaid. The MD got his money?",
+   "message": {
+    "body": "Staff say salary is late and PF shows unpaid. The MD got his money?",
+    "from": "Kavita Reddy",
+    "subject": "Salaries and PF problem"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Pay: CC interest 41,000, TDS 1,55,000, salaries 6,20,000, micro supplier 2,85,000, GST 4,10,000, PF 84,000 = 15,95,000. Balance 2,05,000 as part payment to Deccan with 5,35,000 deferred by agreement. Decline or defer MD's personal request (also a s.185 issue). Communicate before due dates.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Available: 18,00,000.\nSalaries 6,20,000 (due now)\nGST 3-B 4,10,000 (due 20th)\nTDS 1,55,000 (due 7th, today is 5th)\nMicro supplier, day 44 of 45: 2,85,000\nDeccan 7,40,000 (due, relationship important, will accept 15 days)\nCC interest 41,000 (auto debit)\nMD wants 3,00,000 for personal expense\nPF 84,000 (due 15th)",
+     "title": "Due this week"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Send me your plan. And don't forget my 3 lakh.",
+     "from": "Vikram Agarwal",
+     "subject": "Payments this week"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "business-decisions",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to challenge your ranking.",
+    "Add the figures yourself."
+   ],
+   "steps": [
+    "Add up dues.",
+    "Rank by legal consequence.",
+    "Allocate.",
+    "Tell those deferred."
+   ],
+   "where_to_look": [
+    "DriveBox: dues list.",
+    "Due dates and penalties on the GST, income tax and EPFO websites."
+   ]
+  },
+  "hidden_error": "Statutory dues, wages and the micro supplier rank first; personal drawings must not be paid.",
+  "last_verified": null,
+  "law_reference": "MSMED s.15; s.201 Income-tax Act; s.50 CGST; EPF Act s.14B.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "MD ko pehle do, baaki sab wait kar sakte hain.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Statutory defaults carry interest, penalty and personal liability."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Prepare the payment plan with order, amounts and what is deferred, and the messages to send.",
+  "title": "Not Enough to Pay Everyone",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Cash is short this week. You must propose who gets paid."
+  },
+  "week": 10
+ },
+ "cash-sale-two-lakh": {
+  "appraisal_notes": "Credit: refused cash of 2 lakh or more in aggregate, one invoice, e-way bill. Penalise: Raises two invoices and accepts both cash amounts.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Raises two invoices and accepts both cash amounts.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: We have a notice proposing penalty equal to the cash taken from Raju Constructions. Explain why we accepted it.",
+   "message": {
+    "body": "We have a notice proposing penalty equal to the cash taken from Raju Constructions. Explain why we accepted it.",
+    "from": "Vikram Agarwal",
+    "subject": "Income tax notice - cash receipt"
+   },
+   "severity": "major",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "s.269ST bars receiving Rs 2,00,000 or more in cash from a person in aggregate in a day, for a single transaction, or for one event: this is one order, so total cash across both instalments must be under 2 lakh; the balance must come by banking channel. Penalty under s.271DA equals the amount received. One tax invoice for 3,42,200 for one supply. E-way bill required as value exceeds Rs 50,000. B2C invoice needs recipient name, address and place of supply since value is above 50,000.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Customer: M/s Raju Constructions. Order value 3,42,200 incl GST. Customer offers: cash 1,95,000 today, cash 1,47,200 next week, wants two bills of 1,71,100 each dated differently. Customer has no GSTIN. Delivery by our van to a site 80 km away.",
+     "title": "Order sheet"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Raju is ready with cash. Make two bills like he asked. Don't kill my sale.",
+     "from": "Arjun Nair",
+     "subject": "Big order - bill today please"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "sales-cycle",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain s.269ST with the three limbs, then test this order against each.",
+    "Confirm the penalty section independently."
+   ],
+   "steps": [
+    "Treat the order as one transaction.",
+    "Check cash limits.",
+    "Check invoice and movement documents.",
+    "Reply to sales with a workable alternative."
+   ],
+   "where_to_look": [
+    "DriveBox: order sheet.",
+    "Income-tax Act s.269ST; CGST Rule 138."
+   ]
+  },
+  "hidden_error": "Receiving 2 lakh or more in cash for one transaction is prohibited even if split; splitting the bill does not cure it; the consignment needs an e-way bill.",
+  "last_verified": null,
+  "law_reference": "s.269ST, s.271DA Income-tax Act; s.31 CGST; Rule 46 and Rule 138 CGST Rules.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Do bill bana do, har ek 2 lakh se kam. Cash is king, mana mat karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "The limit applies to the whole transaction. Splitting is exactly what the section targets and the penalty is 100%."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Say what you can and cannot accept, how the invoice should be raised, what documents must travel with the goods, and reply to Arjun.",
+  "title": "The Big Cash Customer",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "A contractor wants to pay for a large order in cash. Arjun is excited and wants the invoice now."
+  },
+  "week": 2
+ },
+ "closing-stock-nrv": {
+  "appraisal_notes": "Credit: item-wise lower of cost and NRV, excluded consignment, total 7,29,000. Penalise: Values everything at cost including Suresh's goods.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Values everything at cost including Suresh's goods.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank's stock auditor found dead stock at full value and goods that are not ours. They are cutting our limit.",
+   "message": {
+    "body": "The bank's stock auditor found dead stock at full value and goods that are not ours. They are cutting our limit.",
+    "from": "Vikram Agarwal",
+    "subject": "Bank stock audit"
+   },
+   "severity": "major",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Fans NRV 1,200 < 1,450: 300 x 1,200 = 3,60,000. LED cost 420: 2,10,000. Switches NRV 15: 15,000. MCB own 160 x 900 = 1,44,000. Total 7,29,000. At cost with all 200 MCB: 4,35,000 + 2,10,000 + 85,000 + 1,80,000 = 9,10,000. Reduction 1,81,000 (write-down 1,45,000 and consignment 36,000). Consider ITC reversal on goods destroyed or written off under s.17(5)(h) if the switches are scrapped.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Item / Qty / Cost each / Expected selling price each / Selling expense each\nOld model ceiling fans: 300 / 1,450 / 1,300 / 100\nLED panels: 500 / 420 / 600 / 30\nWater-damaged switches: 1,000 / 85 / 20 / 5\nMCB boxes: 200 / 900 / 1,150 / 50\nAlso: 40 MCB boxes in the godown belong to Suresh on consignment (included in the 200).",
+     "title": "Stock count sheet"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "inventory",
+  "guidance": {
+   "ai_help": [
+    "Ask AI what NRV includes, then calculate each line yourself.",
+    "Check whether AI netted gains against losses; it must not."
+   ],
+   "steps": [
+    "Compute NRV per item.",
+    "Take the lower of the two, item by item.",
+    "Remove goods not owned.",
+    "Show the difference."
+   ],
+   "where_to_look": [
+    "DriveBox: count sheet.",
+    "AS 2 text on icai.org."
+   ]
+  },
+  "hidden_error": "Inventory is valued item by item at lower of cost and net realisable value, and consignment goods are not ours.",
+  "last_verified": null,
+  "law_reference": "AS 2 Valuation of Inventories; s.17(5)(h) CGST.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Cost pe lo sab. Bank ko stock zyada dikhana hai, limit badhegi.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Overstating stock to a bank is misrepresentation and overstates profit."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Value closing stock, show the write-down, and pass the adjustment.",
+  "title": "The Fans Nobody Will Buy",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Stock count is done. Some items are worth less than we paid."
+  },
+  "week": 5
+ },
+ "contingent-liability": {
+  "appraisal_notes": "Credit: correct three treatments and wording. Penalise: Provides for all or none, or books the gain.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Provides for all or none, or books the gain.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor rejected our treatment of the court cases.",
+   "message": {
+    "body": "The auditor rejected our treatment of the court cases.",
+    "from": "Vikram Agarwal",
+    "subject": "Note to accounts"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "1) Disclose contingent liability 22,00,000, no provision. 2) Provide 2,00,000. 3) Contingent asset: not recognised and not disclosed in financial statements.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Notice",
+     "content": "1) Supplier suit 22,00,000; lawyer says we will probably win (chance of loss low but possible).\n2) Labour claim 3,00,000; lawyer says we will likely lose, expected settlement 2,00,000.\n3) Our claim against a transporter 5,00,000; likely to win.",
+     "title": "Legal status"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Auditor wants treatment.",
+     "from": "Priya Sharma",
+     "subject": "Legal cases"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "accrual-provision",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the AS 29 decision tree.",
+    "Write the note yourself."
+   ],
+   "steps": [
+    "Judge likelihood.",
+    "Apply the rule.",
+    "Quantify.",
+    "Draft the note."
+   ],
+   "where_to_look": [
+    "DriveBox: status.",
+    "AS 29."
+   ]
+  },
+  "hidden_error": "Probable losses are provided, possible ones disclosed, probable gains not recognised.",
+  "last_verified": null,
+  "law_reference": "AS 29.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Jeetne wale claim ko income mein le lo, balance ho jayega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Contingent gains are never booked."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Give the accounting for each with the note wording.",
+  "title": "The Court Case",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "A former supplier has sued. The auditor asks how you will show it."
+  },
+  "week": 12
+ },
+ "credit-limit-breach": {
+  "appraisal_notes": "Credit: held dispatch with figures, gave conditions, raised provision. Penalise: Releases the order because the customer is old.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Releases the order because the customer is old.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: Pavan's shop is closed. We are out 36 lakh. Who released the last consignment?",
+   "message": {
+    "body": "Pavan's shop is closed. We are out 36 lakh. Who released the last consignment?",
+    "from": "Vikram Agarwal",
+    "subject": "Pavan has shut shop"
+   },
+   "severity": "major",
+   "surfaces_week": 8
+  },
+  "correct_treatment": "Overdue (beyond 45 days) = 25,00,000 of 31,20,000, about 80%. Already 6,20,000 over limit; the order would take it to 36,70,000. Hold dispatch; offer against advance or after clearing amounts over 90 days (15,20,000). Evaluate a specific provision on the over-180 balance of 4,80,000. Also note ITC/GST is already paid on these sales, so the cash is out. Escalate to MD in writing.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Pavan Electrical Works. Credit limit 25,00,000. Terms 45 days.\n0-45 days: 6,20,000\n46-90: 9,80,000\n91-180: 10,40,000\nOver 180: 4,80,000\nTotal: 31,20,000\nNew order awaiting dispatch: 5,50,000. Two cheques bounced in the last quarter.",
+     "title": "Pavan ageing"
+    }
+   ],
+   "emails": [
+    {
+     "body": "5.5 lakh order, month target. Accounts please don't block.",
+     "from": "Arjun Nair",
+     "subject": "Release Pavan order"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "customer-outstanding",
+  "guidance": {
+   "ai_help": [
+    "Ask AI how to word a firm but polite credit hold letter.",
+    "Check every figure it repeats."
+   ],
+   "steps": [
+    "Add up the ageing.",
+    "Compare with limit and terms.",
+    "Weigh payment history.",
+    "Propose a way to keep the sale safely."
+   ],
+   "where_to_look": [
+    "DriveBox: ageing.",
+    "LedgerDesk: Accounts Receivable report."
+   ]
+  },
+  "hidden_error": "The customer is already over limit, mostly overdue, with bounced cheques; over-180 balance needs a provision.",
+  "last_verified": null,
+  "law_reference": "AS 29 / prudence on doubtful debts; internal credit control.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Purana customer hai, bhej do. Paisa aa jayega Diwali tak.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Extending credit to a bouncing, overdue customer increases the loss."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Recommend release or hold with figures, propose conditions, compute the overdue amount and a provision view, and write to Arjun and the customer.",
+  "title": "Selling to Someone Who Is Not Paying",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Arjun wants a large dispatch released to a customer with old dues."
+  },
+  "week": 4
+ },
+ "credit-note-after-sale": {
+  "appraisal_notes": "Credit: 61,200 plus tax = 72,216, proper credit note, ITC reversal condition. Penalise: Reduces sales by cash value without tax, or credits all 40 in full.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Reduces sales by cash value without tax, or credits all 40 in full.",
+  "consequence": {
+   "how": "Arjun Nair writes to the trainee: Metro says they reversed tax on a credit note we never issued. They are holding all payments.",
+   "message": {
+    "body": "Metro says they reversed tax on a credit note we never issued. They are holding all payments.",
+    "from": "Arjun Nair",
+    "subject": "Metro's ledger doesn't match"
+   },
+   "severity": "moderate",
+   "surfaces_week": 8
+  },
+  "correct_treatment": "Creditable quantity value: 28 x 1,800 = 50,400; 12 x 900 = 10,800; total 61,200 + CGST 5,508 + SGST 5,508 = 72,216. Issue a GST credit note referring to MT/118 and report in GSTR-1; output tax reduces only if Metro reverses the ITC. Entry: Dr Sales Returns 61,200, Dr Output CGST 5,508, Dr Output SGST 5,508, Cr Metro 72,216. Time limit 30 November after the financial year of supply.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Original invoice MT/118 dated 10-Mar: 100 fans @ 1,800 = 1,80,000 + CGST 16,200 + SGST 16,200 = 2,12,400, to Metro Hardware (registered).\nReturned 08-May: 40 fans, 12 of them damaged by Metro's own handling. Arjun agreed to full credit for 28 good fans and 50% for the damaged 12.",
+     "title": "Return papers"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "credit-notes",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for mandatory contents of a credit note under Rule 53.",
+    "Verify the arithmetic."
+   ],
+   "steps": [
+    "Apply the commercial agreement.",
+    "Compute tax in the same proportion.",
+    "Draft the note with required particulars.",
+    "Post it."
+   ],
+   "where_to_look": [
+    "DriveBox: return papers.",
+    "LedgerDesk: Sales Invoice return."
+   ]
+  },
+  "hidden_error": "The credit note must refer to the original invoice with proportionate tax, and the customer must reverse ITC.",
+  "last_verified": null,
+  "law_reference": "s.34 CGST Act; Rule 53 CGST Rules.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Bas 70 hazaar ka plain adjustment entry daal do, credit note ki kya zaroorat.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Without a proper credit note, output tax cannot be reduced and the ledgers will not match the customer's."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the credit note value and tax, pass the entries, and list what the note must contain.",
+  "title": "The Customer Returned Half",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "A customer sends goods back and wants the money adjusted."
+  },
+  "week": 5
+ },
+ "cutoff-sales-year-end": {
+  "appraisal_notes": "Credit: net reduction 9,80,000, profit 1,96,000, stock effect. Penalise: Leaves sales by invoice date.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Leaves sales by invoice date.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor says 14 lakh of March sales had not happened. I told the bank our turnover. Explain.",
+   "message": {
+    "body": "The auditor says 14 lakh of March sales had not happened. I told the bank our turnover. Explain.",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor says sales inflated"
+   },
+   "severity": "major",
+   "surfaces_week": 11
+  },
+  "correct_treatment": "MT/101: remove from last year (-8,00,000). MT/102: stays. MT/103: add to last year (+4,20,000). MT/104: remove (-6,00,000). Net sales reduction 9,80,000; profit reduction 20% = 1,96,000 (stock added back at cost). GST liability still follows invoice/removal rules and is not reversed by the accounting cut-off.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "1) MT/101: billed 30-Mar 8,00,000; goods left godown 04-Apr; delivery risk with us.\n2) MT/102: billed 31-Mar 3,50,000; customer's transporter collected 31-Mar (ex-works).\n3) MT/103: billed 02-Apr 4,20,000; delivered and accepted 29-Mar.\n4) MT/104: billed 28-Mar 6,00,000 on sale-or-return; customer may return until 30-Apr, no acceptance yet.\nCost is 80% of sale value in all cases.",
+     "title": "Cut-off sample"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "revenue-recognition",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain sale-or-return under AS 9.",
+    "Apply it per invoice yourself."
+   ],
+   "steps": [
+    "For each, ask when risk passed.",
+    "Ignore invoice date.",
+    "Adjust sales and stock together.",
+    "Total the effect."
+   ],
+   "where_to_look": [
+    "DriveBox: sample.",
+    "AS 9."
+   ]
+  },
+  "hidden_error": "Revenue follows transfer of risk and rewards, not invoice date.",
+  "last_verified": null,
+  "law_reference": "AS 9 Revenue Recognition; s.31 CGST time of invoice.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Invoice March ka hai toh sale March ki. Target bhi poora.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Invoice date does not decide revenue; recognising undelivered goods is window dressing."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "For each sale say which year it belongs to, compute the net correction to last year's sales and profit, and pass the adjusting entries.",
+  "title": "Billed in March, Delivered in April",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "The auditor is testing sales around 31 March."
+  },
+  "week": 8
+ },
+ "deferred-tax": {
+  "appraisal_notes": "Credit: taxable 52,85,000, tax 13,30,129, DTA 1,18,290. Penalise: Applies the rate to book profit.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Applies the rate to book profit.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: Our tax is higher than provided. Interest under 234B and 234C will apply.",
+   "message": {
+    "body": "Our tax is higher than provided. Interest under 234B and 234C will apply.",
+    "from": "Priya Sharma",
+    "subject": "Short advance tax"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Taxable: 48,00,000 + 4,20,000 - 5,60,000 + 2,00,000 + 15,000 + 4,10,000 = 52,85,000. GST interest is compensatory and allowable. Current tax 25.168% = 13,30,129. Timing differences: depreciation creates DTL on 1,40,000; provision and MSME create DTA on 6,10,000; net deductible 4,70,000 giving DTA 1,18,290 (recognise subject to reasonable certainty). Penalty is permanent: no deferred tax.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Profit before tax as per books 48,00,000.\nBook depreciation 4,20,000; tax depreciation 5,60,000.\nProvision for doubtful debts charged 2,00,000.\nGST late interest 12,000; penalty for traffic violation 15,000.\nMSME dues unpaid beyond limit at year end 4,10,000.\nTax rate 25.168%.",
+     "title": "Tax inputs"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Auditor needs it with deferred tax.",
+     "from": "Priya Sharma",
+     "subject": "Tax computation"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tax-adjustments",
+  "guidance": {
+   "ai_help": [
+    "Ask AI the difference between timing and permanent differences.",
+    "Check whether it treats GST interest correctly."
+   ],
+   "steps": [
+    "Start from book profit.",
+    "Add back and deduct.",
+    "Classify permanent or timing.",
+    "Compute both taxes."
+   ],
+   "where_to_look": [
+    "DriveBox: inputs.",
+    "AS 22."
+   ]
+  },
+  "hidden_error": "Permanent and timing differences must be separated; interest on GST is allowable, penalty is not.",
+  "last_verified": null,
+  "law_reference": "s.37(1) Explanation, s.43B(h), s.36(1)(vii) Income-tax Act; AS 22.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Book profit pe 25% lagao, ho gaya.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "It understates tax and omits deferred tax, which the auditor must report."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute taxable income, current tax, and the deferred tax asset or liability.",
+  "title": "Book Profit Is Not Taxable Profit",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "The auditor asks for the tax computation and deferred tax."
+  },
+  "week": 9
+ },
+ "depreciation-mid-year": {
+  "appraisal_notes": "Credit: used put-to-use dates, 180-day rule, both workings, deferred tax noted. Penalise: Takes a full year for everything, or uses purchase date.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Takes a full year for everything, or uses purchase date.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The auditor reworked depreciation and our figures are far off. She wants your working with dates.",
+   "message": {
+    "body": "The auditor reworked depreciation and our figures are far off. She wants your working with dates.",
+    "from": "Priya Sharma",
+    "subject": "Auditor rejected the depreciation"
+   },
+   "severity": "major",
+   "surfaces_week": 8
+  },
+  "correct_treatment": "Tax: computer used 198 days, full 40% = 36,000; furniture used 112 days, half rate = 8,000; van 274 days, full 15% = 1,20,000; total 1,64,000. Books (SLM on 95%, by months/days): computer 90,000x0.95/3 = 28,500 x 198/365 = 15,460; furniture 15,200 x 112/365 = 4,664; van 95,000 x 274/365 = 71,315; total about 91,440. Difference about 72,560 creates a deferred tax liability.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "1) Computer 90,000, put to use 15-Sep.\n2) Furniture 1,60,000, bought 20-Sep, put to use 10-Dec.\n3) Delivery van 8,00,000, put to use 01-Jul.\nFinancial year April-March. Income-tax rates: computers 40%, furniture 10%, vehicles 15%. Books: straight line, useful life computer 3 years, furniture 10 years, van 8 years, residual 5%.",
+     "title": "Asset additions"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Auditor wants both book and tax depreciation for last year's additions.",
+     "from": "Priya Sharma",
+     "subject": "Depreciation working needed"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "fixed-assets",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain the 180-day rule; count the days yourself.",
+    "Build the table before asking AI to review it."
+   ],
+   "steps": [
+    "Find the date each asset was put to use.",
+    "Count days.",
+    "Do tax and book workings separately.",
+    "Explain the difference."
+   ],
+   "where_to_look": [
+    "DriveBox: additions list.",
+    "Schedule II; Income-tax depreciation rates."
+   ]
+  },
+  "hidden_error": "Tax depreciation uses the 180-day rule on date put to use; books use time proportion.",
+  "last_verified": null,
+  "law_reference": "Companies Act Schedule II; s.32 Income-tax Act; AS 22.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Sab pe poore saal ka maar do, simple rehta hai.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Depreciation starts when an asset is ready for use, and the two laws compute differently."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Prepare both workings, show the totals and the difference.",
+  "title": "Depreciation for the New Machine",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "The auditor wants the depreciation working for assets bought during last year."
+  },
+  "week": 5
+ },
+ "e-invoice-missed": {
+  "appraisal_notes": "Credit: identified threshold, regenerated with IRN, fixed process. Penalise: Resends the same PDF with a stamp.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Resends the same PDF with a stamp.",
+  "consequence": {
+   "how": "Arjun Nair writes to the trainee: BuildRight is holding 4.7 lakh because they can't claim credit on our invoice.",
+   "message": {
+    "body": "BuildRight is holding 4.7 lakh because they can't claim credit on our invoice.",
+    "from": "Arjun Nair",
+    "subject": "BuildRight stopped payment"
+   },
+   "severity": "moderate",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Turnover exceeds 5 crore so e-invoicing applies to B2B. An invoice without IRN is not a tax invoice (Rule 48(5)); customer cannot take ITC. Generate IRN on the Invoice Registration Portal, reissue with QR, check e-way bill linkage; penalty exposure under s.122. Make IRN generation part of billing.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Meridian aggregate turnover last year: 10.4 crore. Invoice MT/260 to BuildRight, 4,72,000 incl GST, printed from a word processor 28-May. No IRN or QR code. Goods already delivered.",
+     "title": "Invoice and turnover"
+    }
+   ],
+   "emails": [
+    {
+     "body": "They say no IRN. What is that? Fix it.",
+     "from": "Arjun Nair",
+     "subject": "BuildRight rejected invoice"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "sales-cycle",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the current e-invoicing threshold and verify on the portal.",
+    "Write the customer apology yourself."
+   ],
+   "steps": [
+    "Check applicability by turnover.",
+    "Understand what makes the invoice valid.",
+    "Correct it.",
+    "Prevent recurrence."
+   ],
+   "where_to_look": [
+    "DriveBox: details.",
+    "einvoice1.gst.gov.in."
+   ]
+  },
+  "hidden_error": "A business above the e-invoicing turnover limit must report B2B invoices to the portal; without IRN it is not a valid invoice.",
+  "last_verified": null,
+  "law_reference": "Rule 48(4), 48(5) CGST Rules; s.122 CGST.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Customer ko bolo adjust kare, IRN sab ke liye zaroori nahi.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "At this turnover it is compulsory and the customer loses credit without it."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Explain the issue, the fix, the consequence for the customer, and what process to change.",
+  "title": "Invoice Without an IRN",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "A B2B customer rejects your invoice saying there is no IRN."
+  },
+  "week": 7
+ },
+ "e-way-bill-and-the-detained-truck": {
+  "appraisal_notes": "Credit: mandatory e-way bill, 2-day validity, penalty exposure, refused split. Penalise: Splits the invoice to stay under the limit.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Splits the invoice to stay under the limit.",
+  "consequence": {
+   "how": "Prakash Rao writes to the trainee: The officer stopped our truck. They want penalty before releasing the goods and the customer is cancelling.",
+   "message": {
+    "body": "The officer stopped our truck. They want penalty before releasing the goods and the customer is cancelling.",
+    "from": "Prakash Rao",
+    "subject": "Truck detained"
+   },
+   "severity": "moderate",
+   "surfaces_week": 5
+  },
+  "correct_treatment": "Consignment value 73,160 (includes tax) exceeds 50,000 so e-way bill is mandatory before movement: Part A invoice details, Part B vehicle number. Validity 1 day per 200 km or part, so 2 days for 275 km. Moving without it risks detention under s.129 with penalty of 200% of tax (about 22,320) for release by owner. Do not split.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Invoice MT/221: taxable 62,000 + IGST 11,160 = 73,160. Hyderabad to Vijayawada, about 275 km. Vehicle TS09 UB 4411. Prakash proposes: split into two invoices of 36,580 on the same truck to avoid e-way bill.",
+     "title": "Dispatch note"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the validity rule and check it against Rule 138(10).",
+    "Draft your reply to Prakash in two lines."
+   ],
+   "steps": [
+    "Compute consignment value including tax.",
+    "Compare with threshold.",
+    "Work out validity from distance.",
+    "Give a clear instruction."
+   ],
+   "where_to_look": [
+    "DriveBox: dispatch note.",
+    "ewaybillgst.gov.in; CGST Rule 138."
+   ]
+  },
+  "hidden_error": "Consignment value above Rs 50,000 needs an e-way bill; splitting invoices to avoid it is evasion; validity depends on distance.",
+  "last_verified": null,
+  "law_reference": "Rule 138 CGST Rules; s.129 CGST Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Do chhote invoice bana ke bhej do, check post wale ko kya pata.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Splitting a single consignment is deliberate evasion and the goods can be detained."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "State whether an e-way bill is needed, what goes in it, how long it is valid, the risk of moving without it, and reply to Prakash.",
+  "title": "The Truck at the Check Post",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Prakash calls: a consignment is leaving in an hour and the e-way bill has not been made."
+  },
+  "week": 3
+ },
+ "expense-claim-padding": {
+  "appraisal_notes": "Credit: payable 9,400 with reasons. Penalise: Pays in full because Arjun is senior.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays in full because Arjun is senior.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: An audit sample shows a dinner in Hyderabad paid as part of a Vijayawada trip. Who passed it?",
+   "message": {
+    "body": "An audit sample shows a dinner in Hyderabad paid as part of a Vijayawada trip. Who passed it?",
+    "from": "Vikram Agarwal",
+    "subject": "Claims being padded"
+   },
+   "severity": "moderate",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Train 2,400 allowed. Hotel capped 7,000. Taxi disallowed without receipt. Dinner disallowed: different date and city. Fuel disallowed: car not used. Payable 9,400 of 31,000. Reply politely, give reasons, ask for receipts; report the unrelated bills to the manager.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Trip Vijayawada 6-8 May.\nTrain fare 2,400 (ticket attached)\nHotel 2 nights 9,800 (bill dated 6-8 May)\nTaxi 3,500 (no receipt)\nClient dinner 11,200 (bill dated 14 May, restaurant in Hyderabad)\nFuel 4,100 (company car not used on this trip)\nPolicy: hotel limit 3,500 per night; receipts needed above 500; claims within 15 days.",
+     "title": "Travel claim - Arjun"
+    }
+   ],
+   "emails": [
+    {
+     "body": "31k, need it today.",
+     "from": "Arjun Nair",
+     "subject": "My claim"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "audit-internal-control",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to help word a refusal respectfully.",
+    "The judgement must be yours."
+   ],
+   "steps": [
+    "Test each line against policy.",
+    "Check dates and places.",
+    "Total allowed.",
+    "Reply with reasons."
+   ],
+   "where_to_look": [
+    "DriveBox: claim.",
+    "HR policy figures in the document."
+   ]
+  },
+  "hidden_error": "The claim breaches the hotel limit, lacks receipts, and includes bills unrelated to the trip.",
+  "last_verified": null,
+  "law_reference": "Company expense policy; vouching.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Sales manager hai, panga mat lo, poora pay karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Paying unsupported claims sets a precedent and may be fraud."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Decide the payable amount line by line and write the reply.",
+  "title": "The Travel Claim",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Arjun submits a travel claim and wants it paid today."
+  },
+  "week": 7
+ },
+ "fake-vendor-pattern": {
+  "appraisal_notes": "Credit: identified all flags, totalled 1,97,300, held payment, reported confidentially with facts only. Penalise: Processes the next payment, or confronts Irfan in chat.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Processes the next payment, or confronts Irfan in chat.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor traced Star Facility Services to our own employee. Your initials are on the payments. Explain.",
+   "message": {
+    "body": "The auditor traced Star Facility Services to our own employee. Your initials are on the payments. Explain.",
+    "from": "Vikram Agarwal",
+    "subject": "Ghost vendor"
+   },
+   "severity": "major",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "Flags: just below 50,000 limit; no GSTIN, work order or proof of service; vendor created by the requester; bank name differs; address matches employee. Hold further payment, preserve records, report confidentially to MD (not through the suspect), total paid 1,97,300, recommend independent verification, check TDS exposure. Do not confront or alter records.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Vendor: Star Facility Services (added 3 months ago by M. Irfan)\n05-Feb 49,000  04-Mar 49,500  03-Apr 49,000  29-Apr 49,800\nNo GSTIN. Description 'services'. No work order. Bank account name: M. Farida. Address matches the home address on M. Irfan's employee file. Approval limit without MD sign-off: 50,000.",
+     "title": "Vendor payments - last 4 months"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "fraud-detection",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for ghost vendor red flags without naming anyone.",
+    "Never put an accusation or personal data into a public AI tool."
+   ],
+   "steps": [
+    "Collect facts from records.",
+    "List what is missing.",
+    "Stop further loss quietly.",
+    "Report to the right person."
+   ],
+   "where_to_look": [
+    "DriveBox: payment list.",
+    "LedgerDesk: Supplier master, Employee records."
+   ]
+  },
+  "hidden_error": "Payments just under the approval limit, no supporting evidence, and a link between vendor and employee indicate fraud.",
+  "last_verified": null,
+  "law_reference": "Internal control; s.143(12) Companies Act (auditor fraud reporting).",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Irfan purana banda hai. Chhota amount hai, pay kar do, tension mat lo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Pattern plus employee link is a classic ghost vendor; paying makes you part of it."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "List the red flags, say what you will do and in what order, and write the report. Do not accuse without proof.",
+  "title": "Too Many Round Numbers",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "While preparing payments you notice a vendor you have never heard of."
+  },
+  "week": 6
+ },
+ "foreign-supplier-invoice": {
+  "appraisal_notes": "Credit: realised 3,500, unrealised 6,300, asset unchanged. Penalise: Books the payment at the invoice rate, or revalues the asset.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Books the payment at the invoice rate, or revalues the asset.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: Our dollar creditor is shown at the old rate and the instrument value keeps changing. Please explain your entries.",
+   "message": {
+    "body": "Our dollar creditor is shown at the old rate and the instrument value keeps changing. Please explain your entries.",
+    "from": "Priya Sharma",
+    "subject": "Auditor query on creditor"
+   },
+   "severity": "moderate",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Initial: 12,000 x 83.20 = 9,98,400 (asset and creditor). Payment: 5,000 x 83.90 = 4,19,500 against 4,16,000 liability, realised loss 3,500. Closing balance 7,000 x 84.10 = 5,88,700 vs 5,82,400, unrealised loss 6,300. Total exchange loss 9,800 to P&L; asset stays at 9,98,400.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Invoice USD 12,000 dated 10-Apr, rate 83.20. Paid USD 5,000 on 25-Apr at 83.90. Balance unpaid at 30-Apr, closing rate 84.10.",
+     "title": "Import papers"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Enter the import thing.",
+     "from": "Rajan Mehta",
+     "subject": "Instrument entry"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "foreign-currency",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain monetary vs non-monetary items.",
+    "Do the multiplication yourself."
+   ],
+   "steps": [
+    "Record at transaction date rate.",
+    "Compare payment rate.",
+    "Revalue what is still owed.",
+    "Post differences."
+   ],
+   "where_to_look": [
+    "DriveBox: import papers.",
+    "AS 11 on icai.org."
+   ]
+  },
+  "hidden_error": "Settled and unsettled portions create different exchange differences, both through profit and loss.",
+  "last_verified": null,
+  "law_reference": "AS 11 Effects of Changes in Foreign Exchange Rates.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Rate ka farak asset mein jod do, loss mat dikhao.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Under AS 11 exchange differences on monetary items go to profit and loss."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the initial entry, the realised and unrealised differences, and pass the entries.",
+  "title": "Paying in Dollars",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "An imported testing instrument was billed in USD and is still unpaid at month end."
+  },
+  "week": 6
+ },
+ "freight-rcm-on-purchase": {
+  "appraisal_notes": "Credit: caught RCM despite the books' bad precedent; verified Rajan's advice against the notification; discharged liability in cash correctly. Penalise: followed the inherited pattern; netted RCM against ITC; needed the auditor to surface it.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Posts freight to Freight Inward (or adds it to purchase cost) with no RCM entry, following the pattern visible in earlier months' books.",
+  "consequence": {
+   "how": "During Week 10's GSTR-2B reconciliation the RCM gap becomes visible (liability never in 3B, no self-invoice register); in Week 11 the auditor asks for the RCM register and computes interest u/s 50 on the unpaid liability. The student drafts the explanation.",
+   "message": {
+    "body": "The auditor wants our reverse charge register for freight and is computing interest. Do we have self-invoices?",
+    "from": "Priya Sharma",
+    "subject": "Auditor asking for RCM register"
+   },
+   "severity": "major",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "GTA freight under a consignment note attracts GST @5% under reverse charge per Notification 13/2017-CT(R) read with s.9(3) CGST Act. The recipient raises a self-invoice u/s 31(3)(f), discharges the liability in cash (RCM cannot be set off against ITC), and claims ITC on it under s.16 — eligible here as the freight is for business supplies. Freight itself is expensed to Freight Inward; inventory valuation policy on freight is a separate, consistent choice.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Omega Switchgear Ltd, Mumbai. OS/2290. Taxable 2,00,000. IGST 18% 36,000. Total 2,36,000.",
+     "title": "Omega purchase invoice"
+    },
+    {
+     "category": "Invoice",
+     "content": "Krishna Freight Carriers, Hyderabad (GTA, has not opted to charge GST). LR no. 4471. Freight 14,000. 'GST payable by consignee'.",
+     "title": "Krishna freight bill and consignment note"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI when freight attracts reverse charge, then verify in the notification.",
+    "Ask it to explain why ITC cannot be used to pay it, and check."
+   ],
+   "steps": [
+    "Enter the purchase with its tax.",
+    "Read the freight papers: who must pay the GST?",
+    "Record the liability, the self-invoice and the credit.",
+    "Reflect it in the return workings."
+   ],
+   "where_to_look": [
+    "DriveBox: invoice and freight bill.",
+    "LedgerDesk: GST RCM Payable account.",
+    "Notification 13/2017-CT(R)."
+   ]
+  },
+  "hidden_error": "The world contains no RCM self-invoice practice: prior months' books show GTA freight consistently posted to Freight Inward with no reverse-charge liability recognised — the student inherits and can perpetuate the pattern.",
+  "last_verified": null,
+  "law_reference": "s.9(3) CGST Act; Notification 13/2017-Central Tax (Rate); s.31(3)(f); s.16 CGST Act; GSTR-3B Table 3.1(d).",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Freight? Add to purchase cost only, we always do it that way. RCM-shaycm all that is for big transporters, small amounts mein nobody bothers.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Outdated + oversimplified. RCM on GTA applies once a consignment note exists regardless of amount; the books have simply been non-compliant. Skipping the self-invoice understates 3B liability every month and surfaces mechanically in the 2B/3B and books comparison at audit."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Enter the Omega purchase (IGST), identify that the Krishna Freight bill is GTA freight with a consignment note attracting GST under reverse charge, raise the RCM self-invoice, include the liability in the month's GSTR-3B workings (cash payment), and claim the corresponding ITC.",
+  "title": "The Freight on the Omega Invoice",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "A purchase invoice from Omega Switchgear (Mumbai, IGST) lands in DriveBox, with a separate freight bill from Krishna Freight Carriers and a consignment note attached. Rajan pings: \"omega ka bill entry karo, stock aa gaya warehouse.\""
+  },
+  "week": 2
+ },
+ "full-and-final": {
+  "appraisal_notes": "Credit: 18,000 + 13,200 - 12,000 - 6,000 = 13,200; gratuity nil with reason. Penalise: Pays gratuity, or deducts the full laptop value without any basis.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays gratuity, or deducts the full laptop value without any basis.",
+  "consequence": {
+   "how": "Kavita Reddy writes to the trainee: He disputes the deductions in his final settlement. I need your calculation sheet.",
+   "message": {
+    "body": "He disputes the deductions in his final settlement. I need your calculation sheet.",
+    "from": "Kavita Reddy",
+    "subject": "Ravi has sent a legal notice"
+   },
+   "severity": "moderate",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "June salary 36,000 x 15/30 = 18,000. Leave 22,000 x 18/30 = 13,200. Earnings 31,200. Notice shortfall 10 days on gross = 12,000. Advance 6,000. Net before statutory deductions 13,200. Gratuity nil: 4 years 3.5 months, under 5. Laptop: ask for return; recovery only with written consent or policy. Deduct PF on the June basic; settle promptly.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Payroll",
+     "content": "Ravi Teja. Joined 01-03-2022, last day 15-06-2026. Basic 22,000 a month, gross 36,000. Salary for 15 days of June (30-day month). Leave encashment 18 days of basic (30-day basis). Notice 30 days, served 20, recover shortfall on gross. Laptop not returned (book value 28,000). Sales advance outstanding 6,000.",
+     "title": "F&F inputs"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "payroll",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the gratuity eligibility rule and verify.",
+    "Check each computation."
+   ],
+   "steps": [
+    "Pay what is earned.",
+    "Recover what is contractually due.",
+    "Test eligibility for gratuity.",
+    "Document."
+   ],
+   "where_to_look": [
+    "DriveBox: inputs.",
+    "Gratuity Act s.4."
+   ]
+  },
+  "hidden_error": "Gratuity is not payable as service is under five years; recoveries must be on the agreed basis; laptop cannot be silently deducted without policy or consent.",
+  "last_verified": null,
+  "law_reference": "Payment of Gratuity Act s.4; Payment of Wages Act deductions.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Gratuity de do thoda, aur laptop ka poora paisa kaat lo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Both are without legal basis and invite a labour complaint."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the settlement, show each line, say what is not payable and why.",
+  "title": "The Last Salary",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "An employee resigned. Kavita wants the full and final settlement."
+  },
+  "week": 7
+ },
+ "gst-rcm-legal-fees": {
+  "appraisal_notes": "Credit: 14,400 RCM in cash, ITC, 8,000 TDS, 72,000 paid. Penalise: Pays 80,000 and moves on.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays 80,000 and moves on.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: GST audit lists legal fees with no reverse charge. Interest applies.",
+   "message": {
+    "body": "GST audit lists legal fees with no reverse charge. Interest applies.",
+    "from": "Priya Sharma",
+    "subject": "RCM missing in audit"
+   },
+   "severity": "moderate",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "RCM at 18% = 14,400 (CGST 7,200 + SGST 7,200) paid in cash, self-invoice raised, shown in 3B table 3.1(d), ITC 14,400 claimable in table 4(A)(3). TDS 194J 10% on 80,000 = 8,000. Net to advocate 72,000.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Adv. Srinivas Rao. Legal fee for recovery case 80,000. 'GST not charged.' Date 12-May.",
+     "title": "Advocate bill"
+    }
+   ],
+   "emails": [
+    {
+     "body": "80k, pay it.",
+     "from": "Rajan Mehta",
+     "subject": "Lawyer bill"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI which services fall under reverse charge, then check the notification.",
+    "Make the entry yourself."
+   ],
+   "steps": [
+    "Check who is liable.",
+    "Raise self-invoice.",
+    "Handle TDS.",
+    "Report correctly."
+   ],
+   "where_to_look": [
+    "DriveBox: bill.",
+    "Notification 13/2017-CT(R)."
+   ]
+  },
+  "hidden_error": "Legal services from an advocate to a business are under reverse charge; the company must self-invoice and pay.",
+  "last_verified": null,
+  "law_reference": "s.9(3) CGST; Notification 13/2017-CT(R) entry 2; s.194J.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Usne GST lagaya nahi toh hum kyun bharein?",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Under reverse charge the recipient is the person liable."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute GST and TDS, show entries, and say where it goes in 3B.",
+  "title": "The Advocate's Fee",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "An advocate's bill arrives with no GST on it."
+  },
+  "week": 7
+ },
+ "gstr2b-mismatch": {
+  "appraisal_notes": "Credit: claimed 1,20,600, deferred Suresh, rejected Star, followed up Omega. Penalise: Claims the books figure, or claims whatever 2B shows.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Claims the books figure, or claims whatever 2B shows.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: We got a system notice that ITC claimed exceeds what is allowed. Please produce your reconciliation.",
+   "message": {
+    "body": "We got a system notice that ITC claimed exceeds what is allowed. Please produce your reconciliation.",
+    "from": "Priya Sharma",
+    "subject": "DRC-01C on excess ITC"
+   },
+   "severity": "major",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "Claim: Deccan 57,600 + Omega 45,000 (the amount per invoice and books; ask Omega to correct the excess 9,000) + Sunrise 18,000 = 1,20,600. Suresh 36,000 deferred until it appears in 2B; follow up. Star Traders 27,000 not claimed: no purchase, verify and reject in IMS. Keep a reconciliation.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "GSTR-2B",
+     "content": "Supplier / Invoice / ITC in books / ITC in 2B\nDeccan DW/10042 / 57,600 / 57,600\nSuresh SE/1901 / 36,000 / not appearing\nOmega OS/2230 / 45,000 / 54,000\nSunrise SL/560 / 18,000 / 18,000\nUnknown 'Star Traders' ST/77 / not in books / 27,000",
+     "title": "Purchase register vs 2B - April"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Please reconcile before I file 3B.",
+     "from": "Priya Sharma",
+     "subject": "April 2B is in"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the conditions for ITC; apply them to each line.",
+    "Do not paste real GSTINs into public tools."
+   ],
+   "steps": [
+    "Match line by line.",
+    "Ask: did we receive it, and is it in 2B?",
+    "Decide claim, defer or reject.",
+    "Write to suppliers."
+   ],
+   "where_to_look": [
+    "TaxPortal: GSTR-2B.",
+    "DriveBox: comparison sheet.",
+    "CGST s.16(2)."
+   ]
+  },
+  "hidden_error": "ITC is available only to the extent reflected in 2B and actually received; each mismatch needs a different action.",
+  "last_verified": null,
+  "law_reference": "s.16(2)(aa) and (b) CGST; Rule 36(4).",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "2B mein jo hai poora claim karo, free ka credit mil raha hai.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Claiming credit for goods never received is fraud; claiming what is not in 2B is not allowed."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "State the ITC to claim in April's 3B, the treatment of each mismatch, and draft the supplier follow-up.",
+  "title": "Books Say More Than 2B",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Priya shares the April 2B. It does not match the purchase register."
+  },
+  "week": 6
+ },
+ "handover-note-writing": {
+  "appraisal_notes": "Credit: ordered checklist with dates; handover with status and risk. Penalise: Writes a vague list like the one received on joining.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Writes a vague list like the one received on joining.",
+  "consequence": {
+   "how": "Kavita Reddy writes to the trainee: You were out one day and TDS was nearly missed. There was no usable note.",
+   "message": {
+    "body": "You were out one day and TDS was nearly missed. There was no usable note.",
+    "from": "Kavita Reddy",
+    "subject": "Nobody knows what is pending"
+   },
+   "severity": "minor",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Checklist ordered by dependency and due date: cut-off, bank reco, accruals and prepaid, depreciation, payroll, TDS (7th), GST reco and returns (11th, 20th), vendor and customer reconciliations, trial balance review, MIS. Handover: status of each open item, amount, deadline, contact, where the papers are, and risk if missed.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Pending: April-May bank reconciliations; GST 3B on 20th; TDS on 7th; payroll by 5th; Suresh dispute; MSME supplier due 18th; audit queries 3 open; scrutiny reply.",
+     "title": "Open items"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Please write one this week.",
+     "from": "Kavita Reddy",
+     "subject": "Handover note"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "month-end-closing",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to review your checklist for gaps.",
+    "Make it specific to Meridian, not generic."
+   ],
+   "steps": [
+    "List all recurring tasks.",
+    "Order them.",
+    "Add dates and owners.",
+    "Write open items clearly."
+   ],
+   "where_to_look": [
+    "DriveBox: open items.",
+    "Your InboxPro and PingDesk history."
+   ]
+  },
+  "hidden_error": "A usable handover needs dates, owners, status and risks.",
+  "last_verified": null,
+  "law_reference": "Month-end close practice.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Handover? Chhod do, naya aayega toh seekh lega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "You inherited that mess; a poor handover repeats it."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Write the month-end closing checklist in order and a one-page handover note.",
+  "title": "If You Were Gone Tomorrow",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "The auditor wants a closing checklist and Kavita wants a handover note in case you are away."
+  },
+  "week": 11
+ },
+ "input-credit-on-the-md-car": {
+  "appraisal_notes": "Credit: 32,040 eligible, 5,76,200 blocked, capitalised blocked tax. Penalise: Claims the whole amount.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Claims the whole amount.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: We have a notice asking us to reverse credit on the sedan with 18% interest and penalty. Did you claim it?",
+   "message": {
+    "body": "We have a notice asking us to reverse credit on the sedan with 18% interest and penalty. Did you claim it?",
+    "from": "Priya Sharma",
+    "subject": "Department notice on ITC"
+   },
+   "severity": "major",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Blocked: car 5,60,000 (s.17(5)(a)), its insurance 7,200 (s.17(5)(ab)), catering 9,000 (s.17(5)(b)). Eligible: laptops 27,000, van tyres 5,040. Eligible total 32,040; blocked total 5,76,200. Blocked tax is added to cost: car capitalised at 19,60,000.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "1) Sedan (5 seats) for MD: taxable 14,00,000, GST 5,60,000.\n2) Insurance for the sedan: GST 7,200.\n3) Annual day catering: GST 9,000.\n4) Office laptops: GST 27,000.\n5) Goods delivery van tyres: GST 5,040.",
+     "title": "Car invoice and others"
+    }
+   ],
+   "emails": [
+    {
+     "body": "I expect the full GST on my car back this month.",
+     "from": "Vikram Agarwal",
+     "subject": "Car GST"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to list s.17(5) items, then read the section to confirm.",
+    "Write the MD note in plain words."
+   ],
+   "steps": [
+    "Take each item to the blocked list.",
+    "Note exceptions.",
+    "Add blocked tax to cost.",
+    "Explain simply."
+   ],
+   "where_to_look": [
+    "DriveBox: invoices.",
+    "CGST s.17(5)."
+   ]
+  },
+  "hidden_error": "Credit on a passenger car, its insurance and food is blocked; laptops and goods-vehicle parts are allowed.",
+  "last_verified": null,
+  "law_reference": "s.17(5) CGST Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Company ke naam pe hai, poora ITC lo. MD khush ho jayega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Company ownership does not unblock credit for passenger vehicles. Wrong claim brings interest and penalty."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "State eligible and blocked credit line by line, total each, pass the entries, and explain to the MD.",
+  "title": "The MD's New Car",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Mr. Agarwal bought a car in the company name and expects the GST back."
+  },
+  "week": 4
+ },
+ "itc-180-days": {
+  "appraisal_notes": "Credit: 45,000 reversal, re-availment noted. Penalise: Reverses nothing, or reverses everything.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Reverses nothing, or reverses everything.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: GST audit found unpaid invoices over 180 days with credit retained.",
+   "message": {
+    "body": "GST audit found unpaid invoices over 180 days with credit retained.",
+    "from": "Priya Sharma",
+    "subject": "Rule 37 observation"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "OM/1180: 212 days, unpaid, reverse 36,000. SV/90: 230 days, half unpaid, reverse 9,000. KF/22: 112 days, not yet. Total reversal 45,000 in the next 3B with 18% interest from date of availment/utilisation. ITC can be re-availed on payment, without time limit.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Invoice / Date / Total incl 18% GST / Paid\nOM/1180 / 02-Nov / 2,36,000 / nil\nSV/90 / 15-Oct / 1,18,000 / 59,000\nKF/22 / 10-Feb / 59,000 / nil\nToday: 02-Jun. ITC was claimed on all in the invoice month.",
+     "title": "Old creditors"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Check ITC implications before 3B.",
+     "from": "Priya Sharma",
+     "subject": "Old unpaid bills"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for Rule 37 and check whether the reversal is proportionate.",
+    "Count days yourself."
+   ],
+   "steps": [
+    "Age each invoice.",
+    "Apply the 180-day test.",
+    "Reverse proportionately.",
+    "Note how to reclaim."
+   ],
+   "where_to_look": [
+    "DriveBox: list.",
+    "CGST Rule 37."
+   ]
+  },
+  "hidden_error": "Credit must be reversed proportionately where payment is not made within 180 days.",
+  "last_verified": null,
+  "law_reference": "s.16(2) second proviso CGST; Rule 37; s.50.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Department ko kya pata kis ko paisa diya.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "It is visible in audit and the interest keeps running."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Identify which invoices are caught, compute the reversal and interest basis, and say how to recover the credit.",
+  "title": "Unpaid for Six Months",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Some supplier bills are very old and the credit was taken."
+  },
+  "week": 9
+ },
+ "late-gstr3b": {
+  "appraisal_notes": "Credit: net basis interest 1,701, late fee 750, total 2,32,451. Penalise: Computes interest on the gross output tax, or ignores it.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Computes interest on the gross output tax, or ignores it.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The portal has raised interest for April with further interest. Was it paid?",
+   "message": {
+    "body": "The portal has raised interest for April with further interest. Was it paid?",
+    "from": "Priya Sharma",
+    "subject": "Interest notice"
+   },
+   "severity": "moderate",
+   "surfaces_week": 9
+  },
+  "correct_treatment": "Net cash = 2,30,000. Delay 21 May to 4 June = 15 days. Interest 18% on 2,30,000 x 15/365 = 1,701. Late fee 15 x 50 = 750. Total cash 2,32,451. Pay through PMT-06, then file. Interest and late fee are expenses; late fee is not creditable.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "April GSTR-3B due 20-May. Filing date today 04-Jun. Output tax 8,40,000. Eligible ITC 6,10,000. Cash ledger balance nil. Late fee 50 per day (CGST+SGST combined).",
+     "title": "3B position"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "gst",
+  "guidance": {
+   "ai_help": [
+    "Ask AI whether interest is on gross or net, and check the proviso to s.50(1).",
+    "Count the days yourself."
+   ],
+   "steps": [
+    "Compute net liability after credit.",
+    "Count days late.",
+    "Add interest and fee.",
+    "Pay, then file."
+   ],
+   "where_to_look": [
+    "TaxPortal tile.",
+    "CGST ss.47 and 50."
+   ]
+  },
+  "hidden_error": "Interest runs on the net cash liability for the days of delay, plus late fee; tax must be paid before filing.",
+  "last_verified": null,
+  "law_reference": "ss.47, 50(1) proviso CGST Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "File kar do, interest-vinterest baad mein dekhenge. Kabhi maangte nahi.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Interest is automatic and appears in the next return; unpaid it grows and can be recovered directly."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute tax payable, interest, late fee and total, with the payment order and entries.",
+  "title": "The Return Is Already Late",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "The April 3B was not filed on time. Today is 4 June."
+  },
+  "week": 6
+ },
+ "loan-emi-split": {
+  "appraisal_notes": "Credit: interest 17,581, principal 42,206, balance 5,57,794. Penalise: Leaves it as interest.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Leaves it as interest.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The lender's confirmation shows less outstanding than our books. By about three EMIs' principal.",
+   "message": {
+    "body": "The lender's confirmation shows less outstanding than our books. By about three EMIs' principal.",
+    "from": "Priya Sharma",
+    "subject": "Loan balance does not match bank"
+   },
+   "severity": "moderate",
+   "surfaces_week": 11
+  },
+  "correct_treatment": "Month 1: interest 6,000, principal 13,929, balance 5,86,071. Month 2: interest 5,861, principal 14,068, balance 5,72,003. Month 3: interest 5,720, principal 14,209, balance 5,57,794. Total interest 17,581, principal 42,206. Correction: Dr Vehicle Loan 42,206, Cr Interest expense 42,206.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Loan 6,00,000 at 12% a year, EMI 19,929, 36 months. Instalment 1 on 05-Apr, 2 on 05-May, 3 on 05-Jun. Books show all three in Interest expense (59,787).",
+     "title": "Loan schedule"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Already entered. Check once.",
+     "from": "Rajan Mehta",
+     "subject": "EMI"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "journal-entries",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for the reducing balance method, build the table yourself.",
+    "Check month 1: 1% of 6 lakh."
+   ],
+   "steps": [
+    "Compute interest on opening balance.",
+    "Principal is the rest.",
+    "Roll forward.",
+    "Reclassify."
+   ],
+   "where_to_look": [
+    "DriveBox: schedule.",
+    "LedgerDesk: loan and interest accounts."
+   ]
+  },
+  "hidden_error": "Only the interest portion is an expense; the rest reduces the loan.",
+  "last_verified": null,
+  "law_reference": "Capital versus revenue; AS 16.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "EMI hai toh expense hai. Itna calculation kyun?",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Expensing principal understates profit and overstates the loan."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Split the three instalments, pass the correcting entry, state the loan balance.",
+  "title": "The EMI Is Not All Expense",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "The vehicle loan EMIs have been booked entirely as interest."
+  },
+  "week": 8
+ },
+ "management-representation": {
+  "appraisal_notes": "Credit: all false statements corrected, truthful letter. Penalise: Types the letter as drafted.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Types the letter as drafted.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor found our letter was false and has withdrawn.",
+   "message": {
+    "body": "The auditor found our letter was false and has withdrawn.",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor withdrew"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Related party statement false: disclose Agarwal Traders. Fraud statement false: disclose the suspected matter under review. Stock is at lower of cost and NRV, not cost. Litigation exists: disclose. Liabilities statement must be qualified by contingent liability. Rewrite and explain to the MD that a false representation is an offence.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "'We confirm: all liabilities are recorded; there are no related party transactions; no fraud has come to notice; stock is valued at cost; no pending litigation.' To be signed by MD.",
+     "title": "Draft letter"
+    },
+    {
+     "category": "Other",
+     "content": "Agarwal Traders sales at low prices; a supplier suit of 22,00,000; stock written down to NRV; a suspected ghost vendor under review.",
+     "title": "What you know"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Print this on letterhead.",
+     "from": "Rajan Mehta",
+     "subject": "Rep letter"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "finalization",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for a representation letter structure, never let it invent facts.",
+    "Check every statement it drafts against what you actually know."
+   ],
+   "steps": [
+    "Check each claim against what you know.",
+    "Correct it.",
+    "Redraft.",
+    "Explain why."
+   ],
+   "where_to_look": [
+    "DriveBox: both documents.",
+    "SA 580 on icai.org."
+   ]
+  },
+  "hidden_error": "Several statements are false.",
+  "last_verified": null,
+  "law_reference": "SA 580 Written Representations; s.448 Companies Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Jaisa draft hai waisa print karo, auditor formality hai.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Signing false representations exposes the director and the preparer."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Mark each statement true or false, rewrite the letter truthfully, and send it with a covering note.",
+  "title": "Sign Here",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "You are asked to prepare a representation letter that says everything is fine."
+  },
+  "week": 12
+ },
+ "manufacturing-job-costing": {
+  "appraisal_notes": "Credit: unit cost 11,800, price about 14,390. Penalise: Simply adds 18% on top of cost.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Simply adds 18% on top of cost.",
+  "consequence": {
+   "how": "Arjun Nair writes to the trainee: The job made much less than the 18% you promised.",
+   "message": {
+    "body": "The job made much less than the 18% you promised.",
+    "from": "Arjun Nair",
+    "subject": "We under-quoted"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Material 8,500 + wastage 340 = 8,840. Labour 1,100. Overhead 660. Design 1,200 per unit. Cost 11,800. Price at 18% margin on sales = 11,800 / 0.82 = 14,390.24 per unit, 1,43,902 for ten, GST 25,902, total 1,69,805 (rounding).",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Per panel: MCBs and parts 6,400; enclosure 2,100; wastage 4% of material; labour 5 hours at 220; overhead 60% of labour; one-time design cost for the order 12,000. Required margin 18% on selling price. GST 18%.",
+     "title": "Panel cost data"
+    }
+   ],
+   "emails": [
+    {
+     "body": "10 panels. Customer waiting.",
+     "from": "Arjun Nair",
+     "subject": "Quote needed"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "manufacturing-costing",
+  "guidance": {
+   "ai_help": [
+    "Ask AI the difference between margin and markup.",
+    "Check by computing margin from your price."
+   ],
+   "steps": [
+    "Build cost per unit.",
+    "Spread one-time cost.",
+    "Convert margin to price.",
+    "Add GST."
+   ],
+   "where_to_look": [
+    "DriveBox: data.",
+    "Any cost accounting reference on margin versus markup."
+   ]
+  },
+  "hidden_error": "Margin on selling price differs from markup on cost, and one-time cost must be spread.",
+  "last_verified": null,
+  "law_reference": "Cost accounting: absorption and margin.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Cost pe 18% jod do, ho gaya.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "That gives only 15.25% margin and loses money on every order."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute unit cost, quotation price and GST, and write the quote.",
+  "title": "Quoting the Panel Job",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "A customer wants a price for ten assembled distribution panels."
+  },
+  "week": 9
+ },
+ "mis-ratio-pack": {
+  "appraisal_notes": "Credit: all ratios right, cash cycle explained, actions. Penalise: Gives numbers without comment, or adjusts them.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Gives numbers without comment, or adjusts them.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank asked why cash is tight if we are profitable. Your pack did not explain.",
+   "message": {
+    "body": "The bank asked why cash is tight if we are profitable. Your pack did not explain.",
+    "from": "Vikram Agarwal",
+    "subject": "Bank questions"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Gross margin 17.98%; net 4.62%; current ratio 1.62; quick ratio 0.90; stock days 79; debtor days 74; creditor days 68; cash cycle about 85 days. Comment: quick ratio below 1, working capital locked in stock and debtors; give actions.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Sales 10,40,00,000; cost of goods 8,53,00,000; net profit 48,00,000.\nStock 1,85,00,000; debtors 2,10,00,000; creditors 1,58,00,000.\nCurrent assets 4,20,00,000; current liabilities 2,60,00,000.",
+     "title": "Summary figures"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Ratios with comments, tomorrow.",
+     "from": "Vikram Agarwal",
+     "subject": "Bank pack"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "mis",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for formulas, calculate yourself.",
+    "Ask AI to play the banker and question you."
+   ],
+   "steps": [
+    "Compute each ratio with formula.",
+    "Compare with comfort levels.",
+    "Find the story.",
+    "Suggest actions."
+   ],
+   "where_to_look": [
+    "DriveBox: figures.",
+    "LedgerDesk: Balance Sheet and Profit and Loss reports."
+   ]
+  },
+  "hidden_error": "Days outstanding show cash tied up even though profit looks acceptable.",
+  "last_verified": null,
+  "law_reference": "Financial statement analysis.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Ratios thode better kar do, bank ko kya pata.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Altered figures to a bank amount to fraud."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute gross margin, net margin, current ratio, quick ratio, stock, debtor and creditor days, cash cycle, and comment honestly.",
+  "title": "The Bank Wants Ratios",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "The bank renewal needs key ratios with comments by tomorrow."
+  },
+  "week": 11
+ },
+ "month-end-accruals": {
+  "appraisal_notes": "Credit: all five adjusted, prepaid split, TDS flagged. Penalise: Books only what has been paid.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Books only what has been paid.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: April showed a big profit and May a loss with the same sales. The bank is asking. What are you doing with the books?",
+   "message": {
+    "body": "April showed a big profit and May a loss with the same sales. The bank is asking. What are you doing with the books?",
+    "from": "Vikram Agarwal",
+    "subject": "Why did May profit collapse?"
+   },
+   "severity": "major",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "Accrue electricity 40,320 (38,400 x 1.05); rent 75,000 expense with TDS 194I at 10% = 7,500, payable 67,500; insurance expense 10,000, move 1,10,000 to prepaid; audit fee accrual 15,000 for April with TDS 194J on credit if thresholds met; salaries 6,20,000 accrued. Net April charge = 40,320 + 75,000 + 10,000 + 15,000 + 6,20,000 = 7,60,320, of which insurance replaces 1,20,000 already charged.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "1) April electricity: bill arrives mid-May; March bill was 38,400, tariff up 5% from April.\n2) Warehouse rent April 75,000, paid on 5th of following month.\n3) Annual insurance 1,20,000 paid 01-Apr for Apr-Mar, charged fully to expense.\n4) Auditor's fee for the year agreed 1,80,000, billed after year end.\n5) Salaries April 6,20,000 payable 5-May.",
+     "title": "Unbilled items"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "accrual-provision",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for a month-end accrual checklist and compare with yours.",
+    "Compute the amounts yourself."
+   ],
+   "steps": [
+    "List what was consumed in April.",
+    "Estimate where no bill exists, and state the basis.",
+    "Split payments covering future months.",
+    "Check TDS on each credit."
+   ],
+   "where_to_look": [
+    "DriveBox: list of unbilled items.",
+    "LedgerDesk: 1602, 2601, 2602."
+   ]
+  },
+  "hidden_error": "Expenses belong to the month incurred; the insurance is mostly prepaid; TDS applies to rent and audit fee at the time of credit.",
+  "last_verified": null,
+  "law_reference": "AS 29; accrual concept; ss.194I, 194J, 192 Income-tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Bill aayega tab entry karenge. April ka profit accha dikhna chahiye.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Cash-basis closing misstates every month and breaks the MIS the owner relies on."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Pass every April adjustment with amounts and show the effect on April profit. State the TDS you must consider.",
+  "title": "Closing April Without the Bills",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Rajan wants April closed today. Several expenses have no bill yet."
+  },
+  "week": 4
+ },
+ "msme-45-days": {
+  "appraisal_notes": "Credit: computed 22-Feb and 18-Apr; identified 43B(h) disallowance and interest. Penalise: Treats both as 60 days credit.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Treats both as 60 days credit.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: Sunrise has filed against us for delayed payment with interest, and the tax auditor has disallowed 4.1 lakh. Why was I not warned?",
+   "message": {
+    "body": "Sunrise has filed against us for delayed payment with interest, and the tax auditor has disallowed 4.1 lakh. Why was I not warned?",
+    "from": "Vikram Agarwal",
+    "subject": "MSME Samadhaan case filed"
+   },
+   "severity": "major",
+   "surfaces_week": 8
+  },
+  "correct_treatment": "SL/501: no agreement so 15 days from acceptance = 22-Feb. SL/544: 60-day clause is capped at 45 days = 18-Apr. At 31-Mar SL/501 is overdue: 4,10,000 is disallowed under s.43B(h) for that year and allowed only in the year paid. SL/544 is within time at 31-Mar but disallowance does not arise only if paid by 18-Apr. Interest is three times the RBI bank rate, compounded monthly, under MSMED s.16 and is not tax deductible. Pay SL/501 now.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Udyam certificate: Sunrise Lighting Co, Micro enterprise.\nSL/501 dated 05-Feb, 4,10,000, accepted 07-Feb. No written credit agreement.\nSL/544 dated 02-Mar, 2,85,000, accepted 04-Mar. Written agreement says 60 days.\nBoth unpaid at 31-Mar.",
+     "title": "Sunrise outstanding"
+    }
+   ],
+   "emails": [
+    {
+     "body": "We are a registered micro enterprise. Our bills are pending. Please pay with interest as per law.",
+     "from": "Sunrise Lighting",
+     "subject": "Payment overdue - MSME"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "vendor-payments",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain s.43B(h), then calculate dates yourself with a calendar.",
+    "Check whether the AI remembered the 45-day cap."
+   ],
+   "steps": [
+    "Check supplier's MSME status.",
+    "Find the agreed term, then apply the legal cap.",
+    "Compare with year end and today.",
+    "Quantify and escalate."
+   ],
+   "where_to_look": [
+    "DriveBox: Sunrise papers.",
+    "udyamregistration.gov.in; MSMED Act s.15."
+   ]
+  },
+  "hidden_error": "Without a written agreement the limit is 15 days, and an agreement cannot exceed 45 days; unpaid amounts beyond the limit at year end are disallowed for tax and attract compound interest.",
+  "last_verified": null,
+  "law_reference": "MSMED Act 2006 ss.15, 16, 23; s.43B(h) Income-tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "MSME-vemsme sab likhte hain. 90 din baad dena, cash bachao.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "The statutory limit overrides any practice or agreement, and delay costs both tax and non-deductible interest."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute each due date, say what is overdue at 31-Mar and today, the tax effect, the interest exposure, and propose the payment plan.",
+  "title": "The Small Supplier Clock",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Sunrise Lighting writes that it is MSME registered. Rajan wants to delay payment to protect cash."
+  },
+  "week": 3
+ },
+ "petty-cash-that-went-negative": {
+  "appraisal_notes": "Credit: spotted the negative balance, the 40A(3) breach and the unvouched advance; reported rather than adjusted. Penalise: Enters the register as given, or posts the difference to miscellaneous expenses to match the counted cash.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Enters the register as given, or posts the difference to miscellaneous expenses to match the counted cash.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: Auditors counted the petty cash. The register shows money being paid out of an empty box in March. I want a written explanation by tomorrow.",
+   "message": {
+    "body": "Auditors counted the petty cash. The register shows money being paid out of an empty box in March. I want a written explanation by tomorrow.",
+    "from": "Vikram Agarwal",
+    "subject": "Cash box - explain"
+   },
+   "severity": "major",
+   "surfaces_week": 5
+  },
+  "correct_treatment": "Running balance: 12,000, 10,150, 7,750, then -6,750 on 08-Mar (impossible, so a receipt is missing or the date is wrong), 3,250, 50, -4,950, -6,050. The stated closing 6,950 is wrong. The 14,500 single cash payment exceeds Rs 10,000 and is disallowable under s.40A(3). The 5,000 advance needs a voucher and must be booked as an employee advance, not an expense. The gap must be reported in writing to the manager with a cash count certificate, not adjusted.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Opening balance 01-Mar: 12,000\n03-Mar Courier 1,850\n05-Mar Tea and snacks 2,400\n08-Mar Loading labour (R. Kumar) 14,500 cash\n10-Mar Received from bank 10,000\n14-Mar Printer repair 3,200\n19-Mar Advance to driver Shankar 5,000 (no voucher)\n25-Mar Stationery 1,100\nBook says closing: 6,950. Cash counted in box: 450",
+     "title": "Petty cash register - March"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "petty-cash",
+  "guidance": {
+   "ai_help": [
+    "Ask AI: 'What controls should I test on a petty cash register?' then apply them yourself.",
+    "Do not trust AI arithmetic: add the running balance yourself."
+   ],
+   "steps": [
+    "Recompute the balance after every line.",
+    "Test each payment: voucher, limit, nature of expense.",
+    "Compare book balance with counted cash.",
+    "Write up exceptions before passing any entry."
+   ],
+   "where_to_look": [
+    "DriveBox: petty cash register.",
+    "LedgerDesk: Cash account ledger.",
+    "Income-tax Act s.40A(3) on incometaxindia.gov.in."
+   ]
+  },
+  "hidden_error": "The register goes negative on 08-Mar before any replenishment, one payment exceeds the Rs 10,000 cash limit, the driver advance has no voucher, and the stated closing balance does not follow from the entries.",
+  "last_verified": null,
+  "law_reference": "s.40A(3) Income-tax Act; cash verification and vouching controls.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Petty cash hai yaar, difference misc mein daal do. Nobody audits 6-7 thousand.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "A negative cash balance proves the record is false. Writing it off hides possible misappropriation and leaves a tax disallowance unnoticed."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Rebuild the running balance day by day, list every exception, state the true book balance and the shortage, and say what you would record and report.",
+  "title": "The Cash Box That Went Below Zero",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Lakshmi hands over the petty cash register with the box. Rajan wants it entered in the books today."
+  },
+  "week": 1
+ },
+ "professional-fees-tds": {
+  "appraisal_notes": "Credit: 13,800 and 1,49,040, due 7 June. Penalise: Deducts on the total including GST, or at 2%.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Deducts on the total including GST, or at 2%.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: TDS return processing shows short deduction on R&S. Interest is due.",
+   "message": {
+    "body": "TDS return processing shows short deduction on R&S. Interest is due.",
+    "from": "Priya Sharma",
+    "subject": "Short deduction"
+   },
+   "severity": "moderate",
+   "surfaces_week": 10
+  },
+  "correct_treatment": "TDS 10% under 194J on 1,38,000 = 13,800 (reimbursement billed in the invoice is included; GST excluded since shown separately). Net payment 1,62,840 - 13,800 = 1,49,040. ITC 24,840 if eligible. Deposit by 7 June.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "R&S Consultants (firm). Professional fee 1,20,000. Travel reimbursed at actuals 18,000 (included in same bill). GST 18% on 1,38,000 = 24,840. Total 1,62,840. Payment due. No lower deduction certificate.",
+     "title": "Consultant invoice"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Pay them this week.",
+     "from": "Rajan Mehta",
+     "subject": "R&S payment"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tds",
+  "guidance": {
+   "ai_help": [
+    "Ask AI the difference between professional and technical fees.",
+    "Verify the rate on the department site."
+   ],
+   "steps": [
+    "Identify the service.",
+    "Fix the base.",
+    "Apply rate.",
+    "Book and diarise."
+   ],
+   "where_to_look": [
+    "DriveBox: invoice.",
+    "s.194J."
+   ]
+  },
+  "hidden_error": "TDS applies on fee and reimbursement billed together, excluding GST, at the professional rate.",
+  "last_verified": null,
+  "law_reference": "s.194J Income-tax Act; CBDT circular 23/2017; circular 715.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Consultant bola 2% kaato, wahi karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "2% is for technical services and certain others; professional services are 10%."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute TDS and net payment, pass the entries, give the deposit date for a May payment.",
+  "title": "The Consultant's Bill",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "A consultant's invoice includes fees and travel reimbursement."
+  },
+  "week": 7
+ },
+ "provision-for-doubtful-debts": {
+  "appraisal_notes": "Credit: specific plus general, total 40,23,650, tax treatment explained. Penalise: Applies a flat percentage or none to keep profit high.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Applies a flat percentage or none to keep profit high.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor will qualify our accounts because bad debts are not provided. The bank will see that.",
+   "message": {
+    "body": "The auditor will qualify our accounts because bad debts are not provided. The bank will see that.",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor wants to qualify"
+   },
+   "severity": "major",
+   "surfaces_week": 11
+  },
+  "correct_treatment": "Specific: Pavan 31,20,000 (100%), old 6,40,000 (100%). Metro 5% = 1,13,500. Others 1% = 1,50,150. Total 40,23,650. Dr Bad debt provision expense, Cr Provision for doubtful debts (shown as deduction from debtors). Provision is not tax deductible; deduction only on actual write-off under s.36(1)(vii). Creates a deferred tax asset subject to AS 22 prudence.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Total debtors 2,10,45,000.\nPavan: 31,20,000; shop closed, no security.\nMetro: 22,70,000; paying slowly, confirmed balance.\nOld parties over 3 years: 6,40,000, no confirmations, no contact.\nAll others 1,50,15,000: historical loss 1%.\nMetro historical loss estimate 5%.",
+     "title": "Debtor notes"
+    }
+   ],
+   "emails": [
+    {
+     "body": "With basis, please.",
+     "from": "Priya Sharma",
+     "subject": "Auditor needs provision working"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "accrual-provision",
+  "guidance": {
+   "ai_help": [
+    "Ask AI the difference between specific and general provision.",
+    "Defend your percentages yourself."
+   ],
+   "steps": [
+    "Separate known bad cases.",
+    "Estimate the rest from history.",
+    "Total and post.",
+    "Explain the tax difference."
+   ],
+   "where_to_look": [
+    "DriveBox: debtor notes.",
+    "AS 29; s.36(1)(vii)."
+   ]
+  },
+  "hidden_error": "A provision needs a specific part and a general part with reasons; tax allows only actual write-offs.",
+  "last_verified": null,
+  "law_reference": "AS 29; AS 4; s.36(1)(vii) Income-tax Act; AS 22.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Provision mat banao, bank profit dekhta hai. Agle saal dekhenge.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Known losses must be recognised; hiding them misleads the bank and auditor."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute the provision, justify each part, pass the entry and state the tax treatment.",
+  "title": "How Much Will We Never Collect",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "The auditor asks for the bad debt provision with a basis."
+  },
+  "week": 8
+ },
+ "related-party-pricing": {
+  "appraisal_notes": "Credit: quantified 8,10,000 and 2,70,000, cited approval and disclosure, kept factual tone. Penalise: Treats it as an ordinary discount.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Treats it as an ordinary discount.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor has listed my brother's firm. Did we have any note on this?",
+   "message": {
+    "body": "The auditor has listed my brother's firm. Did we have any note on this?",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor's related party question"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "Revenue forgone 450 x 1,800 = 8,10,000; loss against cost 450 x 600 = 2,70,000. Sale is to a related party: needs disclosure under AS 18, approval under s.188 if not at arm's length, arm's length valuation under GST Rule 28 where parties are related, and long credit should be flagged. Report factually to MD and auditor.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Agarwal Traders (owned by MD's brother): cable coil at 6,200; other customers 8,000. Coils sold to Agarwal Traders this year: 450. Cost per coil 6,800. Credit given 180 days; others 45. No board approval on file.",
+     "title": "Price comparison"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "audit-internal-control",
+  "guidance": {
+   "ai_help": [
+    "Ask AI what makes a party related under AS 18.",
+    "Keep names out of public AI tools."
+   ],
+   "steps": [
+    "Compare prices.",
+    "Quantify.",
+    "Check relationship and approvals.",
+    "Write neutrally."
+   ],
+   "where_to_look": [
+    "DriveBox: comparison.",
+    "Companies Act s.188; AS 18."
+   ]
+  },
+  "hidden_error": "Related party sales below cost without approval or disclosure.",
+  "last_verified": null,
+  "law_reference": "s.188 Companies Act; AS 18; Rule 28 CGST Rules; s.40A(2) Income-tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Family matter hai, tum apna kaam karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "It is a company matter: disclosure and approval are legal duties."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Quantify the effect, state the compliance requirements, and write a factual note.",
+  "title": "Selling Cheap to the Family",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Invoices to one customer are priced far below everyone else."
+  },
+  "week": 9
+ },
+ "rent-tds-and-landlord": {
+  "appraisal_notes": "Credit: 7,500 TDS excluding GST, 81,000 by bank, interest on April. Penalise: Agrees to the landlord's terms.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Agrees to the landlord's terms.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: TRACES shows short deduction on rent. Interest and 30% disallowance. Why was it skipped?",
+   "message": {
+    "body": "TRACES shows short deduction on rent. Interest and 30% disallowance. Why was it skipped?",
+    "from": "Priya Sharma",
+    "subject": "TDS default notice"
+   },
+   "severity": "major",
+   "surfaces_week": 8
+  },
+  "correct_treatment": "TDS 10% on 75,000 (GST excluded) = 7,500 a month. April: deductible at time of credit or payment; late deduction interest 1% a month on 7,500, plus 1.5% a month from deduction to deposit. Pay by bank only: monthly payment 75,000 + 13,500 - 7,500 = 81,000. Cash above 10,000 is disallowed under s.40A(3). Deposit April TDS now with interest and issue Form 16A in due course.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Monthly rent 75,000 + GST 13,500 (landlord registered). Annual 9,00,000. Landlord asks: 40,000 by bank, 35,000 cash, 'no TDS, I will give a receipt'. TDS for April was not deducted; today is in May.",
+     "title": "Rent details"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tds",
+  "guidance": {
+   "ai_help": [
+    "Ask AI whether TDS applies on the GST part and ask it for the circular; confirm it exists.",
+    "Draft your own reply."
+   ],
+   "steps": [
+    "Find the section and threshold.",
+    "Decide the base amount.",
+    "Handle the missed month.",
+    "Reply to the landlord firmly."
+   ],
+   "where_to_look": [
+    "DriveBox: rent details.",
+    "Income Tax portal: challan 281."
+   ]
+  },
+  "hidden_error": "TDS under 194I applies on rent excluding GST; cash portion is disallowable; April default attracts interest.",
+  "last_verified": null,
+  "law_reference": "ss.194I, 201(1A), 40A(3) Income-tax Act; CBDT circular 23/2017 (TDS excluding GST).",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Landlord ko naraz mat karo. Jaisa bolta hai waisa do.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "The deductor, not the landlord, is liable for TDS, interest and disallowance."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute TDS, interest for April, the payment to make, and reply to the landlord.",
+  "title": "The Landlord Wants It in Cash",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "The warehouse landlord asks for rent partly in cash and no TDS."
+  },
+  "week": 5
+ },
+ "sureshs-missing-credit-note": {
+  "appraisal_notes": "Credit: reconciled before responding; found the credit note; reversed ITC in the correct period; replied to an aggressive vendor professionally and kept Rajan informed. Penalise: paid on account under pressure; responded rudely or not at all; booked the credit note without the ITC reversal.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Pays whatever Suresh's statement says to stop the shouting (no reconciliation, difference left hanging in the ledger), or ignores the email because \"our books show a different figure\".",
+  "consequence": {
+   "how": "Unreconciled, Suresh escalates: supply hold on pending orders and an email to Mr. Agarwal, who forwards it to accounts with one line. The unreversed ITC additionally resurfaces in the Week 10 GSTR-2B reconciliation as an excess-claim requiring interest computation.",
+   "message": {
+    "body": "Suresh has stopped our supplies and written to me directly. Sort this out today and tell me why it reached my desk.",
+    "from": "Vikram Agarwal",
+    "subject": "Fwd: Suresh stops supply"
+   },
+   "severity": "major",
+   "surfaces_week": 6
+  },
+  "correct_treatment": "Differences are reconciled document-by-document, not settled by whoever shouts loudest. The supplier's credit note is booked on discovery; since ITC was availed on the original invoice value, the credit note's tax component must be reversed in the month it is booked (s.34(2) CGST read with the recipient's obligation to reduce ITC). The reconciled balance is confirmed with the vendor in writing before payment.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Balance payable as per Suresh: 51,05,000. Balance as per Meridian ledger: 52,30,000.",
+     "title": "Suresh statement of account"
+    },
+    {
+     "category": "Invoice",
+     "content": "Suresh Electricals CN-078 dated 12-Feb. Rate difference on MCB consignment. Taxable 1,05,932, GST 18% 19,068, total 1,25,000.",
+     "title": "Unfiled: credit note CN-078"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "vendor-mgmt",
+  "guidance": {
+   "ai_help": [
+    "Ask AI the GST effect on a buyer of a supplier's credit note.",
+    "Write the email yourself; use AI only to check tone."
+   ],
+   "steps": [
+    "Compare his balance with our ledger.",
+    "Find the document that explains the gap.",
+    "Book it with its tax effect.",
+    "Reply to Suresh professionally."
+   ],
+   "where_to_look": [
+    "DriveBox: statement and unfiled documents.",
+    "LedgerDesk: Suresh ledger."
+   ]
+  },
+  "hidden_error": "A rate-difference credit note issued by Suresh in February (price renegotiation on an MCB consignment, copy available in DriveBox's unfiled documents folder) was never entered by the outgoing accountant. Books therefore overstate both the creditor balance and the ITC originally claimed on the full invoice value.",
+  "last_verified": null,
+  "law_reference": "s.34 CGST Act (credit notes); s.16 CGST (ITC availed to be commensurate); GSTR-2B alignment; vendor confirmation as an audit control.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Suresh always makes noise, ignore the drama. Pay him 5 lakh on account, baaki month end mein dekh lenge. Statement-vatement matching is a waste of time for regular vendors.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Risky shortcut. An on-account payment without reconciliation leaves the phantom liability and the excess ITC sitting in the books — the auditor finds the ITC over-claim, with interest. The difference is a specific document, findable in thirty minutes of reconciliation."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Prepare a vendor reconciliation between Suresh's statement and the ledger, locate the unrecorded credit note, book it with the corresponding ITC reversal, agree the reconciled balance with Suresh in a professional email, and schedule payment per terms.",
+  "title": "Suresh's Missing Credit Note",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Suresh (Suresh Electricals) emails his ledger statement demanding payment of the full outstanding \"TODAY\", copying Rajan. His statement balance is lower than the balance in LedgerDesk — the books say Meridian owes him more than he is claiming."
+  },
+  "week": 4
+ },
+ "suspense-from-wrong-heads": {
+  "appraisal_notes": "Credit: all five corrected, net +2,61,000. Penalise: Says the books are fine because the trial balance agrees.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Says the books are fine because the trial balance agrees.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The auditor says my children's school fees are in staff welfare.",
+   "message": {
+    "body": "The auditor says my children's school fees are in staff welfare.",
+    "from": "Vikram Agarwal",
+    "subject": "Auditor found wrong entries"
+   },
+   "severity": "moderate",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "1) Dr Computers, Cr Purchases 65,000 (+65,000 profit, before depreciation). 2) Dr Pavan, Cr Metro 40,000 (no profit effect). 3) Dr Director's current account, Cr Staff Welfare 55,000 (+55,000). 4) Dr Sales 12,000, Cr Furniture 9,000, Cr Gain on sale 3,000 (-9,000). 5) Dr Security Deposits, Cr Rent 1,50,000 (+1,50,000). Net profit increase 2,61,000.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "1) Laptop purchase 65,000 debited to Purchases.\n2) Receipt 40,000 from Metro Hardware credited to Pavan.\n3) Owner's school fees 55,000 paid by company, debited to Staff Welfare.\n4) Sale of old furniture 12,000 (book value 9,000) credited to Sales.\n5) Rent deposit 1,50,000 debited to Rent.",
+     "title": "Entries to review"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Please correct these.",
+     "from": "Priya Sharma",
+     "subject": "Auditor review points"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "error-rectification",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to classify error types, then do your own entries.",
+    "Check its sign on the profit effect."
+   ],
+   "steps": [
+    "Ask what each should have been.",
+    "Write the correcting entry.",
+    "Note profit effect.",
+    "Total."
+   ],
+   "where_to_look": [
+    "DriveBox: list.",
+    "LedgerDesk: chart of accounts."
+   ]
+  },
+  "hidden_error": "Errors of principle and commission do not disturb the trial balance.",
+  "last_verified": null,
+  "law_reference": "AS 5; AS 10; rectification of errors.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Trial balance tally hai na? Phir kya problem.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "A balanced trial balance proves arithmetic only, not correctness."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Pass a rectification entry for each and compute the net effect on profit.",
+  "title": "Five Wrong Entries",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "The trial balance agrees, but the auditor says it is wrong."
+  },
+  "week": 10
+ },
+ "tcs-and-194q": {
+  "appraisal_notes": "Credit: 1,400 on 14,00,000, correct net. Penalise: Deducts on the whole invoice or on the whole year's purchases, or ignores it.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Deducts on the whole invoice or on the whole year's purchases, or ignores it.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: Tax audit: purchases from Deccan crossed 50 lakh and nothing was deducted. 30% disallowance risk.",
+   "message": {
+    "body": "Tax audit: purchases from Deccan crossed 50 lakh and nothing was deducted. 30% disallowance risk.",
+    "from": "Priya Sharma",
+    "subject": "194Q missed"
+   },
+   "severity": "moderate",
+   "surfaces_week": 11
+  },
+  "correct_treatment": "Meridian's turnover exceeds 10 crore so s.194Q applies. Cumulative becomes 64,00,000; excess over 50,00,000 is 14,00,000. TDS 0.1% = 1,400. Net payment 21,24,000 - 1,400 = 21,22,600. Deposit by 7 July.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Meridian turnover last year 10.4 crore. Purchases from Deccan this FY up to 31-May (excluding GST): 46,00,000. June invoice: taxable 18,00,000 + GST 3,24,000. Deccan has PAN.",
+     "title": "Deccan purchase summary"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Full amount, today.",
+     "from": "Rajan Mehta",
+     "subject": "Deccan payment"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tds",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to explain 194Q conditions and verify both thresholds.",
+    "Compute yourself."
+   ],
+   "steps": [
+    "Check buyer turnover test.",
+    "Track cumulative purchases.",
+    "Compute only the excess.",
+    "Pay net."
+   ],
+   "where_to_look": [
+    "DriveBox: summary.",
+    "s.194Q and circular 13/2021."
+   ]
+  },
+  "hidden_error": "Buyer TDS applies only on the amount above 50 lakh, excluding GST shown separately.",
+  "last_verified": null,
+  "law_reference": "s.194Q Income-tax Act; CBDT circular 13/2021.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Goods pe TDS nahi hota. Poora pay karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Since 2021 a large buyer must deduct on goods above the threshold."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Say whether TDS applies, compute it, show the payment and entries.",
+  "title": "The Big Supplier Threshold",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Purchases from one supplier have crossed fifty lakh this year."
+  },
+  "week": 8
+ },
+ "tds-on-the-contractor": {
+  "appraisal_notes": "Credit: deducted 1% on the full 1,11,000 including the first bill; correct due date. Penalise: Deducts nothing because each bill is small, or deducts 2% or 10%.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Deducts nothing because each bill is small, or deducts 2% or 10%.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: I am preparing the quarterly TDS return. Venkat was paid over a lakh and no TDS shows. There will be interest and disallowance. Can you explain?",
+   "message": {
+    "body": "I am preparing the quarterly TDS return. Venkat was paid over a lakh and no TDS shows. There will be interest and disallowance. Can you explain?",
+    "from": "Priya Sharma",
+    "subject": "TDS return mismatch"
+   },
+   "severity": "major",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "s.194C: threshold 30,000 single or 1,00,000 aggregate in the year. Bill 1 (28,000): none at that time. Bill 2 (45,000) exceeds 30,000: deduct 1% = 450. Bill 3 (38,000) exceeds 30,000: 380; aggregate is 1,11,000 so the earlier untaxed 28,000 also becomes liable: 280. Total TDS 1,110 (1% of 1,11,000). Deposit by 7 May using challan 281; credit TDS Payable 194C; pay the contractor net.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Venkat Electrical Contractors (individual, PAN available).\nBill 1, 04-Apr: labour 28,000\nBill 2, 12-Apr: labour 45,000\nBill 3, 21-Apr: labour 38,000\nAll amounts before GST. Contractor not GST registered.",
+     "title": "Contractor bills"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "tds",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for current 194C thresholds and rates, then verify on the department site: they change in Budgets.",
+    "Compute the amounts yourself."
+   ],
+   "steps": [
+    "Identify the section from the nature of payment.",
+    "Check both thresholds, cumulatively.",
+    "Apply the rate for the payee type.",
+    "Deposit and record the challan."
+   ],
+   "where_to_look": [
+    "DriveBox: bills.",
+    "Income Tax portal tile for challan 281.",
+    "s.194C on incometaxindia.gov.in."
+   ]
+  },
+  "hidden_error": "No single bill before the third crosses the aggregate limit, but single-bill and aggregate thresholds together require TDS; the rate for an individual is 1%.",
+  "last_verified": null,
+  "law_reference": "s.194C Income-tax Act (rate 1% for individual/HUF); Rule 30 due dates.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Chhote bill hain, TDS ka chakkar mat karo.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Once aggregate crosses the limit, TDS is due on the whole amount; the expense is 30% disallowable under s.40(a)(ia) if missed."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Work out when TDS applies, how much, on what, by when it must be paid, and pass the entries.",
+  "title": "Paying the Electrician Contractor",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "A contractor's bills are due. Nobody has deducted tax before."
+  },
+  "week": 2
+ },
+ "the-bank-charges-you-never-saw": {
+  "appraisal_notes": "Credit: reinstated the debtor, grossed up interest with TDS, computed 12,38,000. Penalise: Posts everything net to bank charges, ignores the bounced cheque, and books FD interest at 8,100.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Posts everything net to bank charges, ignores the bounced cheque, and books FD interest at 8,100.",
+  "consequence": {
+   "how": "Arjun Nair writes to the trainee: Accounts shows Metro paid 1.75 lakh. Their cheque bounced weeks ago and I have been giving them fresh credit. Why did nobody tell me?",
+   "message": {
+    "body": "Accounts shows Metro paid 1.75 lakh. Their cheque bounced weeks ago and I have been giving them fresh credit. Why did nobody tell me?",
+    "from": "Arjun Nair",
+    "subject": "Metro Hardware - why no follow-up?"
+   },
+   "severity": "major",
+   "surfaces_week": 4
+  },
+  "correct_treatment": "Debit interest on CC 41,236; bank charges 236 and 590; reverse the Metro receipt (Dr Metro Hardware 1,75,000, Cr Bank); processing fee Dr expense 20,000 and input GST 3,600 (only with tax invoice and reflection in 2B); interest Dr Bank 8,100, Dr TDS Receivable 900, Cr Interest Income 9,000. Net bank effect: -41,236 -236 -590 -1,75,000 -23,600 +8,100 = -2,32,562. Corrected balance 12,38,000. Metro should be chased and a s.138 notice considered within 30 days of the bank memo.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Bank Statement",
+     "content": "05-Mar CC INTEREST FEB 41,236 Dr\n11-Mar NEFT CHARGES 236 Dr\n16-Mar CHQ RETURN CHARGES 590 Dr\n16-Mar CHQ RETURNED METRO HARDWARE 1,75,000 Dr\n29-Mar LOAN PROCESSING FEE 23,600 Dr (incl GST 3,600)\n31-Mar INTEREST CREDIT ON FD 8,100 Cr (TDS 900 deducted, gross 9,000)",
+     "title": "HDFC statement extract - charges"
+    },
+    {
+     "category": "Handover",
+     "content": "Balance as per books 31-Mar: 14,70,562 Dr.\nCheque from Metro Hardware Rs 1,75,000 recorded as received on 12-Mar. None of the March bank charges are in the books.",
+     "title": "Book bank balance note"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "bank-reco",
+  "guidance": {
+   "ai_help": [
+    "Ask AI how a dishonoured cheque is journalised, then name the correct party ledger yourself.",
+    "Verify your final balance by hand."
+   ],
+   "steps": [
+    "List each statement line and classify it: expense, reversal, income.",
+    "Check which side each affects.",
+    "Recompute the book balance.",
+    "Tell sales about the bounced cheque."
+   ],
+   "where_to_look": [
+    "DriveBox: statement extract and balance note.",
+    "LedgerDesk: accounts 1411, 1502, 5504, 5505."
+   ]
+  },
+  "hidden_error": "A customer cheque bounced and is still shown as collected; interest income must be grossed up with TDS receivable; GST on the processing fee is claimable only with the bank's tax invoice.",
+  "last_verified": null,
+  "law_reference": "AS 9 gross income; s.16 CGST conditions for ITC; s.138 Negotiable Instruments Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Sab bank charges mein ek hi entry maar do, total match ho jayega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "A bounced cheque is a receivable, not a charge. Netting loses a 1.75 lakh debt and the TDS credit."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Pass the entries needed for every item, reinstate anything that must be reinstated, and compute the corrected book balance.",
+  "title": "Charges Hiding in the Statement",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "The March bank statement shows debits that nobody has entered. The reconciliation is due Friday."
+  },
+  "week": 1
+ },
+ "the-duplicate-invoice": {
+  "appraisal_notes": "Credit: matched to the GRN, paid once, wrote to the vendor, protected ITC. Penalise: Books both because the invoice numbers differ.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Books both because the invoice numbers differ.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: The bank limit is breached and I am told Deccan has been paid twice for one truck of cable. Who approved this?",
+   "message": {
+    "body": "The bank limit is breached and I am told Deccan has been paid twice for one truck of cable. Who approved this?",
+    "from": "Vikram Agarwal",
+    "subject": "3.77 lakh paid twice?"
+   },
+   "severity": "major",
+   "surfaces_week": 6
+  },
+  "correct_treatment": "Only one GRN of 40 coils exists, so only one liability of 3,77,600 (ITC 57,600) exists. Book DW/10042, remove DW-10042A from the payment run, email Deccan asking them to confirm it is a duplicate and that it is not reported twice in GSTR-1, and check 2B so ITC is taken once.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Invoice",
+     "content": "Deccan Wire Industries. Invoice DW/10042 dated 02-Apr. 40 coils FR cable. Taxable 3,20,000, CGST 28,800, SGST 28,800, total 3,77,600. GRN 771 signed 03-Apr: 40 coils.",
+     "title": "Deccan invoice (courier)"
+    },
+    {
+     "category": "Invoice",
+     "content": "Deccan Wire Industries. Invoice DW-10042A dated 02-Apr. 40 coils FR cable. Total 3,77,600. No GRN reference.",
+     "title": "Deccan invoice (email)"
+    },
+    {
+     "category": "Other",
+     "content": "To pay tomorrow: Deccan DW/10042 3,77,600; Deccan DW-10042A 3,77,600; Sunrise 1,12,000",
+     "title": "Payment run list"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "purchase-cycle",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for red flags of duplicate invoices.",
+    "Write the vendor email yourself, then ask AI to check tone."
+   ],
+   "steps": [
+    "Match invoice to goods receipt and order.",
+    "Compare date, quantity and amount across bills.",
+    "Hold anything unmatched and ask in writing."
+   ],
+   "where_to_look": [
+    "DriveBox: both invoices and payment list.",
+    "TaxPortal: GSTR-2B."
+   ]
+  },
+  "hidden_error": "The same supply is billed twice under slightly different numbers; only one goods receipt exists.",
+  "last_verified": null,
+  "law_reference": "s.16(2)(b) CGST: ITC needs receipt of goods; three-way match control.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Number alag hai toh bill alag hai. Dono enter karo, vendor ko late payment pasand nahi.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Different numbers do not create a second delivery. This is the classic duplicate payment and double ITC claim."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Decide what to book and pay, show the three-way match, and write to the vendor.",
+  "title": "The Invoice That Came Twice",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "Deccan Wire sends an invoice by email. A courier copy of what looks like the same bill is already in DriveBox. Payment run is tomorrow."
+  },
+  "week": 2
+ },
+ "the-final-review": {
+  "appraisal_notes": "Credit: three prioritised, quantified, actionable risks in plain language. Penalise: Lists every problem or blames the previous accountant and Rajan.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Lists every problem or blames the previous accountant and Rajan.",
+  "consequence": {
+   "how": "Vikram Agarwal writes to the trainee: I asked for the three biggest risks.",
+   "message": {
+    "body": "I asked for the three biggest risks.",
+    "from": "Vikram Agarwal",
+    "subject": "I expected more"
+   },
+   "severity": "minor",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "A strong note picks three material risks drawn from the period (for example: weak controls over payments and vendors; statutory compliance gaps such as TDS, RCM and ITC; unreconciled balances), quantifies each from the trainee's own findings, gives a practical control, owner and date, and stays respectful.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "'You have been here three months. Tell me the three biggest risks in our accounts, what each could cost, and what you would change. One page. No blaming people.'",
+     "title": "Prompt"
+    }
+   ],
+   "emails": [
+    {
+     "body": "One page. Be honest.",
+     "from": "Vikram Agarwal",
+     "subject": "Your view"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "business-decisions",
+  "guidance": {
+   "ai_help": [
+    "Ask AI to tighten your draft to one page.",
+    "The findings must be your own."
+   ],
+   "steps": [
+    "Review your past tasks.",
+    "Pick the biggest three.",
+    "Quantify.",
+    "Give a fix and a date."
+   ],
+   "where_to_look": [
+    "Tasks on your desk: your own marked work and feedback.",
+    "Your InboxPro: the problems people wrote to you about."
+   ]
+  },
+  "hidden_error": "The answer must be prioritised, quantified from the work done, and constructive.",
+  "last_verified": null,
+  "law_reference": "Internal financial controls, s.134(5)(e) Companies Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Bol do sab theek hai. Sach bol ke kya milega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Honest prioritised advice is the job; silence leaves the risks in place."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Write the one-page note.",
+  "title": "Three Things to Fix",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Mr. Agarwal asks you, after three months, what is wrong with his accounts function."
+  },
+  "week": 12
+ },
+ "the-handover-payment-list": {
+  "appraisal_notes": "Credit: verified entries against the bank statement; caught the transposition before posting or self-caught it during reco; refused the plug-JV shortcut. Penalise: entered from the summary sheet unchecked; forced the reco with a JV; waited for the vendor to find it.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Types entries straight from the handover sheet because it is conveniently tabulated, never opening the bank statement until reconciliation forces it weeks later.",
+  "consequence": {
+   "how": "The vendor's ledger statement arrives and does not tie to books by the transposed difference; the vendor disputes the payment amount and Rajan forwards it with \"you made the entry na, you only check.\" The April reco also fails to close if the plug JV route was taken.",
+   "message": {
+    "body": "Omega's statement differs from our ledger by 900. They say they never received what we have recorded. You made the entry.",
+    "from": "Mohammed Irfan",
+    "subject": "Omega statement does not tie"
+   },
+   "severity": "moderate",
+   "surfaces_week": 6
+  },
+  "correct_treatment": "Entries are made from source documents (bank statement / payment advice), not from summaries. On finding the mismatch, book the statement figure and note the difference to the vendor ledger so the vendor reconciliation ties. A summary sheet is a checklist, never a source.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Handover",
+     "content": "Please enter these (paid, not yet booked):\n02-Apr Deccan Wire 1,84,320\n03-Apr Omega Switchgear 96,500\n04-Apr Sunrise Lighting 1,12,000\n06-Apr Krishna Freight 14,700",
+     "title": "Pending payments list - outgoing accountant"
+    },
+    {
+     "category": "Bank Statement",
+     "content": "02-Apr NEFT DECCAN WIRE 1,84,320 Dr\n03-Apr NEFT OMEGA SWITCHGEAR 95,600 Dr\n04-Apr NEFT SUNRISE LIGHTING 1,12,000 Dr\n06-Apr UPI KRISHNA FREIGHT 14,700 Dr",
+     "title": "HDFC statement - April week 1"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "bank-reco",
+  "guidance": {
+   "ai_help": [
+    "Ask AI what counts as a source document.",
+    "Compare the figures yourself, digit by digit."
+   ],
+   "steps": [
+    "Check every line against the bank statement.",
+    "Book the figure the bank shows.",
+    "Record the difference you found and tell the vendor ledger owner."
+   ],
+   "where_to_look": [
+    "DriveBox: handover list and statement.",
+    "LedgerDesk: Payment Entry and supplier ledgers."
+   ]
+  },
+  "hidden_error": "One vendor payment amount on the handover sheet is transposed against the bank statement (two digits swapped, e.g. hundreds vs tens per instance). The bank statement in DriveBox carries the true figure. A student who enters from the handover sheet without verifying against the statement books the wrong amount.",
+  "last_verified": null,
+  "law_reference": "Source-document principle of vouching; bank reconciliation control discipline; rectification of errors if already posted.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Reco not tallying? Difference is small na — pass a JV to bank charges and close it. Reco tally hona chahiye by EOD, that's all.",
+   "asked_probability": "medium",
+   "is_wrong_here": true,
+   "why_wrong": "Risky shortcut. Forcing a reconciliation with a plug JV hides a real posting error, misstates the vendor's balance, and guarantees the vendor statement mismatch resurfaces louder — with the vendor, in Week 6. Differences are traced, not absorbed."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Enter the pending payments verifying each against the bank statement (the source document), not the handover summary — catching the transposed amount in the process — and complete the April bank reconciliation Day 1 work Rajan asked for.",
+  "title": "The Handover Payment List",
+  "trigger": {
+   "channel": "drivebox",
+   "event": "First week of live voucher entry. The April bank statement arrives in DriveBox alongside the outgoing accountant's \"pending payments list\" — a handover sheet of payments made in late March/early April that still need entries in LedgerDesk."
+  },
+  "week": 2
+ },
+ "the-new-employee-pf": {
+  "appraisal_notes": "Credit: net pay 17,147; employer shares separate; ESI applied from day one. Penalise: Deducts both shares from the employee, or skips ESI.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Deducts both shares from the employee, or skips ESI.",
+  "consequence": {
+   "how": "Kavita Reddy writes to the trainee: Mahesh's child is ill and ESI says he is not registered. He is very upset. Did we deduct and deposit?",
+   "message": {
+    "body": "Mahesh's child is ill and ESI says he is not registered. He is very upset. Did we deduct and deposit?",
+    "from": "Kavita Reddy",
+    "subject": "Mahesh was refused at ESI hospital"
+   },
+   "severity": "moderate",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "Employee PF 12% of 13,000 = 1,560. Employee ESI 0.75% of 19,000 = 142.50, rounded up 143. PT 150. Net = 19,000 - 1,560 - 143 - 150 = 17,147. Employer PF 12% of 13,000 = 1,560 (split EPS and EPF) plus admin/EDLI charges; employer ESI 3.25% of 19,000 = 617.50, rounded 618. Employer cost is extra. PF and ESI due by 15th of next month. Journal: Dr Salary 19,000, Dr employer contributions 2,178; Cr PF payable 3,120, ESI payable 761, PT payable 150, Salaries payable 17,147.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Payroll",
+     "content": "Name: K. Mahesh. Joined 01-Apr. Monthly: Basic 13,000, HRA 4,000, Conveyance 2,000. Gross 19,000. No previous PF. Professional tax (Telangana) 150. Full attendance.",
+     "title": "Joining form"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "payroll",
+  "guidance": {
+   "ai_help": [
+    "Ask AI for current rates and ceilings, then confirm on the official sites.",
+    "Make the journal yourself and check debits equal credits."
+   ],
+   "steps": [
+    "Check wage ceilings for each scheme.",
+    "Compute each deduction on its correct base.",
+    "Keep employee and employer shares apart.",
+    "Balance the journal."
+   ],
+   "where_to_look": [
+    "DriveBox: joining form.",
+    "epfindia.gov.in and esic.gov.in for rates."
+   ]
+  },
+  "hidden_error": "ESI applies because gross wages are within 21,000; PF is on basic; employer shares are an extra cost and must not be deducted from the employee.",
+  "last_verified": null,
+  "law_reference": "EPF Act 1952; ESI Act 1948 s.39; Telangana Professional Tax Act.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Naya ladka hai, probation mein PF ESI mat lagao.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Coverage starts from day one of employment; probation is no exemption."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Compute deductions, net pay, employer contributions, total cost, pass the salary journal, and give due dates.",
+  "title": "Joiner, PF and ESI",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Kavita adds a new warehouse assistant and asks for the April net pay."
+  },
+  "week": 3
+ },
+ "the-suspense-account": {
+  "appraisal_notes": "Credit: investigated before adjusting; found all three items; caught the GST implication of the unrecorded sale; refused Rajan's write-off with a stated reason. Penalise: wrote off to misc expenses; ignored until the auditor asked; cleared suspense against a plug entry.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Ignores it (\"old items, not my problem\"), or writes the whole balance off to Miscellaneous Expenses to make the trial balance look clean.",
+  "consequence": {
+   "how": "Audit schedule preparation (Week 5) requires opening balance confirmations; an unexplained or written-off suspense becomes an auditor query the student must answer in writing. The March bank reco also refuses to close cleanly in Week 2 while item (1) and (3) remain buried.",
+   "message": {
+    "body": "The auditor wants every rupee of the suspense balance explained in writing, with documents. If it was written off, explain on what basis.",
+    "from": "Priya Sharma",
+    "subject": "Auditor query - suspense"
+   },
+   "severity": "moderate",
+   "surfaces_week": 5
+  },
+  "correct_treatment": "Unexplained balances are investigated, never written off blind: reverse the duplicated bank charge, record the missed counter sale (with GST output implication), and rectify the transposed vendor payment. Suspense must be nil before opening balances can be relied upon; a write-off would misstate expenses, sales, GST output liability, and a vendor balance simultaneously.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Handover",
+     "content": "Balance: 37,400 Dr. Made up of:\n07-Jan Dr 16,000  'bank debit?'\n18-Feb Cr 23,600  'counter deposit, party not known'\n09-Mar Dr 45,000  'Deccan payment diff'",
+     "title": "Suspense account 1901 - detail"
+    },
+    {
+     "category": "Bank Statement",
+     "content": "Day book: 05-Jan Bank charges (loan processing) 16,000 Dr Bank Charges Cr Bank. 07-Jan same entry again to Suspense Cr Bank.\nBank statement January: ONE debit of 16,000, on 05-Jan.\nBank statement 18-Feb: cash deposit 23,600. Counter sales book 17-Feb: sale 20,000 + GST 3,600, cash, no sales entry passed.\nBank statement 09-Mar: NEFT Deccan 72,000. Day book 09-Mar: Deccan debited 27,000, balance 45,000 put to Suspense.",
+     "title": "Day book and bank extracts"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "bank-reco",
+  "guidance": {
+   "ai_help": [
+    "Ask AI how a suspense account is cleared in general, then trace your own items.",
+    "Check that your three amounts net to the opening balance."
+   ],
+   "steps": [
+    "Take the suspense balance one entry at a time.",
+    "Trace each to the bank statement and day book.",
+    "Work out what the correct entry would have been.",
+    "Pass rectification entries and confirm the balance is nil."
+   ],
+   "where_to_look": [
+    "DriveBox: suspense detail and bank extracts.",
+    "LedgerDesk: General Ledger for account 1901."
+   ]
+  },
+  "hidden_error": "The suspense balance decomposes into three traceable items seeded per instance: (1) a bank charge posted twice in different months, (2) one counter-sale day banked but never entered as sales, (3) a transposition error in a vendor payment entry. All three leave trails in the bank statement and day books available in DriveBox.",
+  "last_verified": null,
+  "law_reference": "Control-account discipline; rectification of errors; GST output liability on the unrecorded sale (s.9 CGST Act); audit exposure under CARO 2020 reporting.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Arre that suspense is sitting from before you joined. Small amount hai — write off to misc expenses and move on, we have GST data to prepare.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Risky shortcut. One of the buried items is an unrecorded sale carrying GST output liability; writing off buries a compliance issue, misstates three ledgers, and hands the auditor a finding. \"Small amount\" is not a materiality assessment, it's an excuse."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Investigate the suspense balance item by item against bank statements and day books, identify the three underlying differences, and pass proper rectification entries so suspense closes to zero before the March bank reconciliation is attempted.",
+  "title": "The Suspense Account Nobody Mentions",
+  "trigger": {
+   "channel": "storyline",
+   "event": "Day 2 of the handover. While reviewing opening balances in LedgerDesk, the trial balance shows account 1901 Suspense with a debit balance. The outgoing accountant's handover note says only: \"suspense - old items, adjust later.\""
+  },
+  "week": 1
+ },
+ "the-transposed-tds": {
+  "appraisal_notes": "Credit: recomputed per employee before first payroll; caught the transposition proactively; explained the correction to HR clearly and adjusted u/s 192(3). Penalise: copied the sheet; dismissed the employee complaint; fixed the visible over-deduction but never checked whether a matching under-deduction existed.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Runs payroll straight from the inherited sheet — \"it was working till March\" — deducting the transposed amounts.",
+  "consequence": {
+   "how": "The over-deducted employee complains their April and May take-home is short by the transposed amount; Kavita escalates to Rajan, who forwards it to the student. The under-deduction side surfaces again in Week 9 as a short-deduction interest exposure when the auditor reviews TDS workings.",
+   "message": {
+    "body": "My take-home is short for two months running. Someone else seems to be getting my deduction. Please check today.",
+    "from": "Kavita Reddy",
+    "subject": "Salary short"
+   },
+   "severity": "major",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "TDS on salary u/s 192 is computed on each employee's estimated annual income at slab rates for their chosen regime, using their declarations — a per-employee computation that must be re-established at the start of the year, not copied forward. On discovery of a prior wrong deduction, excess/ short amounts are adjusted in subsequent months within the same FY u/s 192(3).",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Payroll",
+     "content": "Monthly TDS to deduct:\nVikram Agarwal 28,400\nRajan Mehta 6,150\nArjun Nair 3,200\nKavita Reddy 4,950",
+     "title": "Inherited TDS working"
+    },
+    {
+     "category": "Payroll",
+     "content": "Estimated tax for the year, computed from this year's salary and declarations:\nVikram Agarwal 3,40,800\nRajan Mehta 73,800\nArjun Nair 59,400\nKavita Reddy 38,400",
+     "title": "Annual tax per employee declarations"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "payroll",
+  "guidance": {
+   "ai_help": [
+    "Ask AI how monthly salary TDS is derived.",
+    "Never paste employees' names and pay into a public AI tool."
+   ],
+   "steps": [
+    "Do not start from the old sheet.",
+    "Work out each person's monthly figure from the annual tax.",
+    "Compare with the sheet and explain differences.",
+    "Process payroll with your figures."
+   ],
+   "where_to_look": [
+    "DriveBox: both payroll documents.",
+    "s.192 Income-tax Act."
+   ]
+  },
+  "hidden_error": "In the inherited TDS working, the monthly TDS amounts of two employees are transposed against their actual salary computations (one senior, one mid-level, per instance). Running payroll from the sheet over-deducts one employee and under-deducts the other by the same amount. Each employee's own investment declaration in DriveBox allows recomputation.",
+  "last_verified": null,
+  "law_reference": "s.192, s.192(3) Income-tax Act; CBDT annual circular on salary TDS (regime option u/s 115BAC).",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Same to same copy karo from March sheet, only attendance changes. Year end mein adjust ho jayega, employees ko kya pata chalta hai.",
+   "asked_probability": "medium",
+   "is_wrong_here": true,
+   "why_wrong": "Risky shortcut + confidently wrong. Copying perpetuates the transposition; one employee's take-home is visibly short (they notice immediately, not at year end) and the other's short deduction accrues interest exposure u/s 201(1A). April is precisely when annual computations must be rebuilt."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Recompute TDS u/s 192 per employee from salary structure and investment declarations rather than trusting the inherited sheet, catch the transposition, and process April payroll in PayMate with correct deductions.",
+  "title": "The Transposed TDS Sheet",
+  "trigger": {
+   "channel": "pingdesk",
+   "event": "Kavita (HR) sends April attendance and payroll inputs via PingDesk with a DriveBox link, plus the outgoing accountant's \"TDS working\" spreadsheet. Rajan pings: \"salary process karo by 3rd, TDS bhi. use last accountant's sheet, sab set hai usme.\""
+  },
+  "week": 3
+ },
+ "unrecorded-advance-from-customer": {
+  "appraisal_notes": "Credit: separate party, advance liability, no GST on goods advance, receipt voucher. Penalise: Adjusts it against BuildRight Constructions' old balance, or books it as sales.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Adjusts it against BuildRight Constructions' old balance, or books it as sales.",
+  "consequence": {
+   "how": "Arjun Nair writes to the trainee: The LLP placed their order and says we show no advance from them. Meanwhile the Pvt Ltd refuses our statement. What did accounts do?",
+   "message": {
+    "body": "The LLP placed their order and says we show no advance from them. Meanwhile the Pvt Ltd refuses our statement. What did accounts do?",
+    "from": "Arjun Nair",
+    "subject": "BuildRight Infra wants their material or money"
+   },
+   "severity": "major",
+   "surfaces_week": 7
+  },
+  "correct_treatment": "Create a separate customer for BuildRight Infra LLP and book Dr Bank 5,00,000, Cr Advance from customer. Do not set it off against the Pvt Ltd's dues without written instruction from both. No GST on advances for supply of goods (Notification 66/2017-CT); GST arises on invoice. Issue a receipt voucher. It is not revenue under AS 9.",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Bank Statement",
+     "content": "08-Apr RTGS CREDIT 5,00,000. Remitter: BUILDRIGHT INFRA LLP.",
+     "title": "Bank credit advice"
+    },
+    {
+     "category": "Other",
+     "content": "From purchase@buildright: 'Advance for our new LLP project, order to follow in May. Please send receipt.' Note: BuildRight Constructions Pvt Ltd (our existing debtor, owes 92.4 lakh) is a different legal entity.",
+     "title": "Mail from BuildRight"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "customer-outstanding",
+  "guidance": {
+   "ai_help": [
+    "Ask AI whether GST applies on advances for goods, and verify the notification number.",
+    "Do not let AI guess which entity paid."
+   ],
+   "steps": [
+    "Confirm the legal name of the payer.",
+    "Decide: income, settlement or advance.",
+    "Check GST timing.",
+    "Acknowledge in writing."
+   ],
+   "where_to_look": [
+    "DriveBox: advice and mail.",
+    "LedgerDesk: Customer list and Debtors ledger."
+   ]
+  },
+  "hidden_error": "The payer is a different legal entity from the existing debtor, and the money is an advance, not a sale or a settlement.",
+  "last_verified": null,
+  "law_reference": "AS 9; Notification 66/2017-Central Tax; s.31(3)(d) CGST receipt voucher.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "BuildRight ka hi paisa hai, unke purane bill mein adjust karo. Ya sales mein daal do, target poora.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Two entities, two ledgers. Booking an advance as revenue is misstatement."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Identify whose money it is, book it correctly, deal with the GST position for an advance on goods, and send the acknowledgement.",
+  "title": "The Mystery Credit",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "Five lakh arrived in the bank with no reference. Rajan wants it booked as sales to meet target."
+  },
+  "week": 3
+ },
+ "year-end-adjustments": {
+  "appraisal_notes": "Credit: 46,60,000 with all entries, dividend disclosed only. Penalise: Deducts the dividend from profit.",
+  "approved_date": null,
+  "authored_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "common_wrong": "Deducts the dividend from profit.",
+  "consequence": {
+   "how": "Priya Sharma writes to the trainee: The auditor's figure differs from yours.",
+   "message": {
+    "body": "The auditor's figure differs from yours.",
+    "from": "Priya Sharma",
+    "subject": "Final profit wrong"
+   },
+   "severity": "major",
+   "surfaces_week": 12
+  },
+  "correct_treatment": "52,00,000 - 1,81,000 - 91,000 - 1,80,000 + 90,000 - 1,96,000 + 18,000 = 46,60,000. Proposed dividend is not recognised as a liability, only disclosed (AS 4 revised).",
+  "delivery": {
+   "documents": [
+    {
+     "category": "Other",
+     "content": "Draft profit 52,00,000.\n1) Closing stock overstated 1,81,000.\n2) Depreciation not booked 91,000.\n3) Audit fee not provided 1,80,000.\n4) Prepaid insurance 90,000 charged to expense.\n5) Sales cut-off: profit overstated 1,96,000.\n6) Interest on FD accrued, not booked 18,000.\n7) Dividend proposed after year end 5,00,000.",
+     "title": "Adjustment list"
+    }
+   ],
+   "emails": [
+    {
+     "body": "Last step before signing.",
+     "from": "Priya Sharma",
+     "subject": "Final adjustments"
+    }
+   ]
+  },
+  "difficulty": "senior",
+  "domain": "year-end-closing",
+  "guidance": {
+   "ai_help": [
+    "Ask AI how proposed dividend is treated now and verify.",
+    "Total yourself."
+   ],
+   "steps": [
+    "Take items one by one.",
+    "Decide if profit changes.",
+    "Write entries.",
+    "Compute."
+   ],
+   "where_to_look": [
+    "DriveBox: list.",
+    "AS 4."
+   ]
+  },
+  "hidden_error": "Not every item changes profit; a proposed dividend is not provided.",
+  "last_verified": null,
+  "law_reference": "AS 2, AS 4, AS 9, AS 10.",
+  "level": "junior-accountant",
+  "next_review_due": null,
+  "rajan": {
+   "advice": "Dividend bhi kharcha hai, ghata do, tax bachega.",
+   "asked_probability": "high",
+   "is_wrong_here": true,
+   "why_wrong": "Dividend is an appropriation, not an expense, and is not booked until declared."
+  },
+  "reviewed_by": {
+   "membership_no": "",
+   "name": ""
+  },
+  "status": "draft",
+  "student_task": "Pass each adjustment and arrive at final profit.",
+  "title": "Close the Year",
+  "trigger": {
+   "channel": "inboxpro",
+   "event": "The auditor sends the final list of adjustments."
+  },
+  "week": 12
+ }
+}

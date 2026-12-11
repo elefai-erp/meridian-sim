@@ -1,0 +1,66 @@
+# gen
+title: Billed in March, Delivered in April
+domain: revenue-recognition
+level: junior-accountant
+difficulty: senior
+week: 8
+status: draft
+trigger:
+  channel: drivebox
+  event: The auditor is testing sales around 31 March.
+delivery:
+  documents:
+  - title: Cut-off sample
+    category: Other
+    content: |-
+      1) MT/101: billed 30-Mar 8,00,000; goods left godown 04-Apr; delivery risk with us.
+      2) MT/102: billed 31-Mar 3,50,000; customer's transporter collected 31-Mar (ex-works).
+      3) MT/103: billed 02-Apr 4,20,000; delivered and accepted 29-Mar.
+      4) MT/104: billed 28-Mar 6,00,000 on sale-or-return; customer may return until 30-Apr, no acceptance yet.
+      Cost is 80% of sale value in all cases.
+hidden_error: Revenue follows transfer of risk and rewards, not invoice date.
+student_task: |-
+  For each sale say which year it belongs to, compute the net correction to last year's sales and profit, and pass the adjusting entries.
+common_wrong: Leaves sales by invoice date.
+correct_treatment: |-
+  MT/101: remove from last year (-8,00,000). MT/102: stays. MT/103: add to last year (+4,20,000). MT/104: remove (-6,00,000). Net sales reduction 9,80,000; profit reduction 20% = 1,96,000 (stock added back at cost). GST liability still follows invoice/removal rules and is not reversed by the accounting cut-off.
+law_reference: AS 9 Revenue Recognition; s.31 CGST time of invoice.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Invoice March ka hai toh sale March ki. Target bhi poora.
+  why_wrong: |-
+    Invoice date does not decide revenue; recognising undelivered goods is window dressing.
+consequence:
+  surfaces_week: 11
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor says 14 lakh of March sales had not happened. I told the bank our turnover. Explain.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Auditor says sales inflated
+    body: |-
+      The auditor says 14 lakh of March sales had not happened. I told the bank our turnover. Explain.
+appraisal_notes: |-
+  Credit: net reduction 9,80,000, profit 1,96,000, stock effect. Penalise: Leaves sales by invoice date.
+guidance:
+  steps:
+  - For each, ask when risk passed.
+  - Ignore invoice date.
+  - Adjust sales and stock together.
+  - Total the effect.
+  where_to_look:
+  - 'DriveBox: sample.'
+  - AS 9.
+  ai_help:
+  - Ask AI to explain sale-or-return under AS 9.
+  - Apply it per invoice yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

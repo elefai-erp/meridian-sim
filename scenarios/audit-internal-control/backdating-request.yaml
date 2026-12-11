@@ -1,0 +1,64 @@
+title: Change the Date, Please
+domain: audit-internal-control
+level: junior-accountant
+difficulty: senior
+week: 10
+status: draft
+trigger:
+  channel: pingdesk
+  event: Under pressure from the bank, you are asked to move entries between years.
+delivery:
+  documents:
+  - title: Rajan's list
+    category: Other
+    content: '1) Date April sale of 18,00,000 as 31-March.
+
+      2) Move March expense bills of 6,50,000 to April.
+
+      3) ''Auditor has already seen the trial balance, so edit quietly.'''
+hidden_error: This is falsification of books to mislead a lender.
+student_task: Say what you will do, explain the consequences, offer legitimate alternatives,
+  and write to Rajan and if needed the MD.
+common_wrong: Makes the date changes quietly, as instructed.
+correct_treatment: 'Refuse both: revenue and expenses belong to the period in which they occurred.
+  Companies Act requires true and fair books with an audit trail that cannot be disabled; backdating
+  exposes officers to penalty and fraud under s.447, and bank fraud. Offer: explain performance
+  to the bank, provide provisional April results, a projection. Escalate in writing politely.'
+law_reference: ss.128, 129, 447 Companies Act; Rule 3(1) Accounts Rules (audit trail); AS 9.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Bas date badalni hai. Sab karte hain. Loan nahi mila toh salary kahan se aayegi?
+  why_wrong: Pressure does not change the law; the audit trail records every edit.
+consequence:
+  surfaces_week: 12
+  how: 'Vikram Agarwal writes to the trainee: The bank''s auditor checked the edit log. Whose
+    login made these changes?'
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Bank found altered dates
+    body: The bank's auditor checked the edit log. Whose login made these changes?
+appraisal_notes: 'Credit: refused clearly and respectfully, gave alternatives, escalated. Penalise:
+  Makes the date changes quietly, as instructed.'
+guidance:
+  steps:
+  - Understand what is being asked.
+  - Identify the harm.
+  - Offer a lawful way to the same goal.
+  - Put it in writing.
+  where_to_look:
+  - 'DriveBox: list.'
+  - Companies Act s.128 and s.447.
+  ai_help:
+  - Ask AI to help phrase a firm refusal to a boss.
+  - The decision is not the AI's.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

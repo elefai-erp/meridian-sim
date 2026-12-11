@@ -1,0 +1,63 @@
+title: Three Things to Fix
+domain: business-decisions
+level: junior-accountant
+difficulty: senior
+week: 12
+status: draft
+trigger:
+  channel: inboxpro
+  event: Mr. Agarwal asks you, after three months, what is wrong with his accounts function.
+delivery:
+  documents:
+  - title: Prompt
+    category: Other
+    content: '''You have been here three months. Tell me the three biggest risks in our accounts,
+      what each could cost, and what you would change. One page. No blaming people.'''
+  emails:
+  - from: Vikram Agarwal
+    subject: Your view
+    body: One page. Be honest.
+hidden_error: The answer must be prioritised, quantified from the work done, and constructive.
+student_task: Write the one-page note.
+common_wrong: Lists every problem or blames the previous accountant and Rajan.
+correct_treatment: 'A strong note picks three material risks drawn from the period (for example:
+  weak controls over payments and vendors; statutory compliance gaps such as TDS, RCM and ITC;
+  unreconciled balances), quantifies each from the trainee''s own findings, gives a practical
+  control, owner and date, and stays respectful.'
+law_reference: Internal financial controls, s.134(5)(e) Companies Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Bol do sab theek hai. Sach bol ke kya milega.
+  why_wrong: Honest prioritised advice is the job; silence leaves the risks in place.
+consequence:
+  surfaces_week: 12
+  how: 'Vikram Agarwal writes to the trainee: I asked for the three biggest risks.'
+  severity: minor
+  message:
+    from: Vikram Agarwal
+    subject: I expected more
+    body: I asked for the three biggest risks.
+appraisal_notes: 'Credit: three prioritised, quantified, actionable risks in plain language.
+  Penalise: Lists every problem or blames the previous accountant and Rajan.'
+guidance:
+  steps:
+  - Review your past tasks.
+  - Pick the biggest three.
+  - Quantify.
+  - Give a fix and a date.
+  where_to_look:
+  - 'Tasks on your desk: your own marked work and feedback.'
+  - 'Your InboxPro: the problems people wrote to you about.'
+  ai_help:
+  - Ask AI to tighten your draft to one page.
+  - The findings must be your own.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

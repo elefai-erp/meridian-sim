@@ -1,0 +1,71 @@
+# gen
+title: The Notice With a Deadline
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 10
+status: draft
+trigger:
+  channel: inboxpro
+  event: A GST scrutiny notice arrives. Rajan is unreachable.
+delivery:
+  documents:
+  - title: ASMT-10
+    category: Notice
+    content: |-
+      Discrepancy for last FY: outward taxable value in GSTR-1 8,92,00,000; in GSTR-3B 8,80,00,000. Tax rate 18%. Reply within 30 days of 28-May.
+  - title: Your working
+    category: Other
+    content: |-
+      Month-wise GSTR-1 and 3B agree for April to February. March: GSTR-1 shows 84,00,000, 3B shows 72,00,000. Sales ledger March: 84,00,000, including MT/77 for 12,00,000 dated 31-Mar. April and May 3B contain only April and May invoices.
+  emails:
+  - from: Priya Sharma
+    subject: Scrutiny notice
+    body: Rajan is not picking up. Please handle.
+hidden_error: The difference is a real short payment, not a reporting duplicate.
+student_task: |-
+  Work out the liability with interest, decide whether to accept, and draft the reply.
+common_wrong: Denies the discrepancy or ignores the notice.
+correct_treatment: |-
+  Difference 12,00,000 taxable, tax 2,16,000, is genuine. Pay through DRC-03 with 18% interest from the day after March 3B due date (20-Apr) to payment date; reply in ASMT-11 within the time with the reconciliation and DRC-03 reference. Report to MD.
+law_reference: s.61 CGST; Rule 99; s.50; DRC-03.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Rehne do, notice aate rehte hain.
+  why_wrong: |-
+    No reply leads to demand proceedings with penalty and possible recovery from the bank.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Priya Sharma writes to the trainee: The department has moved to a show cause with penalty because ASMT-10 was not properly answered.
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: Show cause notice issued
+    body: |-
+      The department has moved to a show cause with penalty because ASMT-10 was not properly answered.
+appraisal_notes: |-
+  Credit: identified genuine shortfall 2,16,000, DRC-03 with interest, ASMT-11 in time. Penalise: Denies the discrepancy or ignores the notice.
+guidance:
+  steps:
+  - Read what is alleged and by when.
+  - Reconcile to books.
+  - Accept what is right.
+  - Reply formally.
+  where_to_look:
+  - 'DriveBox: notice and working.'
+  - gst.gov.in; CGST s.61.
+  ai_help:
+  - |-
+    Ask AI for the structure of an ASMT-11 reply, then write facts yourself.
+  - Never upload the real notice to a public tool.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

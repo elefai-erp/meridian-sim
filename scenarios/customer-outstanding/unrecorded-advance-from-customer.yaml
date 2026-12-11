@@ -1,0 +1,71 @@
+# gen
+title: The Mystery Credit
+domain: customer-outstanding
+level: junior-accountant
+difficulty: senior
+week: 3
+status: draft
+trigger:
+  channel: inboxpro
+  event: |-
+    Five lakh arrived in the bank with no reference. Rajan wants it booked as sales to meet target.
+delivery:
+  documents:
+  - title: Bank credit advice
+    category: Bank Statement
+    content: '08-Apr RTGS CREDIT 5,00,000. Remitter: BUILDRIGHT INFRA LLP.'
+  - title: Mail from BuildRight
+    category: Other
+    content: |-
+      From purchase@buildright: 'Advance for our new LLP project, order to follow in May. Please send receipt.' Note: BuildRight Constructions Pvt Ltd (our existing debtor, owes 92.4 lakh) is a different legal entity.
+hidden_error: |-
+  The payer is a different legal entity from the existing debtor, and the money is an advance, not a sale or a settlement.
+student_task: |-
+  Identify whose money it is, book it correctly, deal with the GST position for an advance on goods, and send the acknowledgement.
+common_wrong: |-
+  Adjusts it against BuildRight Constructions' old balance, or books it as sales.
+correct_treatment: |-
+  Create a separate customer for BuildRight Infra LLP and book Dr Bank 5,00,000, Cr Advance from customer. Do not set it off against the Pvt Ltd's dues without written instruction from both. No GST on advances for supply of goods (Notification 66/2017-CT); GST arises on invoice. Issue a receipt voucher. It is not revenue under AS 9.
+law_reference: |-
+  AS 9; Notification 66/2017-Central Tax; s.31(3)(d) CGST receipt voucher.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: |-
+    BuildRight ka hi paisa hai, unke purane bill mein adjust karo. Ya sales mein daal do, target poora.
+  why_wrong: |-
+    Two entities, two ledgers. Booking an advance as revenue is misstatement.
+consequence:
+  surfaces_week: 7
+  how: |-
+    Arjun Nair writes to the trainee: The LLP placed their order and says we show no advance from them. Meanwhile the Pvt Ltd refuses our statement. What did accounts do?
+  severity: major
+  message:
+    from: Arjun Nair
+    subject: BuildRight Infra wants their material or money
+    body: |-
+      The LLP placed their order and says we show no advance from them. Meanwhile the Pvt Ltd refuses our statement. What did accounts do?
+appraisal_notes: |-
+  Credit: separate party, advance liability, no GST on goods advance, receipt voucher. Penalise: Adjusts it against BuildRight Constructions' old balance, or books it as sales.
+guidance:
+  steps:
+  - Confirm the legal name of the payer.
+  - 'Decide: income, settlement or advance.'
+  - Check GST timing.
+  - Acknowledge in writing.
+  where_to_look:
+  - 'DriveBox: advice and mail.'
+  - 'LedgerDesk: Customer list and Debtors ledger.'
+  ai_help:
+  - |-
+    Ask AI whether GST applies on advances for goods, and verify the notification number.
+  - Do not let AI guess which entity paid.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

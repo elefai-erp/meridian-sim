@@ -1,0 +1,67 @@
+# gen
+title: The Fans Nobody Will Buy
+domain: inventory
+level: junior-accountant
+difficulty: senior
+week: 5
+status: draft
+trigger:
+  channel: drivebox
+  event: Stock count is done. Some items are worth less than we paid.
+delivery:
+  documents:
+  - title: Stock count sheet
+    category: Other
+    content: |-
+      Item / Qty / Cost each / Expected selling price each / Selling expense each
+      Old model ceiling fans: 300 / 1,450 / 1,300 / 100
+      LED panels: 500 / 420 / 600 / 30
+      Water-damaged switches: 1,000 / 85 / 20 / 5
+      MCB boxes: 200 / 900 / 1,150 / 50
+      Also: 40 MCB boxes in the godown belong to Suresh on consignment (included in the 200).
+hidden_error: |-
+  Inventory is valued item by item at lower of cost and net realisable value, and consignment goods are not ours.
+student_task: Value closing stock, show the write-down, and pass the adjustment.
+common_wrong: Values everything at cost including Suresh's goods.
+correct_treatment: |-
+  Fans NRV 1,200 < 1,450: 300 x 1,200 = 3,60,000. LED cost 420: 2,10,000. Switches NRV 15: 15,000. MCB own 160 x 900 = 1,44,000. Total 7,29,000. At cost with all 200 MCB: 4,35,000 + 2,10,000 + 85,000 + 1,80,000 = 9,10,000. Reduction 1,81,000 (write-down 1,45,000 and consignment 36,000). Consider ITC reversal on goods destroyed or written off under s.17(5)(h) if the switches are scrapped.
+law_reference: AS 2 Valuation of Inventories; s.17(5)(h) CGST.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Cost pe lo sab. Bank ko stock zyada dikhana hai, limit badhegi.
+  why_wrong: |-
+    Overstating stock to a bank is misrepresentation and overstates profit.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Vikram Agarwal writes to the trainee: The bank's stock auditor found dead stock at full value and goods that are not ours. They are cutting our limit.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Bank stock audit
+    body: |-
+      The bank's stock auditor found dead stock at full value and goods that are not ours. They are cutting our limit.
+appraisal_notes: |-
+  Credit: item-wise lower of cost and NRV, excluded consignment, total 7,29,000. Penalise: Values everything at cost including Suresh's goods.
+guidance:
+  steps:
+  - Compute NRV per item.
+  - Take the lower of the two, item by item.
+  - Remove goods not owned.
+  - Show the difference.
+  where_to_look:
+  - 'DriveBox: count sheet.'
+  - AS 2 text on icai.org.
+  ai_help:
+  - Ask AI what NRV includes, then calculate each line yourself.
+  - Check whether AI netted gains against losses; it must not.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,72 @@
+# gen
+title: Book Profit Is Not Taxable Profit
+domain: tax-adjustments
+level: junior-accountant
+difficulty: senior
+week: 9
+status: draft
+trigger:
+  channel: inboxpro
+  event: The auditor asks for the tax computation and deferred tax.
+delivery:
+  documents:
+  - title: Tax inputs
+    category: Other
+    content: |-
+      Profit before tax as per books 48,00,000.
+      Book depreciation 4,20,000; tax depreciation 5,60,000.
+      Provision for doubtful debts charged 2,00,000.
+      GST late interest 12,000; penalty for traffic violation 15,000.
+      MSME dues unpaid beyond limit at year end 4,10,000.
+      Tax rate 25.168%.
+  emails:
+  - from: Priya Sharma
+    subject: Tax computation
+    body: Auditor needs it with deferred tax.
+hidden_error: |-
+  Permanent and timing differences must be separated; interest on GST is allowable, penalty is not.
+student_task: |-
+  Compute taxable income, current tax, and the deferred tax asset or liability.
+common_wrong: Applies the rate to book profit.
+correct_treatment: |-
+  Taxable: 48,00,000 + 4,20,000 - 5,60,000 + 2,00,000 + 15,000 + 4,10,000 = 52,85,000. GST interest is compensatory and allowable. Current tax 25.168% = 13,30,129. Timing differences: depreciation creates DTL on 1,40,000; provision and MSME create DTA on 6,10,000; net deductible 4,70,000 giving DTA 1,18,290 (recognise subject to reasonable certainty). Penalty is permanent: no deferred tax.
+law_reference: s.37(1) Explanation, s.43B(h), s.36(1)(vii) Income-tax Act; AS 22.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Book profit pe 25% lagao, ho gaya.
+  why_wrong: |-
+    It understates tax and omits deferred tax, which the auditor must report.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Priya Sharma writes to the trainee: Our tax is higher than provided. Interest under 234B and 234C will apply.
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: Short advance tax
+    body: |-
+      Our tax is higher than provided. Interest under 234B and 234C will apply.
+appraisal_notes: |-
+  Credit: taxable 52,85,000, tax 13,30,129, DTA 1,18,290. Penalise: Applies the rate to book profit.
+guidance:
+  steps:
+  - Start from book profit.
+  - Add back and deduct.
+  - Classify permanent or timing.
+  - Compute both taxes.
+  where_to_look:
+  - 'DriveBox: inputs.'
+  - AS 22.
+  ai_help:
+  - Ask AI the difference between timing and permanent differences.
+  - Check whether it treats GST interest correctly.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

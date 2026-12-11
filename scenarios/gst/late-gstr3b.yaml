@@ -1,0 +1,65 @@
+# gen
+title: The Return Is Already Late
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 6
+status: draft
+trigger:
+  channel: pingdesk
+  event: The April 3B was not filed on time. Today is 4 June.
+delivery:
+  documents:
+  - title: 3B position
+    category: Other
+    content: |-
+      April GSTR-3B due 20-May. Filing date today 04-Jun. Output tax 8,40,000. Eligible ITC 6,10,000. Cash ledger balance nil. Late fee 50 per day (CGST+SGST combined).
+hidden_error: |-
+  Interest runs on the net cash liability for the days of delay, plus late fee; tax must be paid before filing.
+student_task: |-
+  Compute tax payable, interest, late fee and total, with the payment order and entries.
+common_wrong: Computes interest on the gross output tax, or ignores it.
+correct_treatment: |-
+  Net cash = 2,30,000. Delay 21 May to 4 June = 15 days. Interest 18% on 2,30,000 x 15/365 = 1,701. Late fee 15 x 50 = 750. Total cash 2,32,451. Pay through PMT-06, then file. Interest and late fee are expenses; late fee is not creditable.
+law_reference: ss.47, 50(1) proviso CGST Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: |-
+    File kar do, interest-vinterest baad mein dekhenge. Kabhi maangte nahi.
+  why_wrong: |-
+    Interest is automatic and appears in the next return; unpaid it grows and can be recovered directly.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Priya Sharma writes to the trainee: The portal has raised interest for April with further interest. Was it paid?
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: Interest notice
+    body: |-
+      The portal has raised interest for April with further interest. Was it paid?
+appraisal_notes: |-
+  Credit: net basis interest 1,701, late fee 750, total 2,32,451. Penalise: Computes interest on the gross output tax, or ignores it.
+guidance:
+  steps:
+  - Compute net liability after credit.
+  - Count days late.
+  - Add interest and fee.
+  - Pay, then file.
+  where_to_look:
+  - TaxPortal tile.
+  - CGST ss.47 and 50.
+  ai_help:
+  - |-
+    Ask AI whether interest is on gross or net, and check the proviso to s.50(1).
+  - Count the days yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

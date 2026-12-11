@@ -1,0 +1,65 @@
+# gen
+title: The Landlord Wants It in Cash
+domain: tds
+level: junior-accountant
+difficulty: senior
+week: 5
+status: draft
+trigger:
+  channel: pingdesk
+  event: The warehouse landlord asks for rent partly in cash and no TDS.
+delivery:
+  documents:
+  - title: Rent details
+    category: Other
+    content: |-
+      Monthly rent 75,000 + GST 13,500 (landlord registered). Annual 9,00,000. Landlord asks: 40,000 by bank, 35,000 cash, 'no TDS, I will give a receipt'. TDS for April was not deducted; today is in May.
+hidden_error: |-
+  TDS under 194I applies on rent excluding GST; cash portion is disallowable; April default attracts interest.
+student_task: |-
+  Compute TDS, interest for April, the payment to make, and reply to the landlord.
+common_wrong: Agrees to the landlord's terms.
+correct_treatment: |-
+  TDS 10% on 75,000 (GST excluded) = 7,500 a month. April: deductible at time of credit or payment; late deduction interest 1% a month on 7,500, plus 1.5% a month from deduction to deposit. Pay by bank only: monthly payment 75,000 + 13,500 - 7,500 = 81,000. Cash above 10,000 is disallowed under s.40A(3). Deposit April TDS now with interest and issue Form 16A in due course.
+law_reference: |-
+  ss.194I, 201(1A), 40A(3) Income-tax Act; CBDT circular 23/2017 (TDS excluding GST).
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Landlord ko naraz mat karo. Jaisa bolta hai waisa do.
+  why_wrong: |-
+    The deductor, not the landlord, is liable for TDS, interest and disallowance.
+consequence:
+  surfaces_week: 8
+  how: |-
+    Priya Sharma writes to the trainee: TRACES shows short deduction on rent. Interest and 30% disallowance. Why was it skipped?
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: TDS default notice
+    body: |-
+      TRACES shows short deduction on rent. Interest and 30% disallowance. Why was it skipped?
+appraisal_notes: |-
+  Credit: 7,500 TDS excluding GST, 81,000 by bank, interest on April. Penalise: Agrees to the landlord's terms.
+guidance:
+  steps:
+  - Find the section and threshold.
+  - Decide the base amount.
+  - Handle the missed month.
+  - Reply to the landlord firmly.
+  where_to_look:
+  - 'DriveBox: rent details.'
+  - 'Income Tax portal: challan 281.'
+  ai_help:
+  - |-
+    Ask AI whether TDS applies on the GST part and ask it for the circular; confirm it exists.
+  - Draft your own reply.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

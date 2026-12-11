@@ -1,0 +1,71 @@
+# gen
+title: Why Did We Miss Budget
+domain: budget-vs-actual
+level: junior-accountant
+difficulty: senior
+week: 8
+status: draft
+trigger:
+  channel: inboxpro
+  event: Mr. Agarwal wants to know why profit is short, in one page.
+delivery:
+  documents:
+  - title: April-May budget vs actual
+    category: Other
+    content: |-
+      Line / Budget / Actual
+      Sales 1,60,00,000 / 1,72,00,000
+      Cost of goods 1,28,00,000 / 1,43,00,000
+      Salaries 12,40,000 / 12,90,000
+      Freight outward 2,40,000 / 4,10,000
+      Other expenses 6,00,000 / 5,50,000
+      Note: a 5% discount scheme ran in May.
+  emails:
+  - from: Vikram Agarwal
+    subject: Why is profit down?
+    body: One page. By Friday. No jargon.
+hidden_error: Higher sales hide a fall in gross margin; freight has jumped.
+student_task: |-
+  Compute the variances and margins, identify the real causes, and write a one-page note with actions.
+common_wrong: Reports that sales are up so performance is good.
+correct_treatment: |-
+  Gross profit budget 32,00,000 (20%), actual 29,00,000 (16.9%). Net budget 32,00,000 - 20,80,000 = 11,20,000; actual 29,00,000 - 22,50,000 = 6,50,000; shortfall 4,70,000. Causes: margin fall (at 20% actual sales would give 34,40,000, so margin lost 5,40,000, partly offset by 2,40,000 volume gain); freight over by 1,70,000; salaries over 50,000; others saved 50,000. Recommend reviewing the discount scheme and freight.
+law_reference: 'Management accounting: variance analysis.'
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Sales badhi hai, bol do sab badhiya hai.
+  why_wrong: The owner needs the margin story; sales growth hid a profit fall.
+consequence:
+  surfaces_week: 11
+  how: |-
+    Vikram Agarwal writes to the trainee: We ran the discount again on your good news and we are losing margin. I wanted analysis, not cheer.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: You said all was well
+    body: |-
+      We ran the discount again on your good news and we are losing margin. I wanted analysis, not cheer.
+appraisal_notes: |-
+  Credit: margins 20% vs 16.9%, shortfall 4,70,000, causes quantified, actions. Penalise: Reports that sales are up so performance is good.
+guidance:
+  steps:
+  - Compute gross and net both ways.
+  - Split volume and margin effects.
+  - Explain top causes.
+  - Recommend.
+  where_to_look:
+  - 'DriveBox: figures.'
+  - 'LedgerDesk: Profit and Loss.'
+  ai_help:
+  - Ask AI to critique your one-page note for clarity.
+  - Calculate before you ask.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

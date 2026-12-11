@@ -1,0 +1,73 @@
+# gen
+title: Books Say More Than 2B
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 6
+status: draft
+trigger:
+  channel: inboxpro
+  event: Priya shares the April 2B. It does not match the purchase register.
+delivery:
+  documents:
+  - title: Purchase register vs 2B - April
+    category: GSTR-2B
+    content: |-
+      Supplier / Invoice / ITC in books / ITC in 2B
+      Deccan DW/10042 / 57,600 / 57,600
+      Suresh SE/1901 / 36,000 / not appearing
+      Omega OS/2230 / 45,000 / 54,000
+      Sunrise SL/560 / 18,000 / 18,000
+      Unknown 'Star Traders' ST/77 / not in books / 27,000
+  emails:
+  - from: Priya Sharma
+    subject: April 2B is in
+    body: Please reconcile before I file 3B.
+hidden_error: |-
+  ITC is available only to the extent reflected in 2B and actually received; each mismatch needs a different action.
+student_task: |-
+  State the ITC to claim in April's 3B, the treatment of each mismatch, and draft the supplier follow-up.
+common_wrong: Claims the books figure, or claims whatever 2B shows.
+correct_treatment: |-
+  Claim: Deccan 57,600 + Omega 45,000 (the amount per invoice and books; ask Omega to correct the excess 9,000) + Sunrise 18,000 = 1,20,600. Suresh 36,000 deferred until it appears in 2B; follow up. Star Traders 27,000 not claimed: no purchase, verify and reject in IMS. Keep a reconciliation.
+law_reference: s.16(2)(aa) and (b) CGST; Rule 36(4).
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: 2B mein jo hai poora claim karo, free ka credit mil raha hai.
+  why_wrong: |-
+    Claiming credit for goods never received is fraud; claiming what is not in 2B is not allowed.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Priya Sharma writes to the trainee: We got a system notice that ITC claimed exceeds what is allowed. Please produce your reconciliation.
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: DRC-01C on excess ITC
+    body: |-
+      We got a system notice that ITC claimed exceeds what is allowed. Please produce your reconciliation.
+appraisal_notes: |-
+  Credit: claimed 1,20,600, deferred Suresh, rejected Star, followed up Omega. Penalise: Claims the books figure, or claims whatever 2B shows.
+guidance:
+  steps:
+  - Match line by line.
+  - 'Ask: did we receive it, and is it in 2B?'
+  - Decide claim, defer or reject.
+  - Write to suppliers.
+  where_to_look:
+  - 'TaxPortal: GSTR-2B.'
+  - 'DriveBox: comparison sheet.'
+  - CGST s.16(2).
+  ai_help:
+  - Ask AI for the conditions for ITC; apply them to each line.
+  - Do not paste real GSTINs into public tools.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

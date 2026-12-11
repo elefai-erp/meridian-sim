@@ -1,0 +1,66 @@
+# gen
+title: The Big Supplier Threshold
+domain: tds
+level: junior-accountant
+difficulty: senior
+week: 8
+status: draft
+trigger:
+  channel: drivebox
+  event: Purchases from one supplier have crossed fifty lakh this year.
+delivery:
+  documents:
+  - title: Deccan purchase summary
+    category: Other
+    content: |-
+      Meridian turnover last year 10.4 crore. Purchases from Deccan this FY up to 31-May (excluding GST): 46,00,000. June invoice: taxable 18,00,000 + GST 3,24,000. Deccan has PAN.
+  emails:
+  - from: Rajan Mehta
+    subject: Deccan payment
+    body: Full amount, today.
+hidden_error: |-
+  Buyer TDS applies only on the amount above 50 lakh, excluding GST shown separately.
+student_task: Say whether TDS applies, compute it, show the payment and entries.
+common_wrong: |-
+  Deducts on the whole invoice or on the whole year's purchases, or ignores it.
+correct_treatment: |-
+  Meridian's turnover exceeds 10 crore so s.194Q applies. Cumulative becomes 64,00,000; excess over 50,00,000 is 14,00,000. TDS 0.1% = 1,400. Net payment 21,24,000 - 1,400 = 21,22,600. Deposit by 7 July.
+law_reference: s.194Q Income-tax Act; CBDT circular 13/2021.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Goods pe TDS nahi hota. Poora pay karo.
+  why_wrong: Since 2021 a large buyer must deduct on goods above the threshold.
+consequence:
+  surfaces_week: 11
+  how: |-
+    Priya Sharma writes to the trainee: Tax audit: purchases from Deccan crossed 50 lakh and nothing was deducted. 30% disallowance risk.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: 194Q missed
+    body: |-
+      Tax audit: purchases from Deccan crossed 50 lakh and nothing was deducted. 30% disallowance risk.
+appraisal_notes: |-
+  Credit: 1,400 on 14,00,000, correct net. Penalise: Deducts on the whole invoice or on the whole year's purchases, or ignores it.
+guidance:
+  steps:
+  - Check buyer turnover test.
+  - Track cumulative purchases.
+  - Compute only the excess.
+  - Pay net.
+  where_to_look:
+  - 'DriveBox: summary.'
+  - s.194Q and circular 13/2021.
+  ai_help:
+  - Ask AI to explain 194Q conditions and verify both thresholds.
+  - Compute yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,67 @@
+# gen
+title: Invoice Without an IRN
+domain: sales-cycle
+level: junior-accountant
+difficulty: senior
+week: 7
+status: draft
+trigger:
+  channel: inboxpro
+  event: A B2B customer rejects your invoice saying there is no IRN.
+delivery:
+  documents:
+  - title: Invoice and turnover
+    category: Invoice
+    content: |-
+      Meridian aggregate turnover last year: 10.4 crore. Invoice MT/260 to BuildRight, 4,72,000 incl GST, printed from a word processor 28-May. No IRN or QR code. Goods already delivered.
+  emails:
+  - from: Arjun Nair
+    subject: BuildRight rejected invoice
+    body: They say no IRN. What is that? Fix it.
+hidden_error: |-
+  A business above the e-invoicing turnover limit must report B2B invoices to the portal; without IRN it is not a valid invoice.
+student_task: |-
+  Explain the issue, the fix, the consequence for the customer, and what process to change.
+common_wrong: Resends the same PDF with a stamp.
+correct_treatment: |-
+  Turnover exceeds 5 crore so e-invoicing applies to B2B. An invoice without IRN is not a tax invoice (Rule 48(5)); customer cannot take ITC. Generate IRN on the Invoice Registration Portal, reissue with QR, check e-way bill linkage; penalty exposure under s.122. Make IRN generation part of billing.
+law_reference: Rule 48(4), 48(5) CGST Rules; s.122 CGST.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Customer ko bolo adjust kare, IRN sab ke liye zaroori nahi.
+  why_wrong: |-
+    At this turnover it is compulsory and the customer loses credit without it.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Arjun Nair writes to the trainee: BuildRight is holding 4.7 lakh because they can't claim credit on our invoice.
+  severity: moderate
+  message:
+    from: Arjun Nair
+    subject: BuildRight stopped payment
+    body: |-
+      BuildRight is holding 4.7 lakh because they can't claim credit on our invoice.
+appraisal_notes: |-
+  Credit: identified threshold, regenerated with IRN, fixed process. Penalise: Resends the same PDF with a stamp.
+guidance:
+  steps:
+  - Check applicability by turnover.
+  - Understand what makes the invoice valid.
+  - Correct it.
+  - Prevent recurrence.
+  where_to_look:
+  - 'DriveBox: details.'
+  - einvoice1.gst.gov.in.
+  ai_help:
+  - Ask AI for the current e-invoicing threshold and verify on the portal.
+  - Write the customer apology yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

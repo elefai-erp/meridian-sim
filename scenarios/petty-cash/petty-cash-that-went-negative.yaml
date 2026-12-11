@@ -1,0 +1,76 @@
+# gen
+title: The Cash Box That Went Below Zero
+domain: petty-cash
+level: junior-accountant
+difficulty: senior
+week: 1
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    Lakshmi hands over the petty cash register with the box. Rajan wants it entered in the books today.
+delivery:
+  documents:
+  - title: Petty cash register - March
+    category: Other
+    content: |-
+      Opening balance 01-Mar: 12,000
+      03-Mar Courier 1,850
+      05-Mar Tea and snacks 2,400
+      08-Mar Loading labour (R. Kumar) 14,500 cash
+      10-Mar Received from bank 10,000
+      14-Mar Printer repair 3,200
+      19-Mar Advance to driver Shankar 5,000 (no voucher)
+      25-Mar Stationery 1,100
+      Book says closing: 6,950. Cash counted in box: 450
+hidden_error: |-
+  The register goes negative on 08-Mar before any replenishment, one payment exceeds the Rs 10,000 cash limit, the driver advance has no voucher, and the stated closing balance does not follow from the entries.
+student_task: |-
+  Rebuild the running balance day by day, list every exception, state the true book balance and the shortage, and say what you would record and report.
+common_wrong: |-
+  Enters the register as given, or posts the difference to miscellaneous expenses to match the counted cash.
+correct_treatment: |-
+  Running balance: 12,000, 10,150, 7,750, then -6,750 on 08-Mar (impossible, so a receipt is missing or the date is wrong), 3,250, 50, -4,950, -6,050. The stated closing 6,950 is wrong. The 14,500 single cash payment exceeds Rs 10,000 and is disallowable under s.40A(3). The 5,000 advance needs a voucher and must be booked as an employee advance, not an expense. The gap must be reported in writing to the manager with a cash count certificate, not adjusted.
+law_reference: s.40A(3) Income-tax Act; cash verification and vouching controls.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: |-
+    Petty cash hai yaar, difference misc mein daal do. Nobody audits 6-7 thousand.
+  why_wrong: |-
+    A negative cash balance proves the record is false. Writing it off hides possible misappropriation and leaves a tax disallowance unnoticed.
+consequence:
+  surfaces_week: 5
+  how: |-
+    Vikram Agarwal writes to the trainee: Auditors counted the petty cash. The register shows money being paid out of an empty box in March. I want a written explanation by tomorrow.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Cash box - explain
+    body: |-
+      Auditors counted the petty cash. The register shows money being paid out of an empty box in March. I want a written explanation by tomorrow.
+appraisal_notes: |-
+  Credit: spotted the negative balance, the 40A(3) breach and the unvouched advance; reported rather than adjusted. Penalise: Enters the register as given, or posts the difference to miscellaneous expenses to match the counted cash.
+guidance:
+  steps:
+  - Recompute the balance after every line.
+  - 'Test each payment: voucher, limit, nature of expense.'
+  - Compare book balance with counted cash.
+  - Write up exceptions before passing any entry.
+  where_to_look:
+  - 'DriveBox: petty cash register.'
+  - 'LedgerDesk: Cash account ledger.'
+  - Income-tax Act s.40A(3) on incometaxindia.gov.in.
+  ai_help:
+  - |-
+    Ask AI: 'What controls should I test on a petty cash register?' then apply them yourself.
+  - 'Do not trust AI arithmetic: add the running balance yourself.'
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

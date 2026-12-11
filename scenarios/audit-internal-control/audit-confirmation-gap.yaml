@@ -1,0 +1,71 @@
+# gen
+title: The Balance They Deny
+domain: audit-internal-control
+level: junior-accountant
+difficulty: senior
+week: 9
+status: draft
+trigger:
+  channel: inboxpro
+  event: A confirmation letter comes back with a very different balance.
+delivery:
+  documents:
+  - title: Confirmation reply
+    category: Notice
+    content: |-
+      Sri Venkateshwara Electricals confirms: 33,40,000. Our books: 48,15,000.
+      Their notes: (a) payment 8,00,000 by RTGS on 28-Mar, (b) goods returned 24-Mar 4,25,000, (c) discount promised by sales 2,50,000.
+  - title: Our records
+    category: Other
+    content: |-
+      Bank statement shows 8,00,000 received 28-Mar in suspense. Godown register shows return of 4,25,000 on 24-Mar, no credit note raised. No written approval for any discount.
+  emails:
+  - from: Priya Sharma
+    subject: Confirmation mismatch
+    body: Auditor wants reconciliation.
+hidden_error: |-
+  Differences are a receipt in suspense, an unraised credit note and an unapproved discount.
+student_task: |-
+  Reconcile, pass entries for what is proven, state what remains disputed, and reply to the auditor.
+common_wrong: Adjusts the whole difference.
+correct_treatment: |-
+  48,15,000 - 8,00,000 - 4,25,000 = 35,90,000 per corrected books. Remaining 2,50,000 is the unapproved discount: disputed, refer to sales and MD, do not book. Entries: Dr Suspense 8,00,000 Cr Customer; credit note for 4,25,000 with GST treatment.
+law_reference: SA 505 External Confirmations; s.34 CGST.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Unka balance maan lo, jhagda khatam.
+  why_wrong: Accepting without proof writes off 2.5 lakh of company money.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor will not sign until the Venkateshwara balance is explained.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Audit report delay
+    body: |-
+      The auditor will not sign until the Venkateshwara balance is explained.
+appraisal_notes: |-
+  Credit: corrected balance 35,90,000, disputed 2,50,000 left open. Penalise: Adjusts the whole difference.
+guidance:
+  steps:
+  - List each claimed difference.
+  - Find evidence for each.
+  - Book only proven items.
+  - Report the rest.
+  where_to_look:
+  - 'DriveBox: reply and records.'
+  - 'LedgerDesk: customer ledger, Suspense.'
+  ai_help:
+  - Ask AI to format a reconciliation statement.
+  - Do not let it assume the discount is valid.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

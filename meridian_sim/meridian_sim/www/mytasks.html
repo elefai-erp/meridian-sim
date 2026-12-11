@@ -1,0 +1,164 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Tasks — Meridian Trading{% endblock %}
+
+{% block page_content %}
+<style>
+  .navbar, .web-footer, footer { display: none !important; }
+  body { background: #f1f3f6; }
+  .tk { max-width: 1060px; margin: 0 auto; padding: 24px 16px 60px; color: #1f2937;
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .tk h1 { font-size: 22px; color: #1a2b4a; margin: 6px 0 2px; }
+  .tk h3 { font-size: 15px; color: #1a2b4a; margin: 18px 0 6px; }
+  .tk-sub { color: #5b6675; font-size: 14px; margin-bottom: 18px; }
+  .tk-week { font-size: 12px; font-weight: 700; color: #5b6675; text-transform: uppercase; margin: 18px 0 6px; }
+  .tk-row { display: flex; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #e3e7ee;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; width: 100%; text-align: left; }
+  .tk-row:hover { box-shadow: 0 4px 12px rgba(26,43,74,.1); }
+  .tk-pill { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    background: #e8eef8; color: #1a2b4a; }
+  .tk-pill.pass { background: #dcf3e3; color: #14662f; }
+  .tk-pill.fail { background: #fde3e1; color: #9b1c12; }
+  .tk-box { background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+  .tk-pre { white-space: pre-wrap; line-height: 1.55; }
+  .tk details { border-top: 1px solid #eef1f5; padding: 10px 0; }
+  .tk summary { cursor: pointer; font-weight: 600; color: #1a2b4a; }
+  .tk li { margin: 4px 0; line-height: 1.5; }
+  .tk textarea { width: 100%; border: 1px solid #cbd2dc; border-radius: 8px; padding: 10px; font: inherit; }
+  .tk-btn { background: #1a2b4a; color: #fff; border: 0; border-radius: 8px; padding: 9px 20px; font-weight: 600; }
+  .tk-link { background: none; border: 0; color: #1a56c4; padding: 0; }
+</style>
+
+<div class="tk">
+  <a href="/mydesk">&larr; My Desk</a>
+  <div id="tk-root">Loading&hellip;</div>
+</div>
+
+<script>
+frappe.ready(function () {
+  var root = document.getElementById("tk-root");
+  var timer = null;
+
+  // All text goes in through textContent: answers and AI feedback are never HTML.
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function list(items) {
+    var ul = el("ul");
+    (items || []).forEach(function (t) { add(ul, el("li", null, t)); });
+    return ul;
+  }
+  function call(method, args, done) {
+    frappe.call({ method: "meridian_sim.api." + method, args: args || {},
+      callback: function (r) { done(r.message); } });
+  }
+  function label(t) {
+    if (t.status === "Assessed") return el("span", "tk-pill " + (t.score >= 60 ? "pass" : "fail"), t.score + "/100");
+    var text = { Open: "To do", Submitted: "Being marked", "Marking Failed": "Being marked" }[t.status];
+    return el("span", "tk-pill", text);
+  }
+
+  function showList() {
+    clearTimeout(timer);
+    call("task_list", {}, function (d) {
+      root.textContent = "";
+      add(root, el("h1", null, "Your tasks"),
+        el("div", "tk-sub", "Week " + d.week + " of 12 · " + (d.company || "")));
+      if (d.appraisal) add(root, appraisalBox(d.appraisal));
+      var week = null;
+      d.tasks.forEach(function (t) {
+        if (t.week !== week) { week = t.week; add(root, el("div", "tk-week", "Week " + week)); }
+        var row = el("button", "tk-row");
+        add(row, el("span", null, t.title), label(t));
+        row.onclick = function () { showTask(t.name); };
+        add(root, row);
+      });
+      if (!d.tasks.length) add(root, el("p", null, "No tasks yet. Your first week's work arrives shortly."));
+    });
+  }
+
+  function appraisalBox(a) {
+    var box = el("div", "tk-box");
+    add(box, el("h3", null, "Final appraisal: " + a.overall + "/100 · " + a.band),
+      el("p", null, a.completed + " of " + a.released + " tasks completed, " + a.passed + " passed"),
+      list(Object.keys(a.scores).map(function (k) { return k.replace("_", " ") + ": " + a.scores[k]; })),
+      el("div", "tk-pre", a.narrative));
+    [["Strengths", a.strengths], ["To develop", a.development_areas], ["Next steps", a.recommended_next_steps]]
+      .forEach(function (s) { add(box, el("h3", null, s[0]), list([].concat(s[1] || []))); });
+    return box;
+  }
+
+  function showTask(name, quiet) {
+    clearTimeout(timer);
+    call("task_get", { name: name }, function (t) {
+      root.textContent = "";
+      var back = el("button", "tk-link", "← All tasks");
+      back.onclick = showList;
+      add(root, back, el("h1", null, t.title), el("div", "tk-sub", "Week " + t.week));
+
+      var brief = el("div", "tk-box");
+      add(brief, el("h3", null, "What happened"), el("div", "tk-pre", t.brief),
+        el("h3", null, "Your task"), el("div", "tk-pre", t.task));
+      if (t.documents.length) add(brief, el("h3", null, "Documents in DriveBox"), list(t.documents));
+      add(root, brief);
+
+      var notes = el("div", "tk-box");
+      add(notes, el("h3", null, "Guidance notes"));
+      [["How to proceed", t.guidance.steps], ["Where to look", t.guidance.where_to_look],
+       ["Using AI", t.guidance.ai_help]].forEach(function (g) {
+        var d = el("details");
+        add(d, el("summary", null, g[0]), list(g[1]));
+        add(notes, d);
+      });
+      add(root, notes);
+
+      var work = el("div", "tk-box");
+      if (t.status === "Open") {
+        var answer = el("textarea"); answer.rows = 10;
+        var ai = el("textarea"); ai.rows = 4;
+        var send = el("button", "tk-btn", "Submit for marking");
+        add(work, el("h3", null, "What you did and why"),
+          el("p", "tk-sub", "Include your entries, figures and your reply to anyone who needs one. You can submit once."),
+          answer, el("h3", null, "How you used AI"),
+          el("p", "tk-sub", "What did you ask, and how did you check the answer?"), ai,
+          el("p"), send);
+        send.onclick = function () {
+          if (!window.confirm("Submit now? You cannot change it afterwards.")) return;
+          send.disabled = true;
+          frappe.call({ method: "meridian_sim.api.task_submit", type: "POST",
+            args: { name: t.name, answer: answer.value, ai_usage: ai.value },
+            callback: function () { showTask(t.name); },
+            always: function () { send.disabled = false; } });
+        };
+      } else {
+        if (t.status === "Assessed") {
+          var f = t.feedback;
+          add(work, el("h3", null, "Your mark: " + f.overall + "/100"), el("div", "tk-pre", f.summary),
+            list(Object.keys(f.scores).map(function (k) { return k.replace("_", " ") + ": " + f.scores[k]; })),
+            el("h3", null, "What you did well"), list(f.strengths),
+            el("h3", null, "What was missed"), list(f.gaps),
+            el("h3", null, "Next steps"), list(f.next_steps),
+            el("h3", null, "Model answer"), el("div", "tk-pre", t.model_answer),
+            el("h3", null, "Law"), el("div", "tk-pre", t.law));
+        } else {
+          add(work, el("p", null, "Submitted. Marking usually takes a few minutes."));
+          timer = setTimeout(function () { showTask(t.name, true); }, 20000);
+        }
+        add(work, el("h3", null, "Your answer"), el("div", "tk-pre", t.answer));
+      }
+      add(root, work);
+      if (!quiet) window.scrollTo(0, 0);
+    });
+  }
+
+  showList();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+title: The Bank Wants Ratios
+domain: mis
+level: junior-accountant
+difficulty: senior
+week: 11
+status: draft
+trigger:
+  channel: inboxpro
+  event: The bank renewal needs key ratios with comments by tomorrow.
+delivery:
+  documents:
+  - title: Summary figures
+    category: Other
+    content: 'Sales 10,40,00,000; cost of goods 8,53,00,000; net profit 48,00,000.
+
+      Stock 1,85,00,000; debtors 2,10,00,000; creditors 1,58,00,000.
+
+      Current assets 4,20,00,000; current liabilities 2,60,00,000.'
+  emails:
+  - from: Vikram Agarwal
+    subject: Bank pack
+    body: Ratios with comments, tomorrow.
+hidden_error: Days outstanding show cash tied up even though profit looks acceptable.
+student_task: Compute gross margin, net margin, current ratio, quick ratio, stock, debtor and
+  creditor days, cash cycle, and comment honestly.
+common_wrong: Gives numbers without comment, or adjusts them.
+correct_treatment: 'Gross margin 17.98%; net 4.62%; current ratio 1.62; quick ratio 0.90; stock
+  days 79; debtor days 74; creditor days 68; cash cycle about 85 days. Comment: quick ratio
+  below 1, working capital locked in stock and debtors; give actions.'
+law_reference: Financial statement analysis.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Ratios thode better kar do, bank ko kya pata.
+  why_wrong: Altered figures to a bank amount to fraud.
+consequence:
+  surfaces_week: 12
+  how: 'Vikram Agarwal writes to the trainee: The bank asked why cash is tight if we are profitable.
+    Your pack did not explain.'
+  severity: moderate
+  message:
+    from: Vikram Agarwal
+    subject: Bank questions
+    body: The bank asked why cash is tight if we are profitable. Your pack did not explain.
+appraisal_notes: 'Credit: all ratios right, cash cycle explained, actions. Penalise: Gives numbers
+  without comment, or adjusts them.'
+guidance:
+  steps:
+  - Compute each ratio with formula.
+  - Compare with comfort levels.
+  - Find the story.
+  - Suggest actions.
+  where_to_look:
+  - 'DriveBox: figures.'
+  - 'LedgerDesk: Balance Sheet and Profit and Loss reports.'
+  ai_help:
+  - Ask AI for formulas, calculate yourself.
+  - Ask AI to play the banker and question you.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

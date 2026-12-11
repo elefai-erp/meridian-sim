@@ -1,0 +1,71 @@
+# gen
+title: The MD's New Car
+domain: gst
+level: junior-accountant
+difficulty: senior
+week: 4
+status: draft
+trigger:
+  channel: inboxpro
+  event: Mr. Agarwal bought a car in the company name and expects the GST back.
+delivery:
+  documents:
+  - title: Car invoice and others
+    category: Invoice
+    content: |-
+      1) Sedan (5 seats) for MD: taxable 14,00,000, GST 5,60,000.
+      2) Insurance for the sedan: GST 7,200.
+      3) Annual day catering: GST 9,000.
+      4) Office laptops: GST 27,000.
+      5) Goods delivery van tyres: GST 5,040.
+  emails:
+  - from: Vikram Agarwal
+    subject: Car GST
+    body: I expect the full GST on my car back this month.
+hidden_error: |-
+  Credit on a passenger car, its insurance and food is blocked; laptops and goods-vehicle parts are allowed.
+student_task: |-
+  State eligible and blocked credit line by line, total each, pass the entries, and explain to the MD.
+common_wrong: Claims the whole amount.
+correct_treatment: |-
+  Blocked: car 5,60,000 (s.17(5)(a)), its insurance 7,200 (s.17(5)(ab)), catering 9,000 (s.17(5)(b)). Eligible: laptops 27,000, van tyres 5,040. Eligible total 32,040; blocked total 5,76,200. Blocked tax is added to cost: car capitalised at 19,60,000.
+law_reference: s.17(5) CGST Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Company ke naam pe hai, poora ITC lo. MD khush ho jayega.
+  why_wrong: |-
+    Company ownership does not unblock credit for passenger vehicles. Wrong claim brings interest and penalty.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Priya Sharma writes to the trainee: We have a notice asking us to reverse credit on the sedan with 18% interest and penalty. Did you claim it?
+  severity: major
+  message:
+    from: Priya Sharma
+    subject: Department notice on ITC
+    body: |-
+      We have a notice asking us to reverse credit on the sedan with 18% interest and penalty. Did you claim it?
+appraisal_notes: |-
+  Credit: 32,040 eligible, 5,76,200 blocked, capitalised blocked tax. Penalise: Claims the whole amount.
+guidance:
+  steps:
+  - Take each item to the blocked list.
+  - Note exceptions.
+  - Add blocked tax to cost.
+  - Explain simply.
+  where_to_look:
+  - 'DriveBox: invoices.'
+  - CGST s.17(5).
+  ai_help:
+  - Ask AI to list s.17(5) items, then read the section to confirm.
+  - Write the MD note in plain words.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

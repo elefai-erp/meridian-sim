@@ -1,0 +1,64 @@
+title: Quoting the Panel Job
+domain: manufacturing-costing
+level: junior-accountant
+difficulty: senior
+week: 9
+status: draft
+trigger:
+  channel: inboxpro
+  event: A customer wants a price for ten assembled distribution panels.
+delivery:
+  documents:
+  - title: Panel cost data
+    category: Other
+    content: 'Per panel: MCBs and parts 6,400; enclosure 2,100; wastage 4% of material; labour
+      5 hours at 220; overhead 60% of labour; one-time design cost for the order 12,000. Required
+      margin 18% on selling price. GST 18%.'
+  emails:
+  - from: Arjun Nair
+    subject: Quote needed
+    body: 10 panels. Customer waiting.
+hidden_error: Margin on selling price differs from markup on cost, and one-time cost must be
+  spread.
+student_task: Compute unit cost, quotation price and GST, and write the quote.
+common_wrong: Simply adds 18% on top of cost.
+correct_treatment: Material 8,500 + wastage 340 = 8,840. Labour 1,100. Overhead 660. Design
+  1,200 per unit. Cost 11,800. Price at 18% margin on sales = 11,800 / 0.82 = 14,390.24 per
+  unit, 1,43,902 for ten, GST 25,902, total 1,69,805 (rounding).
+law_reference: 'Cost accounting: absorption and margin.'
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Cost pe 18% jod do, ho gaya.
+  why_wrong: That gives only 15.25% margin and loses money on every order.
+consequence:
+  surfaces_week: 12
+  how: 'Arjun Nair writes to the trainee: The job made much less than the 18% you promised.'
+  severity: moderate
+  message:
+    from: Arjun Nair
+    subject: We under-quoted
+    body: The job made much less than the 18% you promised.
+appraisal_notes: 'Credit: unit cost 11,800, price about 14,390. Penalise: Simply adds 18% on
+  top of cost.'
+guidance:
+  steps:
+  - Build cost per unit.
+  - Spread one-time cost.
+  - Convert margin to price.
+  - Add GST.
+  where_to_look:
+  - 'DriveBox: data.'
+  - Any cost accounting reference on margin versus markup.
+  ai_help:
+  - Ask AI the difference between margin and markup.
+  - Check by computing margin from your price.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

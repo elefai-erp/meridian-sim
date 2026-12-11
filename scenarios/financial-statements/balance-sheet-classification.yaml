@@ -1,0 +1,68 @@
+# gen
+title: Where Does It Go
+domain: financial-statements
+level: junior-accountant
+difficulty: senior
+week: 11
+status: draft
+trigger:
+  channel: drivebox
+  event: The draft balance sheet has items in the wrong places.
+delivery:
+  documents:
+  - title: Draft balances
+    category: Other
+    content: |-
+      Items to classify:
+      Term loan 24,00,000 of which 6,00,000 repayable within 12 months.
+      Customer advances 5,00,000 (netted against debtors).
+      Cash credit 38,50,000 shown as long term.
+      Security deposit given for 5 years 3,00,000 shown as current.
+      Debtors with credit balances 1,20,000 netted.
+  emails:
+  - from: Priya Sharma
+    subject: Draft BS
+    body: Please fix classification.
+hidden_error: Current and non-current split and gross presentation are required.
+student_task: |-
+  Classify each item per Schedule III and show how current liabilities change.
+common_wrong: Leaves the draft as it is.
+correct_treatment: |-
+  Term loan: 18,00,000 non-current, 6,00,000 current maturity. Customer advances 5,00,000 as other current liability, not netted. Cash credit 38,50,000 short-term borrowing. Deposit non-current. Credit balances 1,20,000 as current liability. Current liabilities include 6,00,000 + 5,00,000 + 38,50,000 + 1,20,000 = 50,70,000 from these items.
+law_reference: Schedule III Companies Act 2013; AS 1.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Bank ko long-term dikhao, ratio achha lagega.
+  why_wrong: Misclassification inflates the current ratio the bank relies on.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Vikram Agarwal writes to the trainee: The bank says our cash credit is shown as long term.
+  severity: moderate
+  message:
+    from: Vikram Agarwal
+    subject: Bank rejected our balance sheet
+    body: The bank says our cash credit is shown as long term.
+appraisal_notes: 'Credit: correct split, 50,70,000. Penalise: Leaves the draft as it is.'
+guidance:
+  steps:
+  - Apply the 12-month test.
+  - Do not net assets and liabilities.
+  - Total.
+  - Explain the ratio effect.
+  where_to_look:
+  - 'DriveBox: draft.'
+  - Schedule III on mca.gov.in.
+  ai_help:
+  - Ask AI for the definition of current liability and apply it.
+  - Verify against Schedule III.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

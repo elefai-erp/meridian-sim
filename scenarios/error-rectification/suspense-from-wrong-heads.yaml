@@ -1,0 +1,68 @@
+# gen
+title: Five Wrong Entries
+domain: error-rectification
+level: junior-accountant
+difficulty: senior
+week: 10
+status: draft
+trigger:
+  channel: drivebox
+  event: The trial balance agrees, but the auditor says it is wrong.
+delivery:
+  documents:
+  - title: Entries to review
+    category: Other
+    content: |-
+      1) Laptop purchase 65,000 debited to Purchases.
+      2) Receipt 40,000 from Metro Hardware credited to Pavan.
+      3) Owner's school fees 55,000 paid by company, debited to Staff Welfare.
+      4) Sale of old furniture 12,000 (book value 9,000) credited to Sales.
+      5) Rent deposit 1,50,000 debited to Rent.
+  emails:
+  - from: Priya Sharma
+    subject: Auditor review points
+    body: Please correct these.
+hidden_error: Errors of principle and commission do not disturb the trial balance.
+student_task: |-
+  Pass a rectification entry for each and compute the net effect on profit.
+common_wrong: Says the books are fine because the trial balance agrees.
+correct_treatment: |-
+  1) Dr Computers, Cr Purchases 65,000 (+65,000 profit, before depreciation). 2) Dr Pavan, Cr Metro 40,000 (no profit effect). 3) Dr Director's current account, Cr Staff Welfare 55,000 (+55,000). 4) Dr Sales 12,000, Cr Furniture 9,000, Cr Gain on sale 3,000 (-9,000). 5) Dr Security Deposits, Cr Rent 1,50,000 (+1,50,000). Net profit increase 2,61,000.
+law_reference: AS 5; AS 10; rectification of errors.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Trial balance tally hai na? Phir kya problem.
+  why_wrong: A balanced trial balance proves arithmetic only, not correctness.
+consequence:
+  surfaces_week: 12
+  how: |-
+    Vikram Agarwal writes to the trainee: The auditor says my children's school fees are in staff welfare.
+  severity: moderate
+  message:
+    from: Vikram Agarwal
+    subject: Auditor found wrong entries
+    body: The auditor says my children's school fees are in staff welfare.
+appraisal_notes: |-
+  Credit: all five corrected, net +2,61,000. Penalise: Says the books are fine because the trial balance agrees.
+guidance:
+  steps:
+  - Ask what each should have been.
+  - Write the correcting entry.
+  - Note profit effect.
+  - Total.
+  where_to_look:
+  - 'DriveBox: list.'
+  - 'LedgerDesk: chart of accounts.'
+  ai_help:
+  - Ask AI to classify error types, then do your own entries.
+  - Check its sign on the profit effect.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

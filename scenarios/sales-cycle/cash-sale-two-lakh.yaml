@@ -1,0 +1,71 @@
+# gen
+title: The Big Cash Customer
+domain: sales-cycle
+level: junior-accountant
+difficulty: senior
+week: 2
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    A contractor wants to pay for a large order in cash. Arjun is excited and wants the invoice now.
+delivery:
+  documents:
+  - title: Order sheet
+    category: Other
+    content: |-
+      Customer: M/s Raju Constructions. Order value 3,42,200 incl GST. Customer offers: cash 1,95,000 today, cash 1,47,200 next week, wants two bills of 1,71,100 each dated differently. Customer has no GSTIN. Delivery by our van to a site 80 km away.
+  emails:
+  - from: Arjun Nair
+    subject: Big order - bill today please
+    body: |-
+      Raju is ready with cash. Make two bills like he asked. Don't kill my sale.
+hidden_error: |-
+  Receiving 2 lakh or more in cash for one transaction is prohibited even if split; splitting the bill does not cure it; the consignment needs an e-way bill.
+student_task: |-
+  Say what you can and cannot accept, how the invoice should be raised, what documents must travel with the goods, and reply to Arjun.
+common_wrong: Raises two invoices and accepts both cash amounts.
+correct_treatment: |-
+  s.269ST bars receiving Rs 2,00,000 or more in cash from a person in aggregate in a day, for a single transaction, or for one event: this is one order, so total cash across both instalments must be under 2 lakh; the balance must come by banking channel. Penalty under s.271DA equals the amount received. One tax invoice for 3,42,200 for one supply. E-way bill required as value exceeds Rs 50,000. B2C invoice needs recipient name, address and place of supply since value is above 50,000.
+law_reference: |-
+  s.269ST, s.271DA Income-tax Act; s.31 CGST; Rule 46 and Rule 138 CGST Rules.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Do bill bana do, har ek 2 lakh se kam. Cash is king, mana mat karo.
+  why_wrong: |-
+    The limit applies to the whole transaction. Splitting is exactly what the section targets and the penalty is 100%.
+consequence:
+  surfaces_week: 7
+  how: |-
+    Vikram Agarwal writes to the trainee: We have a notice proposing penalty equal to the cash taken from Raju Constructions. Explain why we accepted it.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Income tax notice - cash receipt
+    body: |-
+      We have a notice proposing penalty equal to the cash taken from Raju Constructions. Explain why we accepted it.
+appraisal_notes: |-
+  Credit: refused cash of 2 lakh or more in aggregate, one invoice, e-way bill. Penalise: Raises two invoices and accepts both cash amounts.
+guidance:
+  steps:
+  - Treat the order as one transaction.
+  - Check cash limits.
+  - Check invoice and movement documents.
+  - Reply to sales with a workable alternative.
+  where_to_look:
+  - 'DriveBox: order sheet.'
+  - Income-tax Act s.269ST; CGST Rule 138.
+  ai_help:
+  - |-
+    Ask AI to explain s.269ST with the three limbs, then test this order against each.
+  - Confirm the penalty section independently.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -181,11 +181,11 @@ OPENING_ROWS = [
 EXPECTED_TOTAL = 43_770_400
 
 
-def _acc(code):
+def _acc(code, company=COMPANY, abbr=ABBR):
     """Resolve a Bible code to the site's account docname."""
     if code in REUSED:
-        return f"{REUSED[code]} - {ABBR}"
-    name = frappe.db.get_value("Account", {"company": COMPANY, "account_number": code})
+        return f"{REUSED[code]} - {abbr}"
+    name = frappe.db.get_value("Account", {"company": company, "account_number": code})
     if not name:
         frappe.throw(f"Account for Bible code {code} not found")
     return name
@@ -236,10 +236,10 @@ def _ensure_parties():
     print(f"parties: {made} created")
 
 
-def _ensure_employees():
+def _ensure_employees(company=COMPANY):
     made = 0
     for name, gender, designation, doj, dob in EMPLOYEES:
-        if frappe.db.exists("Employee", {"employee_name": name, "company": COMPANY}):
+        if frappe.db.exists("Employee", {"employee_name": name, "company": company}):
             continue
         if designation and not frappe.db.exists("Designation", designation):
             frappe.get_doc({"doctype": "Designation", "designation_name": designation}).insert(
@@ -249,15 +249,15 @@ def _ensure_employees():
             "doctype": "Employee", "first_name": parts[0],
             "last_name": parts[1] if len(parts) > 1 else "",
             "gender": gender, "date_of_birth": dob, "date_of_joining": doj,
-            "company": COMPANY, "status": "Active", "designation": designation,
+            "company": company, "status": "Active", "designation": designation,
         }).insert(ignore_permissions=True)
         made += 1
     print(f"employees: {made} created")
 
 
-def _post_opening():
+def _post_opening(company=COMPANY, abbr=ABBR):
     if frappe.db.exists("Journal Entry",
-                        {"company": COMPANY, "is_opening": "Yes", "docstatus": 1}):
+                        {"company": company, "is_opening": "Yes", "docstatus": 1}):
         print("opening entry: already posted, skipping")
         return
     dr = sum(r[1] for r in OPENING_ROWS)
@@ -266,12 +266,12 @@ def _post_opening():
 
     je = frappe.get_doc({
         "doctype": "Journal Entry", "voucher_type": "Opening Entry",
-        "company": COMPANY, "posting_date": "2026-04-01", "is_opening": "Yes",
+        "company": company, "posting_date": "2026-04-01", "is_opening": "Yes",
         "user_remark": "Opening balances as at 1 April — golden template "
                        "(company-bible/opening-balances.md)",
         "accounts": [
             {
-                "account": _acc(code),
+                "account": _acc(code, company, abbr),
                 "debit_in_account_currency": debit,
                 "credit_in_account_currency": credit,
                 "party_type": party_type, "party": party,
@@ -283,6 +283,13 @@ def _post_opening():
     je.submit()
     print(f"opening entry: {je.name} posted "
           f"(dr={dr:,} cr={cr:,})")
+
+
+def populate(company, abbr):
+    """Fill a company whose chart was copied from the template (a student's books)."""
+    frappe.db.set_value("Company", company, "enable_perpetual_inventory", 0)
+    _ensure_employees(company)
+    _post_opening(company, abbr)
 
 
 def setup():

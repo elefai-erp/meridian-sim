@@ -1,0 +1,70 @@
+title: Sign Here
+domain: finalization
+level: junior-accountant
+difficulty: senior
+week: 12
+status: draft
+trigger:
+  channel: drivebox
+  event: You are asked to prepare a representation letter that says everything is fine.
+delivery:
+  documents:
+  - title: Draft letter
+    category: Other
+    content: '''We confirm: all liabilities are recorded; there are no related party transactions;
+      no fraud has come to notice; stock is valued at cost; no pending litigation.'' To be signed
+      by MD.'
+  - title: What you know
+    category: Other
+    content: Agarwal Traders sales at low prices; a supplier suit of 22,00,000; stock written
+      down to NRV; a suspected ghost vendor under review.
+  emails:
+  - from: Rajan Mehta
+    subject: Rep letter
+    body: Print this on letterhead.
+hidden_error: Several statements are false.
+student_task: Mark each statement true or false, rewrite the letter truthfully, and send it
+  with a covering note.
+common_wrong: Types the letter as drafted.
+correct_treatment: 'Related party statement false: disclose Agarwal Traders. Fraud statement
+  false: disclose the suspected matter under review. Stock is at lower of cost and NRV, not
+  cost. Litigation exists: disclose. Liabilities statement must be qualified by contingent liability.
+  Rewrite and explain to the MD that a false representation is an offence.'
+law_reference: SA 580 Written Representations; s.448 Companies Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Jaisa draft hai waisa print karo, auditor formality hai.
+  why_wrong: Signing false representations exposes the director and the preparer.
+consequence:
+  surfaces_week: 12
+  how: 'Vikram Agarwal writes to the trainee: The auditor found our letter was false and has
+    withdrawn.'
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Auditor withdrew
+    body: The auditor found our letter was false and has withdrawn.
+appraisal_notes: 'Credit: all false statements corrected, truthful letter. Penalise: Types the
+  letter as drafted.'
+guidance:
+  steps:
+  - Check each claim against what you know.
+  - Correct it.
+  - Redraft.
+  - Explain why.
+  where_to_look:
+  - 'DriveBox: both documents.'
+  - SA 580 on icai.org.
+  ai_help:
+  - Ask AI for a representation letter structure, never let it invent facts.
+  - Check every statement it drafts against what you actually know.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,40 +1,43 @@
-"""Provider-agnostic AI adapter.
+"""Isoquant (OpenAI-compatible) client used to mark student work.
 
-The simulation never blocks on AI availability: all AI work (appraisal
-narrative, examiner interrogation, AI-usage-quality analysis) runs as queued
-jobs against this interface. Hosted deployments default to Anthropic; a
-self-hoster can switch provider per site:
-
-    bench --site <site> set-config ai_provider ollama
-    bench --site <site> set-config ai_model llama3.1
+Site config:
+    bench --site <site> set-config isoquant_api_key <key>
+    bench --site <site> set-config isoquant_model <model>      # optional
 """
 
-from abc import ABC, abstractmethod
+import frappe
+import requests
+
+BASE_URL = "https://api.isoquant.ai/v1"
+MODEL = "deepseek-v4.1-flash-1017-fast"
+TIMEOUT_S = 150
 
 
-class AIAdapter(ABC):
-    @abstractmethod
-    def complete(self, system: str, messages: list[dict], max_tokens: int = 4096) -> str:
-        """messages: [{"role": "user"|"assistant", "content": str}, ...]"""
+class AIError(Exception):
+    pass
 
 
-def get_adapter() -> AIAdapter:
-    import frappe
-
-    provider = frappe.conf.get("ai_provider", "anthropic")
-    if provider == "anthropic":
-        from meridian_sim.ai.anthropic_driver import AnthropicAdapter
-
-        return AnthropicAdapter(
-            api_key=frappe.conf.get("anthropic_api_key"),
-            model=frappe.conf.get("ai_model", "claude-sonnet-5"),
+def complete(system: str, user: str, max_tokens: int = 12000) -> str:
+    key = frappe.conf.get("isoquant_api_key")
+    if not key:
+        raise AIError("isoquant_api_key is not set in the site config")
+    body = {
+        "model": frappe.conf.get("isoquant_model") or MODEL,
+        "temperature": 0,
+        "max_tokens": max_tokens,  # reasoning and answer share it
+        "reasoning_effort": "low",
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+    }
+    try:
+        r = requests.post(
+            (frappe.conf.get("isoquant_base_url") or BASE_URL).rstrip("/") + "/chat/completions",
+            headers={"Authorization": f"Bearer {key}"}, json=body, timeout=TIMEOUT_S,
         )
-    raise NotImplementedError(f"AI provider not implemented yet: {provider}")
-
-
-class NullAdapter(AIAdapter):
-    """Used in tests and when no provider is configured — the simulation
-    proceeds; AI-dependent artifacts are queued until a provider exists."""
-
-    def complete(self, system, messages, max_tokens=4096):
-        raise RuntimeError("No AI provider configured (site config: ai_provider)")
+    except requests.RequestException as exc:
+        raise AIError("could not reach Isoquant") from exc
+    if r.status_code >= 400:
+        raise AIError(f"Isoquant returned HTTP {r.status_code}: {r.text[:300]}")
+    content = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content")
+    if not content:
+        raise AIError("Isoquant returned an empty answer")
+    return content

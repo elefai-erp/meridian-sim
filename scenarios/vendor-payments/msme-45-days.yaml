@@ -1,0 +1,73 @@
+# gen
+title: The Small Supplier Clock
+domain: vendor-payments
+level: junior-accountant
+difficulty: senior
+week: 3
+status: draft
+trigger:
+  channel: inboxpro
+  event: |-
+    Sunrise Lighting writes that it is MSME registered. Rajan wants to delay payment to protect cash.
+delivery:
+  documents:
+  - title: Sunrise outstanding
+    category: Invoice
+    content: |-
+      Udyam certificate: Sunrise Lighting Co, Micro enterprise.
+      SL/501 dated 05-Feb, 4,10,000, accepted 07-Feb. No written credit agreement.
+      SL/544 dated 02-Mar, 2,85,000, accepted 04-Mar. Written agreement says 60 days.
+      Both unpaid at 31-Mar.
+  emails:
+  - from: Sunrise Lighting
+    subject: Payment overdue - MSME
+    body: |-
+      We are a registered micro enterprise. Our bills are pending. Please pay with interest as per law.
+hidden_error: |-
+  Without a written agreement the limit is 15 days, and an agreement cannot exceed 45 days; unpaid amounts beyond the limit at year end are disallowed for tax and attract compound interest.
+student_task: |-
+  Compute each due date, say what is overdue at 31-Mar and today, the tax effect, the interest exposure, and propose the payment plan.
+common_wrong: Treats both as 60 days credit.
+correct_treatment: |-
+  SL/501: no agreement so 15 days from acceptance = 22-Feb. SL/544: 60-day clause is capped at 45 days = 18-Apr. At 31-Mar SL/501 is overdue: 4,10,000 is disallowed under s.43B(h) for that year and allowed only in the year paid. SL/544 is within time at 31-Mar but disallowance does not arise only if paid by 18-Apr. Interest is three times the RBI bank rate, compounded monthly, under MSMED s.16 and is not tax deductible. Pay SL/501 now.
+law_reference: MSMED Act 2006 ss.15, 16, 23; s.43B(h) Income-tax Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: MSME-vemsme sab likhte hain. 90 din baad dena, cash bachao.
+  why_wrong: |-
+    The statutory limit overrides any practice or agreement, and delay costs both tax and non-deductible interest.
+consequence:
+  surfaces_week: 8
+  how: |-
+    Vikram Agarwal writes to the trainee: Sunrise has filed against us for delayed payment with interest, and the tax auditor has disallowed 4.1 lakh. Why was I not warned?
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: MSME Samadhaan case filed
+    body: |-
+      Sunrise has filed against us for delayed payment with interest, and the tax auditor has disallowed 4.1 lakh. Why was I not warned?
+appraisal_notes: |-
+  Credit: computed 22-Feb and 18-Apr; identified 43B(h) disallowance and interest. Penalise: Treats both as 60 days credit.
+guidance:
+  steps:
+  - Check supplier's MSME status.
+  - Find the agreed term, then apply the legal cap.
+  - Compare with year end and today.
+  - Quantify and escalate.
+  where_to_look:
+  - 'DriveBox: Sunrise papers.'
+  - udyamregistration.gov.in; MSMED Act s.15.
+  ai_help:
+  - |-
+    Ask AI to explain s.43B(h), then calculate dates yourself with a calendar.
+  - Check whether the AI remembered the 45-day cap.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

@@ -1,0 +1,62 @@
+# gen
+title: The Last Salary
+domain: payroll
+level: junior-accountant
+difficulty: senior
+week: 7
+status: draft
+trigger:
+  channel: pingdesk
+  event: An employee resigned. Kavita wants the full and final settlement.
+delivery:
+  documents:
+  - title: F&F inputs
+    category: Payroll
+    content: |-
+      Ravi Teja. Joined 01-03-2022, last day 15-06-2026. Basic 22,000 a month, gross 36,000. Salary for 15 days of June (30-day month). Leave encashment 18 days of basic (30-day basis). Notice 30 days, served 20, recover shortfall on gross. Laptop not returned (book value 28,000). Sales advance outstanding 6,000.
+hidden_error: |-
+  Gratuity is not payable as service is under five years; recoveries must be on the agreed basis; laptop cannot be silently deducted without policy or consent.
+student_task: |-
+  Compute the settlement, show each line, say what is not payable and why.
+common_wrong: Pays gratuity, or deducts the full laptop value without any basis.
+correct_treatment: |-
+  June salary 36,000 x 15/30 = 18,000. Leave 22,000 x 18/30 = 13,200. Earnings 31,200. Notice shortfall 10 days on gross = 12,000. Advance 6,000. Net before statutory deductions 13,200. Gratuity nil: 4 years 3.5 months, under 5. Laptop: ask for return; recovery only with written consent or policy. Deduct PF on the June basic; settle promptly.
+law_reference: Payment of Gratuity Act s.4; Payment of Wages Act deductions.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Gratuity de do thoda, aur laptop ka poora paisa kaat lo.
+  why_wrong: Both are without legal basis and invite a labour complaint.
+consequence:
+  surfaces_week: 10
+  how: |-
+    Kavita Reddy writes to the trainee: He disputes the deductions in his final settlement. I need your calculation sheet.
+  severity: moderate
+  message:
+    from: Kavita Reddy
+    subject: Ravi has sent a legal notice
+    body: |-
+      He disputes the deductions in his final settlement. I need your calculation sheet.
+appraisal_notes: |-
+  Credit: 18,000 + 13,200 - 12,000 - 6,000 = 13,200; gratuity nil with reason. Penalise: Pays gratuity, or deducts the full laptop value without any basis.
+guidance:
+  steps:
+  - Pay what is earned.
+  - Recover what is contractually due.
+  - Test eligibility for gratuity.
+  - Document.
+  where_to_look:
+  - 'DriveBox: inputs.'
+  - Gratuity Act s.4.
+  ai_help:
+  - Ask AI for the gratuity eligibility rule and verify.
+  - Check each computation.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

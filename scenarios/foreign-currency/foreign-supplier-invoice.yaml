@@ -1,0 +1,68 @@
+# gen
+title: Paying in Dollars
+domain: foreign-currency
+level: junior-accountant
+difficulty: senior
+week: 6
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    An imported testing instrument was billed in USD and is still unpaid at month end.
+delivery:
+  documents:
+  - title: Import papers
+    category: Invoice
+    content: |-
+      Invoice USD 12,000 dated 10-Apr, rate 83.20. Paid USD 5,000 on 25-Apr at 83.90. Balance unpaid at 30-Apr, closing rate 84.10.
+  emails:
+  - from: Rajan Mehta
+    subject: Instrument entry
+    body: Enter the import thing.
+hidden_error: |-
+  Settled and unsettled portions create different exchange differences, both through profit and loss.
+student_task: |-
+  Compute the initial entry, the realised and unrealised differences, and pass the entries.
+common_wrong: Books the payment at the invoice rate, or revalues the asset.
+correct_treatment: |-
+  Initial: 12,000 x 83.20 = 9,98,400 (asset and creditor). Payment: 5,000 x 83.90 = 4,19,500 against 4,16,000 liability, realised loss 3,500. Closing balance 7,000 x 84.10 = 5,88,700 vs 5,82,400, unrealised loss 6,300. Total exchange loss 9,800 to P&L; asset stays at 9,98,400.
+law_reference: AS 11 Effects of Changes in Foreign Exchange Rates.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Rate ka farak asset mein jod do, loss mat dikhao.
+  why_wrong: |-
+    Under AS 11 exchange differences on monetary items go to profit and loss.
+consequence:
+  surfaces_week: 9
+  how: |-
+    Priya Sharma writes to the trainee: Our dollar creditor is shown at the old rate and the instrument value keeps changing. Please explain your entries.
+  severity: moderate
+  message:
+    from: Priya Sharma
+    subject: Auditor query on creditor
+    body: |-
+      Our dollar creditor is shown at the old rate and the instrument value keeps changing. Please explain your entries.
+appraisal_notes: |-
+  Credit: realised 3,500, unrealised 6,300, asset unchanged. Penalise: Books the payment at the invoice rate, or revalues the asset.
+guidance:
+  steps:
+  - Record at transaction date rate.
+  - Compare payment rate.
+  - Revalue what is still owed.
+  - Post differences.
+  where_to_look:
+  - 'DriveBox: import papers.'
+  - AS 11 on icai.org.
+  ai_help:
+  - Ask AI to explain monetary vs non-monetary items.
+  - Do the multiplication yourself.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null

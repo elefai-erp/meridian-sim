@@ -1,0 +1,67 @@
+# gen
+title: Is It a Repair or an Asset?
+domain: fixed-assets
+level: junior-accountant
+difficulty: senior
+week: 1
+status: draft
+trigger:
+  channel: drivebox
+  event: |-
+    Three bills from March are sitting unentered. Rajan wants them all in repairs to reduce profit.
+delivery:
+  documents:
+  - title: Three March bills
+    category: Invoice
+    content: |-
+      A) Warehouse racking system, new, 2,40,000 + GST 43,200. Installed 20-Mar. Installation labour 15,000 + GST 2,700.
+      B) Repainting office walls 38,000 + GST 6,840.
+      C) New engine for delivery van (extends life by 4 years) 1,10,000 + GST 30,800.
+hidden_error: |-
+  Two of the three are capital expenditure; GST on the van engine is blocked or not depending on the vehicle being a goods carrier; installation is part of asset cost.
+student_task: |-
+  Classify each bill, state the cost to capitalise or expense, treat the GST, and pass the entries.
+common_wrong: Books all three to Repairs & Maintenance.
+correct_treatment: |-
+  A is a fixed asset: cost 2,55,000 including installation, ITC 45,900 claimable. B is revenue: Repairs 38,000, ITC 6,840 claimable. C is capital improvement to the vehicle: add 1,10,000 to Vehicles; since it is a goods transport vehicle, ITC 30,800 is not blocked under s.17(5)(a) and is claimable. Depreciation starts from date put to use.
+law_reference: |-
+  AS 10 Property, Plant and Equipment; s.17(5)(a),(ab) CGST; s.32 Income-tax Act.
+rajan:
+  asked_probability: high
+  is_wrong_here: true
+  advice: Sab repairs mein daalo, profit kam dikhega, tax bachega.
+  why_wrong: |-
+    Misclassifying capital spend understates assets and profit, and the tax auditor will add it back with consequences.
+consequence:
+  surfaces_week: 6
+  how: |-
+    Vikram Agarwal writes to the trainee: The bank valuer cannot find the new racking in our asset register, and the auditor says our repairs figure is inflated. Fix it and tell me how this happened.
+  severity: major
+  message:
+    from: Vikram Agarwal
+    subject: Bank asked about our assets
+    body: |-
+      The bank valuer cannot find the new racking in our asset register, and the auditor says our repairs figure is inflated. Fix it and tell me how this happened.
+appraisal_notes: |-
+  Credit: capitalised A with installation and C; claimed ITC correctly on the goods vehicle. Penalise: Books all three to Repairs & Maintenance.
+guidance:
+  steps:
+  - 'Ask for each bill: new asset or longer life, or upkeep only?'
+  - Add costs needed to make the asset usable.
+  - Check blocked-credit rules before claiming GST.
+  where_to_look:
+  - 'DriveBox: the bills.'
+  - 'LedgerDesk: Fixed Assets group.'
+  - CGST s.17(5) on cbic-gst.gov.in.
+  ai_help:
+  - Ask AI for the AS 10 recognition test and apply it bill by bill.
+  - Check the AI's blocked-credit claim against the section text.
+authored_by:
+  name: ''
+  membership_no: ''
+reviewed_by:
+  name: ''
+  membership_no: ''
+approved_date: null
+last_verified: null
+next_review_due: null
