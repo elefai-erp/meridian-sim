@@ -23,7 +23,7 @@ html body .ms-cta-sm:hover { background: var(--red-deep); transform: translateY(
 html body .ms-hero { color: var(--sky-ink); border-bottom: 0; position: relative; isolation: isolate;
   background: linear-gradient(135deg, #e6f6ff 0%, #bfe7fb 38%, #7cccf4 100%); background-size: 160% 160%;
   animation: kb-drift 16s ease-in-out infinite alternate; }
-html body .ms-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .16;
+html body .ms-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07;
   background-image: var(--hero-photo, none); background-size: cover; background-position: center; mix-blend-mode: multiply; }
 html body .ms-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 54px; z-index: 1;
   background: var(--sky-wash); clip-path: ellipse(60% 100% at 50% 100%); }
@@ -31,10 +31,9 @@ html body .ms-hero h1 { color: var(--sky-ink) !important; }
 html body .ms-hero .kicker, html body .ms-hero .tag { color: var(--red); }
 html body .ms-hero .engine { color: var(--sky-deep); }
 html body .ms-hero p { color: #1f4a6b; }
-html body .ms-hero p[style] { color: var(--red-deep) !important; }
-html body .ms-hero-logo { filter: drop-shadow(0 10px 22px rgba(3,105,161,.35)); animation: kb-float 6s ease-in-out infinite; }
+html body .ms-hero-logo { display: block; margin: 0 auto 16px; height: 84px; width: 84px; border-radius: 22px; background: #fff; padding: 3px;
+  box-shadow: 0 12px 28px rgba(3,105,161,.3); filter: none; }
 @keyframes kb-drift { to { background-position: 100% 100%; } }
-@keyframes kb-float { 50% { transform: translateY(-8px); } }
 
 /* ---- buttons ---- */
 html body .ms-btn.primary { background: var(--red); color: #fff; box-shadow: 0 10px 24px var(--red-glow); position: relative; }
@@ -42,9 +41,9 @@ html body .ms-btn.primary:hover { background: var(--red-deep); box-shadow: 0 14p
 html body .ms-btn.ghost { background: rgba(255,255,255,.7); color: var(--sky-deep); border: 1.5px solid var(--sky2); }
 html body .ms-btn.ghost:hover { background: #fff; }
 html body .ms-btn.blue { background: var(--sky-deep); box-shadow: 0 8px 18px rgba(3,105,161,.3); }
-html body .ms-btn.pulse::after { content: ""; position: absolute; inset: -7px; border-radius: 999px;
-  border: 2px dashed var(--red); opacity: .55; animation: kb-spin-ring 14s linear infinite; pointer-events: none; }
-@keyframes kb-spin-ring { to { transform: rotate(360deg); } }
+html body .ms-btn.pulse { animation: kb-pulse 2.4s ease-out infinite; }
+@keyframes kb-pulse { 0% { box-shadow: 0 10px 24px var(--red-glow), 0 0 0 0 rgba(217,54,54,.45); }
+  70%, 100% { box-shadow: 0 10px 24px var(--red-glow), 0 0 0 16px rgba(217,54,54,0); } }
 
 /* ---- content: cards, tables, forms, footer ---- */
 html body .ms-sec h2, html body .ms-card h3, html body .ms-pdf-card h3, html body .ms-photo-card .cap b { color: var(--sky-ink); }
@@ -124,11 +123,22 @@ html body .ms-foot a { color: #fff; text-decoration: underline; text-decoration-
 .kb-cta h2 { color: #fff !important; font-size: 28px; margin: 0 0 8px; }
 .kb-cta h2::after { display: none !important; }
 .kb-cta p { max-width: 560px; margin: 0 auto 24px; color: #e6f6ff; line-height: 1.6; }
-.kb-cta .kb-shapes i { opacity: .25; }
+.kb-cta .kb-shapes i { opacity: .22; }
+.kb-cta .kb-shapes i:nth-child(5), .kb-cta .kb-shapes i:nth-child(3) { display: none; }
 
 /* ---- scroll reveal (only active when the script runs) ---- */
 .kb-js .kb-reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s; }
 .kb-js .kb-reveal.in { opacity: 1; transform: none; filter: none; }
+
+/* ---- phones: keep the header to one line ---- */
+@media (max-width: 760px) {
+  html body .ms-nav { padding: 10px 16px; gap: 10px; }
+  html body .ms-links { gap: 12px; font-size: 13px; }
+  html body .ms-links a:not(.ms-cta-sm):not(:nth-child(2)) { display: none; }
+  html body .ms-hero { padding-left: 18px; padding-right: 18px; }
+  html body .ms-hero h1 { font-size: 30px; }
+  html body .ms-btn.ghost { margin: 10px 0 0; }
+}
 
 /* ---- sticky apply bar on phones ---- */
 .kb-sticky { display: none; }
@@ -143,7 +153,12 @@ html body .ms-foot a { color: #fff; text-decoration: underline; text-decoration-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html body .ms-hero, .ms-hero-logo, .kb-shapes i, .kb-ticker div, .kb-badge .dot::after, .ms-btn.pulse::after { animation: none !important; }
+  html body .ms-hero, .kb-shapes i, .kb-ticker div, .kb-badge .dot::after, .ms-btn.pulse { animation: none !important; }
   .kb-rise { animation: none; opacity: 1; transform: none; filter: none; }
   .kb-js .kb-reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* sign-up buttons are red everywhere; wide tables scroll inside themselves on phones */
+html body .ms-form .ms-btn.blue { background: var(--red); box-shadow: 0 8px 20px var(--red-glow); }
+html body .ms-form .ms-btn.blue:hover { background: var(--red-deep); }
+@media (max-width: 760px) { html body table.ms { display: block; overflow-x: auto; } }
