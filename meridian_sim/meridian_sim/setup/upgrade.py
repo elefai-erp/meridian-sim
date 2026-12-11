@@ -42,3 +42,17 @@ def brand_emails():
     settings.save(ignore_permissions=True)
     frappe.db.commit()
     print("standard email footer off")
+
+
+def resend_welcome():
+    """Email every enrolled student the welcome message again, with a fresh set-password link."""
+    from meridian_sim.student_enrollment import send_welcome
+
+    for app in frappe.get_all("Student Application", filters={"status": "Enrolled"},
+                              fields=["name", "email", "full_name"]):
+        if not frappe.db.exists("User", app.email):
+            continue
+        user = frappe.get_doc("User", app.email)
+        send_welcome(user, app.name, user._reset_password(send_email=False))
+        print("welcome email queued for", app.full_name)
+    frappe.db.commit()

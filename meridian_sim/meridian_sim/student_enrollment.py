@@ -78,6 +78,30 @@ def start_simulation(user: str) -> str:
     return inst.name
 
 
+def send_welcome(user, application: str, link: str):
+    """The branded enrolment email with a set-password link."""
+    sign_in = get_url("/login")
+    body = (
+        f'<p style="margin:0 0 16px;font-size:15px;color:#132338;">Hi {escape_html(user.first_name)},</p>'
+        + branding.paragraph("Congratulations. Your application to Knowledge Bridge Academy has been approved, "
+                             "and your 12-week job at Meridian Trading starts now.")
+        + branding.button("Set your password", link)
+        + branding.callout(
+            f"After that, sign in any time at <a href=\"{sign_in}\" style=\"color:#1e5c83;\">{sign_in}</a>. "
+            "Your username is this email address.")
+        + branding.paragraph("The password link can be used once, so please set it soon. Your first week of "
+                             "work is waiting on your desk: each task comes with guidance notes on how to "
+                             "proceed, where to look and how to use AI.")
+    )
+    frappe.sendmail(
+        recipients=[user.name],
+        subject="You're enrolled - Knowledge Bridge Academy",
+        message=branding.render("Set your password and start your first week", "Welcome aboard", body,
+                                kicker="You're in"),
+        reference_doctype="Student Application", reference_name=application,
+    )
+
+
 def enroll(app_name: str):
     """Idempotent. Safe to call twice: the linked_instance guard stops repeats."""
     app = frappe.get_doc("Student Application", app_name)
@@ -99,26 +123,7 @@ def enroll(app_name: str):
 
     link = user._reset_password(send_email=False)
     try:
-        sign_in = get_url("/login")
-        body = (
-            f'<p style="margin:0 0 16px;font-size:15px;color:#132338;">Hi {escape_html(user.first_name)},</p>'
-            + branding.paragraph("Congratulations. Your application to Knowledge Bridge Academy has been approved, "
-                                 "and your 12-week job at Meridian Trading starts now.")
-            + branding.button("Set your password", link)
-            + branding.callout(
-                f"After that, sign in any time at <a href=\"{sign_in}\" style=\"color:#1e5c83;\">{sign_in}</a>. "
-                "Your username is this email address.")
-            + branding.paragraph("The password link can be used once, so please set it soon. Your first week of "
-                                 "work is waiting on your desk: each task comes with guidance notes on how to "
-                                 "proceed, where to look and how to use AI.")
-        )
-        frappe.sendmail(
-            recipients=[user.name],
-            subject="You're enrolled - Knowledge Bridge Academy",
-            message=branding.render("Set your password and start your first week", "Welcome aboard", body,
-                                    kicker="You're in"),
-            reference_doctype="Student Application", reference_name=app.name,
-        )
+        send_welcome(user, app.name, link)
     except Exception:  # noqa: BLE001 - any mail failure falls back to a ToDo
         frappe.log_error(title="Student enrollment email failed")
         notify_reviewers("Student Application", app.name,
