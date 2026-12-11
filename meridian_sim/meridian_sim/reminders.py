@@ -15,6 +15,7 @@ from frappe.utils import (
     time_diff_in_seconds,
 )
 
+from meridian_sim import branding
 from meridian_sim.engine import rules
 
 
@@ -24,17 +25,15 @@ def _recipient(student):
     return frappe.db.get_value("User", {"name": student, "enabled": 1}, ["name", "first_name"], as_dict=True)
 
 
-def _send(user, subject, paragraphs, tasks=(), instance=None):
-    link = get_url("/mytasks")
-    rows = "".join(
-        f"<li>{escape_html(t.title)} (due {format_date(t.due_at, 'd MMM')})</li>" for t in tasks
-    )
-    body = f"<p>Hi {escape_html(user.first_name or 'there')},</p>"
-    body += "".join(f"<p>{p}</p>" for p in paragraphs)
-    if rows:
-        body += f"<ul>{rows}</ul>"
-    body += f'<p><a href="{link}">Open your tasks</a></p><p>- Knowledge Bridge Academy</p>'
-    frappe.sendmail(recipients=[user.name], subject=subject, message=body,
+def _send(user, subject, heading, paragraphs, tasks=(), instance=None, preheader=""):
+    """One branded email with a button to the Tasks page."""
+    body = f"<p style=\"margin:0 0 16px;font-size:15px;color:#132338;\">Hi {escape_html(user.first_name or 'there')},</p>"
+    body += "".join(branding.paragraph(p) for p in paragraphs)
+    if tasks:
+        body += branding.task_list(tasks, lambda d: format_date(d, "d MMM"))
+    body += branding.button("Open your tasks", get_url("/mytasks"))
+    frappe.sendmail(recipients=[user.name], subject=subject,
+                    message=branding.render(preheader or subject, heading, body),
                     reference_doctype="Sim Instance", reference_name=instance)
 
 
@@ -75,23 +74,25 @@ def remind(instance: str) -> str | None:
 
     if kind == "week":
         new = [t for t in open_tasks if t.week == week]
-        _send(user, f"Week {week}: your new tasks have arrived",
-              [f"Week {week} of 12 has started at Meridian Trading. You have {len(new)} new tasks:"],
-              new, instance)
+        _send(user, f"Week {week}: your new tasks have arrived", f"Week {week} has started",
+              [f"You have {len(new)} new tasks at Meridian Trading.",
+               "Each one has guidance notes on how to proceed, where to look and how to use AI."],
+              new, instance, f"{len(new)} new tasks for week {week} of 12")
         frappe.db.set_value("Sim Instance", instance, "last_week_emailed", week, update_modified=False)
     elif kind == "due":
-        _send(user, f"Due soon: {len(due_soon)} task(s) close in 2 days",
-              ["These are due within 2 days. Work submitted late loses marks."], due_soon, instance)
+        _send(user, f"Due soon: {len(due_soon)} task(s) close in 2 days", "Deadline coming up",
+              ["These are due within 2 days. Work submitted late loses marks."], due_soon, instance,
+              "Tasks due within 2 days")
         for t in due_soon:
             frappe.db.set_value("Sim Task", t.name, "due_reminded", 1, update_modified=False)
     elif kind == "idle":
         overdue = sum(1 for t in open_tasks if t.due_at and t.due_at < now)
         late = f", {overdue} of them overdue" if overdue else ""
-        _send(user, f"We haven't seen you for {int(idle)} days",
+        _send(user, f"We haven't seen you for {int(idle)} days", "Your desk is waiting",
               [f"You have {len(open_tasks)} tasks waiting{late}.",
                "Missed work counts as zero in your final appraisal, and problems left alone come back later.",
                "Start with just one today. These are the oldest:"],
-              open_tasks[:3], instance)
+              open_tasks[:3], instance, f"{len(open_tasks)} tasks are waiting for you")
     if kind:
         frappe.db.set_value("Sim Instance", instance, "last_reminder_at", now, update_modified=False)
     return kind
@@ -111,8 +112,13 @@ def run():
 
 def appraisal_ready(instance: str, report: dict):
     user = _recipient(frappe.db.get_value("Sim Instance", instance, "student"))
-    if user:
-        _send(user, "Your final appraisal is ready",
-              [f"You have finished the 12 weeks. Your result: <b>{report['overall']}/100, {escape_html(report['band'])}</b>.",
-               "The full report is on your Tasks page."],
-              instance=instance)
+    if not user:
+        return
+    body = (f"<p style=\"margin:0 0 16px;font-size:15px;color:#132338;\">Hi {escape_html(user.first_name or 'there')},</p>"
+            + branding.paragraph("You have finished the 12 weeks at Meridian Trading. Here is your result:")
+            + branding.score_card(report["overall"], report["band"])
+            + branding.paragraph("The full report, with your strengths and what to work on next, is on your Tasks page.")
+            + branding.button("Read your appraisal", get_url("/mytasks")))
+    frappe.sendmail(recipients=[user.name], subject="Your final appraisal is ready",
+                    message=branding.render(f"You scored {report['overall']}/100", "Your final appraisal", body),
+                    reference_doctype="Sim Instance", reference_name=instance)

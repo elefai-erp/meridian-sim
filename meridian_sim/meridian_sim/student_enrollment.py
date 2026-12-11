@@ -12,9 +12,9 @@ be relayed by hand (same fallback model as notify.py).
 import random
 
 import frappe
-from frappe.utils import get_url, nowdate
+from frappe.utils import escape_html, get_url, nowdate
 
-from meridian_sim import books
+from meridian_sim import books, branding
 from meridian_sim.engine import story_clock
 from meridian_sim.notify import notify_reviewers
 
@@ -99,20 +99,24 @@ def enroll(app_name: str):
 
     link = user._reset_password(send_email=False)
     try:
+        sign_in = get_url("/login")
+        body = (
+            f'<p style="margin:0 0 16px;font-size:15px;color:#132338;">Hi {escape_html(user.first_name)},</p>'
+            + branding.paragraph("Congratulations. Your application to Knowledge Bridge Academy has been approved, "
+                                 "and your 12-week job at Meridian Trading starts now.")
+            + branding.button("Set your password", link)
+            + branding.callout(
+                f"After that, sign in any time at <a href=\"{sign_in}\" style=\"color:#1e5c83;\">{sign_in}</a>. "
+                "Your username is this email address.")
+            + branding.paragraph("The password link can be used once, so please set it soon. Your first week of "
+                                 "work is waiting on your desk: each task comes with guidance notes on how to "
+                                 "proceed, where to look and how to use AI.")
+        )
         frappe.sendmail(
             recipients=[user.name],
-            subject="You're enrolled — Knowledge Bridge Academy",
-            message=(
-                f"<p>Hi {user.first_name},</p>"
-                "<p>Congratulations — your application to Knowledge Bridge Academy "
-                "(Meridian Sim) has been approved.</p>"
-                f"<p>Set your password and sign in here:<br><a href=\"{link}\">{link}</a></p>"
-                f"<p>After that, sign in any time at <a href=\"{get_url('/login')}\">{get_url('/login')}</a>. "
-                "Your username is this email address.</p>"
-                "<p>The link can be used once, so set your password soon. "
-                "We'll contact you when your simulation is ready to start.</p>"
-                "<p>— Knowledge Bridge Academy</p>"
-            ),
+            subject="You're enrolled - Knowledge Bridge Academy",
+            message=branding.render("Set your password and start your first week", "Welcome aboard", body,
+                                    kicker="You're in"),
             reference_doctype="Student Application", reference_name=app.name,
         )
     except Exception:  # noqa: BLE001 - any mail failure falls back to a ToDo

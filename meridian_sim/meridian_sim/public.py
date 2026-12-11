@@ -162,6 +162,7 @@ def student_leaderboard():
         from `tabSim Instance` si
         left join `tabSim Action Log` al on al.instance = si.name
         where si.status in ('Active', 'Completed', 'Certified')
+          and si.student != 'Administrator'  -- the admin preview desk is not a student
         group by si.name
         order by si.sim_week desc, actions desc
         limit 50

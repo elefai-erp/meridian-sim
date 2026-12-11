@@ -33,3 +33,12 @@ def existing_students():
         )
         frappe.db.commit()
         print(f"{inst.name} ({inst.student}) upgraded")
+
+
+def brand_emails():
+    """Turn off Frappe's own "Sent via ERPNext" footer on this site, since ours carry the branding."""
+    settings = frappe.get_doc("System Settings")
+    settings.disable_standard_email_footer = 1
+    settings.save(ignore_permissions=True)
+    frappe.db.commit()
+    print("standard email footer off")

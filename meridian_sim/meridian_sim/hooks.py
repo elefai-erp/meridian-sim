@@ -49,5 +49,8 @@ scheduler_events = {
     ],
 }
 
+# Branded password-reset email (Frappe's own is plain). Only sites with this app installed.
+override_doctype_class = {"User": "meridian_sim.overrides.BrandedUser"}
+
 # Mock sites (InboxPro, PingDesk, DriveBox, TaxPortal) are served from
 # meridian_sim/www/ — see docs/ARCHITECTURE.md §3.
