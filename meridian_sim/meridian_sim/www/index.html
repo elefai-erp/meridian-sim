@@ -138,16 +138,29 @@
 
 <div class="ms-hero" style="--hero-photo:url('/assets/meridian_sim/images/photos/hero-finance.jpg')">
   <div class="kb-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <img src="/assets/meridian_sim/images/kb-logo.png" alt="Knowledge Bridge Academy" class="ms-hero-logo kb-rise" style="--i:0">
-  <div class="kb-badge kb-rise" style="--i:1"><span class="dot"></span>Applications are open &middot; Join the first cohort</div>
-  <h1 class="kb-rise" style="--i:2">Don&rsquo;t study accounting.<br>Do the job.</h1>
-  <div class="engine kb-rise" style="--i:3">Meridian Sim &mdash; the Parallel Reality Training Engine</div>
-  <p class="kb-rise" style="--i:4">A 12-week simulation where you become the accountant of a fictional company: real hours,
-    real documents, a demanding boss, and consequences that arrive weeks after your decisions.
-    Your work is marked against a Chartered Accountant&rsquo;s guide, and you finish with a performance appraisal.</p>
-  <div class="kb-rise" style="--i:5">
-    <a href="/students/apply" class="ms-btn primary pulse">Apply now &mdash; it takes 2 minutes</a>
-    <a href="/students" class="ms-btn ghost">See how it works</a>
+  <div class="kb-hero-grid">
+    <div class="kb-hero-copy">
+      <div class="kb-badge kb-rise" style="--i:0"><span class="dot"></span>Applications are open &middot; Join the first cohort</div>
+      <h1 class="kb-rise" style="--i:1">Don&rsquo;t study accounting. <span class="kb-hl">Do the job.</span></h1>
+      <div class="engine kb-rise" style="--i:2">Meridian Sim &mdash; the Parallel Reality Training Engine</div>
+      <p class="kb-rise" style="--i:3">For 12 weeks you are the accountant of a fictional company: real-looking documents, a demanding boss,
+        deadlines, and mistakes that come back weeks later. Every answer is marked with feedback, and at the end you get a performance appraisal.</p>
+      <div class="kb-rise kb-cta-row" style="--i:4">
+        <a href="/students/apply" class="ms-btn primary pulse">Apply now &mdash; it takes 2 minutes</a>
+        <a href="#weeks" class="ms-btn ghost">See the 12 weeks</a>
+      </div>
+    </div>
+    <div class="kb-desk kb-rise" style="--i:3" aria-label="Example of a task on your desk">
+      <div class="kb-desk-bar"><i></i><i></i><i></i><span>Inbox &middot; Meridian Trading</span></div>
+      <div class="kb-mail kb-pop" style="--d:.9s">
+        <div class="kb-av">RM</div>
+        <div><b>Rajan Mehta</b><small>Finance Head &middot; 9:12 am</small>
+          <p>Please close the April bank reco by EOD. Vendor outstandings are also pending. Check with Priya in GST for the 2B.</p></div>
+      </div>
+      <div class="kb-task kb-pop" style="--d:1.5s"><span class="kb-chip">Week 1</span><b>Charges Hiding in the Statement</b><small>Due in 7 days</small></div>
+      <div class="kb-mark kb-pop" style="--d:2.1s"><span>Example marking</span>
+        <div class="kb-bar"><em style="--w:82%"></em></div><b>82<small>/100</small></b></div>
+    </div>
   </div>
   <div class="kb-stats kb-rise" style="--i:6">
     <div class="kb-stat"><b data-count="{{ enrolled }}">{{ enrolled }}</b><span>students already in</span></div>
@@ -171,6 +184,19 @@
       <div class="kb-step"><h3>Apply</h3><p>Fill in a short form: who you are and why you want in. It takes about two minutes.</p></div>
       <div class="kb-step"><h3>Get approved</h3><p>We review your application and email you a link to set your password and open your desk.</p></div>
       <div class="kb-step"><h3>Start working</h3><p>Week 1 is released at once. Your own set of books is created, and your boss sends the first emails.</p></div>
+    </div>
+  </div>
+
+  <div class="ms-sec" id="weeks">
+    <h2>Your 12 weeks, week by week</h2>
+    <p class="lede">A new set of tasks is released every week. These are some of the situations waiting for you.</p>
+    <div class="kb-weeks">
+      {% for w in weeks %}
+      <div class="kb-week">
+        <div class="kb-wn"><small>Week</small>{{ w.n }}</div>
+        <ul>{% for t in w.titles[:3] %}<li>{{ t }}</li>{% endfor %}{% if w.titles|length > 3 %}<li class="more">+ {{ w.titles|length - 3 }} more</li>{% endif %}</ul>
+      </div>
+      {% endfor %}
     </div>
   </div>
 
@@ -204,7 +230,7 @@
       </div>
       <div class="ms-photo-card">
         <img src="/assets/meridian_sim/images/photos/strip-team.jpg" alt="CA contributor community">
-        <div class="cap"><b>A real CA community</b>Every scenario is written and reviewed by practising Chartered Accountants.</div>
+        <div class="cap"><b>A CA community behind it</b>Practising Chartered Accountants contribute scenarios through our open contributor programme.</div>
       </div>
     </div>
   </div>
@@ -263,6 +289,18 @@
       </div>
     </div>
   </div>
+  <div class="ms-sec">
+    <h2>Questions people ask</h2>
+    <div class="kb-faq">
+      <details><summary>Is this a course?</summary><p>No. There are no lectures. You work a job: tasks arrive by email and in your task list, you research the answer, and you submit your work. Guidance notes tell you where to look.</p></details>
+      <details><summary>Can I use AI?</summary><p>Yes, and you are expected to. What is assessed is your reasoning: whether you checked what the AI said and can defend your numbers.</p></details>
+      <details><summary>How is my work marked?</summary><p>Each answer is marked by AI against a marking guide written for that task, across six skills. You see your score and written feedback. How quickly you respond is measured from timestamps, not by the AI.</p></details>
+      <details><summary>What happens if I fall behind?</summary><p>Each task has a 7-day deadline and you get email reminders. Mistakes you do not fix can come back as consequences in later weeks, just like real work.</p></details>
+      <details><summary>When do I get certified?</summary><p>When you have finished the 12 weeks and your overall score is 60 or more. Either way you receive a written appraisal with your strengths and what to work on.</p></details>
+      <details><summary>When can I start?</summary><p>As soon as your application is approved. Your first week is released straight away and you get your own set of books to work in.</p></details>
+    </div>
+  </div>
+
   <div class="ms-sec">
     <div class="kb-cta">
       <div class="kb-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>

@@ -86,7 +86,7 @@ def build(d: dict) -> str:
           <div class="name">{escape(d['student'])}</div>
           <div class="body">has completed the 12-week <b>Meridian Sim</b> accounting job simulation as the
             accountant of Meridian Trading, completing {r['completed']} of {r['released']} tasks and passing
-            {r['passed']}, each marked against a Chartered Accountant's marking guide.</div>
+            {r['passed']}, each marked against a detailed marking guide.</div>
           <div class="score"><b>{r['overall']}</b> / 100<div class="band">{escape(r['band'])}</div></div>
           {_bars(r['scores'])}
           <div class="sign"><span>Knowledge Bridge Academy</span><span>Date: {escape(d['date'])}</span></div>

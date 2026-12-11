@@ -56,5 +56,5 @@ override_doctype_class = {"User": "meridian_sim.overrides.BrandedUser"}
 # meridian_sim/www/ — see docs/ARCHITECTURE.md §3.
 
 # Sky blue + medium red theme and motion for every public page
-web_include_css = "/assets/meridian_sim/css/kb-theme.css?v=2"
-web_include_js = "/assets/meridian_sim/js/kb-motion.js?v=2"
+web_include_css = "/assets/meridian_sim/css/kb-theme.css?v=3"
+web_include_js = "/assets/meridian_sim/js/kb-motion.js?v=3"
